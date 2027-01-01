@@ -37,10 +37,7 @@
       --banner-grad: linear-gradient(135deg, rgba(129, 199, 132, 0.8), rgba(128, 203, 196, 0.78));
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Quicksand', sans-serif;
-    }
+    * { box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
 
     body {
       margin: 0;
@@ -73,10 +70,7 @@
       transition: all 0.18s ease;
     }
 
-    .pill-btn:hover {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .pill-btn:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.12); }
 
     .accent-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -87,17 +81,9 @@
       transition: all 0.18s ease;
     }
 
-    .accent-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
+    .accent-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .tab-btn {
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
-    }
-
+    .tab-btn { white-space: nowrap; flex-shrink: 0; transition: all 0.18s ease; }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
@@ -121,10 +107,7 @@
       pointer-events: none;
     }
 
-    .modal-backdrop {
-      background: rgba(10, 8, 12, 0.68);
-      backdrop-filter: blur(6px);
-    }
+    .modal-backdrop { background: rgba(10, 8, 12, 0.68); backdrop-filter: blur(6px); }
 
     input, select, textarea {
       background: rgba(255, 255, 255, 0.06);
@@ -138,56 +121,44 @@
       box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.16);
     }
 
-    option {
-      background: #231d23;
-      color: #fceef5;
-    }
+    option { background: #231d23; color: #fceef5; }
 
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(12px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    .toast-anim {
-      animation: toastIn 0.22s ease;
-    }
+    .toast-anim { animation: toastIn 0.22s ease; }
   </style>
 </head>
 <body class="pb-16">
-  <!-- HEADER -->
   <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="border-color: var(--border); background: rgba(26, 21, 26, 0.78);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Logo -->
       <div class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
-          🎀
-        </div>
+        <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">🎀</div>
         <div class="leading-tight hidden sm:block">
           <div class="font-bold text-base tracking-wide">Personal Hub</div>
-          <div class="text-[11px]" style="color: var(--muted);">Character & Website Vault</div>
+          <div id="syncStatusText" class="text-[11px]" style="color: var(--muted);">Lưu cục bộ</div>
         </div>
       </div>
 
-      <!-- Actions (gọn gàng trên 1 hàng, không rớt chữ) -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-        <button id="themeToggle" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Đổi giao diện">
+      <div class="flex items-center gap-2 overflow-x-auto shrink-0">
+        <button id="themeToggle" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5">
           <span id="themeIcon">🍓</span>
           <span id="themeLabel">Strawberry</span>
         </button>
 
-        <button id="syncBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Đồng bộ dữ liệu">
-          <span>☁️</span>
-          <span>Đồng bộ</span>
+        <button id="googleAuthBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Đăng nhập Google để đồng bộ">
+          <img id="userAvatarImg" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover" />
+          <span id="googleAuthIcon">🔐</span>
+          <span id="googleAuthLabel">Đăng nhập Google</span>
         </button>
 
-        <button id="exportBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Xuất file JSON">
-          <span>↓</span>
-          <span>Xuất</span>
+        <button id="exportBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+          <span>↓</span><span>Xuất</span>
         </button>
 
-        <button id="importBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Nhập file JSON">
-          <span>↑</span>
-          <span>Nhập</span>
+        <button id="importBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+          <span>↑</span><span>Nhập</span>
         </button>
         <input type="file" id="importFile" accept=".json" class="hidden" />
       </div>
@@ -195,18 +166,14 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-    <!-- BANNER -->
     <section id="bannerBox" class="banner-box rounded-3xl p-6 sm:p-8 min-h-[175px] flex flex-col justify-between gap-4">
       <div class="banner-overlay"></div>
-
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl space-y-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-black/35 backdrop-blur-sm border border-white/15">
             🌸 Góc nhỏ sáng tạo của bạn
           </span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-white drop-shadow">
-            Chào mừng bạn quay lại! ✨
-          </h1>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white drop-shadow">Chào mừng bạn quay lại! ✨</h1>
           <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed drop-shadow">
             Lưu giữ mọi Character &amp; Website yêu thích — bấm vào là tự động lưu lượt mở và nhảy thẳng vào đúng Gmail trên Google AI Studio.
           </p>
@@ -219,50 +186,36 @@
             <span>🌐 <span id="statWeb">0</span> Website</span>
           </div>
           <button id="bannerBtn" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/45 hover:bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center gap-1.5 transition">
-            <span>🖼️</span>
-            <span>Đổi ảnh banner</span>
+            <span>🖼️</span><span>Đổi ảnh banner</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TOOLBAR: TABS + TÌM KIẾM + THÊM MỚI + SẮP XẾP -->
     <section class="glass-card rounded-3xl p-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-      <!-- Tabs -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
         <button data-tab="all" class="tab-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🌸 Tất cả</span>
-          <span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>🌸 Tất cả</span><span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
         <button data-tab="character" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🧸 Character</span>
-          <span id="countChar" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>🧸 Character</span><span id="countChar" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
         <button data-tab="website" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🌐 Website</span>
-          <span id="countWeb" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>🌐 Website</span><span id="countWeb" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
         <button data-tab="pinned" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>📌 Đã ghim</span>
-          <span id="countPinned" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>📌 Đã ghim</span><span id="countPinned" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
       </div>
 
-      <!-- Search + Thêm mới + Sort -->
       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 lg:flex-1 lg:justify-end">
         <div class="relative flex-1 min-w-[200px] lg:max-w-sm">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-65">🔍</span>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Tìm tên, tag hoặc ghi chú..."
-            class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm"
-          />
+          <input id="searchInput" type="text" placeholder="Tìm tên, tag hoặc ghi chú..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
         </div>
 
         <button id="addBtn" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5">
-          <span>＋</span>
-          <span>Thêm mới</span>
+          <span>＋</span><span>Thêm mới</span>
         </button>
 
         <select id="sortSelect" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold shrink-0 cursor-pointer">
@@ -273,10 +226,8 @@
       </div>
     </section>
 
-    <!-- CARDS GRID -->
     <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
-    <!-- EMPTY STATE -->
     <section id="emptyState" class="hidden glass-card rounded-3xl py-16 px-6 text-center space-y-2.5 border-dashed">
       <div class="text-5xl">🧸</div>
       <h2 class="text-lg font-bold">Chưa tìm thấy bé nào ở đây nè</h2>
@@ -286,17 +237,15 @@
     </section>
   </main>
 
-  <!-- MODAL THÊM / SỬA -->
+  <!-- Modal Thêm / Sửa -->
   <div id="itemModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 id="modalTitle" class="text-lg font-bold flex items-center gap-2">✨ Thêm mới</h3>
+        <h3 id="modalTitle" class="text-lg font-bold">✨ Thêm mới</h3>
         <button id="closeModal" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">✕</button>
       </div>
-
       <form id="itemForm" class="space-y-3.5">
         <input type="hidden" id="editId" />
-
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Phân loại</label>
@@ -310,7 +259,6 @@
             <input id="itemEmoji" type="text" value="🧸" maxlength="4" class="w-full px-3.5 py-2.5 rounded-2xl text-sm text-center" />
           </div>
         </div>
-
         <div class="flex flex-wrap gap-1.5">
           <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🧸</button>
           <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🌸</button>
@@ -323,44 +271,36 @@
           <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🌐</button>
           <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🎮</button>
         </div>
-
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tên Character / Website *</label>
           <input id="itemName" type="text" required placeholder="VD: Bé Kuronami, Chat AI Studio..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
-
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Đường dẫn URL *</label>
           <input id="itemUrl" type="url" required placeholder="https://aistudio.google.com/..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
-
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Gmail / Thứ tự tài khoản Google AI Studio (tùy chọn)</label>
           <input id="itemGmail" type="text" list="gmailSuggestions" placeholder="VD: tenban@gmail.com hoặc 0, 1, 2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
           <datalist id="gmailSuggestions"></datalist>
           <div id="urlPreview" class="hidden mt-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-black/25 break-all" style="color: var(--accent);"></div>
         </div>
-
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">URL ảnh đại diện (tùy chọn)</label>
           <input id="itemAvatar" type="url" placeholder="https://... (để trống sẽ dùng Emoji)" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
-
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
           <input id="itemTags" type="text" placeholder="roleplay, fantasy, ai studio..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
-
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Ghi chú</label>
           <textarea id="itemNote" rows="2" placeholder="Mô tả ngắn, tính cách nhân vật hoặc lưu ý..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
         </div>
-
         <label class="flex items-center gap-2 text-sm cursor-pointer select-none">
           <input id="itemPinned" type="checkbox" class="rounded accent-pink-400" />
           <span>📌 Ghim lên đầu trang</span>
         </label>
-
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" id="cancelModal" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Hủy</button>
           <button type="submit" class="accent-btn px-5 py-2 rounded-full text-sm font-bold">💾 Lưu ngay</button>
@@ -369,30 +309,24 @@
     </div>
   </div>
 
-  <!-- MODAL ĐỔI BANNER -->
+  <!-- Modal Đổi Banner -->
   <div id="bannerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">🖼️ Đổi ảnh Banner</h3>
         <button id="closeBannerModal" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">✕</button>
       </div>
-
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Dán đường dẫn ảnh (URL)</label>
           <input id="bannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
-
         <div class="text-center text-xs" style="color: var(--muted);">— hoặc —</div>
-
-        <div>
-          <label class="pill-btn w-full py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
-            <span>📁 Tải ảnh từ máy tính</span>
-            <input id="bannerFileInput" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
+        <label class="pill-btn w-full py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
+          <span>📁 Tải ảnh từ máy tính</span>
+          <input id="bannerFileInput" type="file" accept="image/*" class="hidden" />
+        </label>
       </div>
-
       <div class="flex items-center justify-between pt-2">
         <button type="button" id="resetBannerBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs font-semibold">Mặc định</button>
         <div class="flex items-center gap-2">
@@ -403,22 +337,32 @@
     </div>
   </div>
 
-  <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl border toast-anim" style="background: var(--card); border-color: var(--accent);"></div>
 
-  <script>
-    const STORAGE_KEY = 'personal_hub_state_v2';
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-    const state = {
-      items: [],
-      theme: 'strawberry',
-      banner: '',
-      tab: 'all',
-      search: '',
-      sort: 'recent',
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAMVYi3cq0Owm0xsib-3OS7jRqSXje6im4",
+      authDomain: "molangsuong.firebaseapp.com",
+      projectId: "molangsuong",
+      storageBucket: "molangsuong.firebasestorage.app",
+      messagingSenderId: "199948086046",
+      appId: "1:199948086046:web:bb8ec2fa17cf77d114f70f",
+      measurementId: "G-P9MRQWXZ26"
     };
 
+    const STORAGE_KEY = 'personal_hub_state_v2';
+    const state = { items: [], theme: 'strawberry', banner: '', tab: 'all', search: '', sort: 'recent' };
     const $ = (id) => document.getElementById(id);
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    let currentUser = null, unsubSnapshot = null;
 
     function showToast(msg) {
       const toast = $('toast');
@@ -428,15 +372,42 @@
       showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        items: state.items,
-        theme: state.theme,
-        banner: state.banner,
-      }));
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function loadState() {
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('themeIcon').textContent = state.theme === 'matcha' ? '🍵' : '🍓';
+      $('themeLabel').textContent = state.theme === 'matcha' ? 'Matcha' : 'Strawberry';
+    }
+
+    function applyBanner() {
+      $('bannerBox').style.backgroundImage = state.banner ? `url("${state.banner}")` : 'var(--banner-grad)';
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: state.items, theme: state.theme, banner: state.banner }));
+    }
+
+    async function persistState() {
+      saveLocal();
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, 'users', currentUser.uid), {
+            items: state.items,
+            theme: state.theme,
+            banner: state.banner,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (err) {
+          console.error(err);
+          showToast('⚠️ Lỗi đồng bộ đám mây');
+        }
+      }
+    }
+
+    function loadLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -445,31 +416,9 @@
           state.theme = parsed.theme === 'matcha' ? 'matcha' : 'strawberry';
           state.banner = typeof parsed.banner === 'string' ? parsed.banner : '';
         }
-      } catch (e) {
-        console.error(e);
-      }
+      } catch (_) {}
       applyTheme();
       applyBanner();
-    }
-
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      if (state.theme === 'matcha') {
-        $('themeIcon').textContent = '🍵';
-        $('themeLabel').textContent = 'Matcha';
-      } else {
-        $('themeIcon').textContent = '🍓';
-        $('themeLabel').textContent = 'Strawberry';
-      }
-    }
-
-    function applyBanner() {
-      const box = $('bannerBox');
-      if (state.banner) {
-        box.style.backgroundImage = `url("${state.banner}")`;
-      } else {
-        box.style.backgroundImage = 'var(--banner-grad)';
-      }
     }
 
     function buildTargetUrl(rawUrl, gmail) {
@@ -477,15 +426,10 @@
       const clean = rawUrl.trim();
       const acc = (gmail || '').trim();
       if (!acc) return clean;
-
       try {
         const u = new URL(clean);
         if (u.hostname.includes('aistudio.google.com') || u.hostname.includes('google.com')) {
-          if (/^\d+$/.test(acc)) {
-            u.searchParams.set('authuser', acc);
-          } else {
-            u.searchParams.set('authuser', acc);
-          }
+          u.searchParams.set('authuser', acc);
           return u.toString();
         }
       } catch (_) {}
@@ -500,34 +444,19 @@
     }
 
     function renderGmailSuggestions() {
-      const dl = $('gmailSuggestions');
       const emails = [...new Set(state.items.map(i => (i.gmail || '').trim()).filter(Boolean))];
-      dl.innerHTML = emails.map(e => `<option value="${escapeHtml(e)}"></option>`).join('');
-    }
-
-    function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      $('gmailSuggestions').innerHTML = emails.map(e => `<option value="${escapeHtml(e)}"></option>`).join('');
     }
 
     function render() {
-      const allCount = state.items.length;
-      const charCount = state.items.filter(i => i.type === 'character').length;
-      const webCount = state.items.filter(i => i.type === 'website').length;
-      const pinnedCount = state.items.filter(i => i.pinned).length;
-
-      $('statChar').textContent = charCount;
-      $('statWeb').textContent = webCount;
-      $('countAll').textContent = allCount;
-      $('countChar').textContent = charCount;
-      $('countWeb').textContent = webCount;
-      $('countPinned').textContent = pinnedCount;
+      $('statChar').textContent = state.items.filter(i => i.type === 'character').length;
+      $('statWeb').textContent = state.items.filter(i => i.type === 'website').length;
+      $('countAll').textContent = state.items.length;
+      $('countChar').textContent = state.items.filter(i => i.type === 'character').length;
+      $('countWeb').textContent = state.items.filter(i => i.type === 'website').length;
+      $('countPinned').textContent = state.items.filter(i => i.pinned).length;
 
       let list = [...state.items];
-
       if (state.tab === 'character') list = list.filter(i => i.type === 'character');
       if (state.tab === 'website') list = list.filter(i => i.type === 'website');
       if (state.tab === 'pinned') list = list.filter(i => i.pinned);
@@ -550,27 +479,19 @@
       });
 
       const grid = $('cardsGrid');
-      const empty = $('emptyState');
-
-      if (list.length === 0) {
+      if (!list.length) {
         grid.innerHTML = '';
-        empty.classList.remove('hidden');
+        $('emptyState').classList.remove('hidden');
         return;
       }
 
-      empty.classList.add('hidden');
+      $('emptyState').classList.add('hidden');
       grid.innerHTML = list.map(item => {
         const avatarHtml = item.avatar
           ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-12 h-12 rounded-2xl object-cover border" style="border-color: var(--border);" onerror="this.style.display='none'" />`
           : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border);">${escapeHtml(item.emoji || '🧸')}</div>`;
-
-        const tagsHtml = (item.tags || []).slice(0, 4).map(t =>
-          `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/10">#${escapeHtml(t)}</span>`
-        ).join('');
-
-        const gmailBadge = item.gmail
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/25 border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>`
-          : '';
+        const tagsHtml = (item.tags || []).slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/10">#${escapeHtml(t)}</span>`).join('');
+        const gmailBadge = item.gmail ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/25 border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>` : '';
 
         return `
           <article class="glass-card rounded-3xl p-4 flex flex-col gap-3 cursor-pointer" data-open="${item.id}">
@@ -580,7 +501,7 @@
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
                     <h3 class="font-bold text-base truncate">${escapeHtml(item.name)}</h3>
-                    ${item.pinned ? '<span title="Đã ghim">📌</span>' : ''}
+                    ${item.pinned ? '<span>📌</span>' : ''}
                   </div>
                   <div class="text-xs flex items-center gap-2" style="color: var(--muted);">
                     <span>${item.type === 'character' ? '🧸 Character' : '🌐 Website'}</span>
@@ -589,27 +510,14 @@
                   </div>
                 </div>
               </div>
-
               <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
-                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" title="Ghim" data-pin="${item.id}">
-                  ${item.pinned ? '📍' : '📌'}
-                </button>
-                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" title="Sửa" data-edit="${item.id}">
-                  ✏️
-                </button>
-                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" title="Xóa" data-del="${item.id}">
-                  🗑️
-                </button>
+                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" data-pin="${item.id}">${item.pinned ? '📍' : '📌'}</button>
+                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" data-edit="${item.id}">✏️</button>
+                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" data-del="${item.id}">🗑️</button>
               </div>
             </div>
-
             ${item.note ? `<p class="text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">${escapeHtml(item.note)}</p>` : ''}
-
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${gmailBadge}
-              ${tagsHtml}
-            </div>
-
+            <div class="flex flex-wrap items-center gap-1.5">${gmailBadge}${tagsHtml}</div>
             <div class="mt-auto pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border); color: var(--muted);">
               <span>🕒 ${formatTime(item.lastOpened || item.updatedAt)}</span>
               <span class="font-semibold" style="color: var(--accent);">Mở ngay ↗</span>
@@ -618,50 +526,39 @@
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-open]').forEach(el => {
-        el.addEventListener('click', () => openItem(el.dataset.open));
-      });
-      grid.querySelectorAll('[data-pin]').forEach(el => {
-        el.addEventListener('click', () => togglePin(el.dataset.pin));
-      });
-      grid.querySelectorAll('[data-edit]').forEach(el => {
-        el.addEventListener('click', () => openEditModal(el.dataset.edit));
-      });
-      grid.querySelectorAll('[data-del]').forEach(el => {
-        el.addEventListener('click', () => deleteItem(el.dataset.del));
-      });
-
+      grid.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openItem(el.dataset.open)));
+      grid.querySelectorAll('[data-pin]').forEach(el => el.addEventListener('click', () => togglePin(el.dataset.pin)));
+      grid.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => openEditModal(el.dataset.edit)));
+      grid.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => deleteItem(el.dataset.del)));
       renderGmailSuggestions();
     }
 
-    function openItem(id) {
+    async function openItem(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
       item.clicks = (item.clicks || 0) + 1;
       item.lastOpened = Date.now();
-      saveState();
+      await persistState();
       render();
-      const target = buildTargetUrl(item.url, item.gmail);
-      window.open(target, '_blank', 'noopener');
+      window.open(buildTargetUrl(item.url, item.gmail), '_blank', 'noopener');
       showToast(`✨ Đang mở ${item.name}`);
     }
 
-    function togglePin(id) {
+    async function togglePin(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
       item.pinned = !item.pinned;
       item.updatedAt = Date.now();
-      saveState();
+      await persistState();
       render();
       showToast(item.pinned ? '📌 Đã ghim lên đầu' : 'Đã bỏ ghim');
     }
 
-    function deleteItem(id) {
+    async function deleteItem(id) {
       const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      if (!confirm(`Xóa "${item.name}" nhé?`)) return;
+      if (!item || !confirm(`Xóa "${item.name}" nhé?`)) return;
       state.items = state.items.filter(i => i.id !== id);
-      saveState();
+      await persistState();
       render();
       showToast('🗑️ Đã xóa thành công');
     }
@@ -705,176 +602,182 @@
       }
     }
 
-    function exportData() {
-      const blob = new Blob([JSON.stringify({
-        items: state.items,
-        theme: state.theme,
-        banner: state.banner,
-        exportedAt: new Date().toISOString()
-      }, null, 2)], { type: 'application/json' });
+    function updateAuthUI(user) {
+      const img = $('userAvatarImg');
+      if (user) {
+        img.src = user.photoURL || '';
+        img.classList.toggle('hidden', !user.photoURL);
+        $('googleAuthIcon').classList.toggle('hidden', !!user.photoURL);
+        $('googleAuthLabel').textContent = user.displayName || user.email || 'Đã đăng nhập';
+        $('syncStatusText').textContent = '☁️ Đã đồng bộ Google';
+      } else {
+        img.classList.add('hidden');
+        $('googleAuthIcon').classList.remove('hidden');
+        $('googleAuthLabel').textContent = 'Đăng nhập Google';
+        $('syncStatusText').textContent = 'Lưu cục bộ';
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateAuthUI(user);
+      if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+      if (user) {
+        const ref = doc(db, 'users', user.uid);
+        unsubSnapshot = onSnapshot(ref, async (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            state.items = Array.isArray(data.items) ? data.items : [];
+            state.theme = data.theme === 'matcha' ? 'matcha' : 'strawberry';
+            state.banner = typeof data.banner === 'string' ? data.banner : '';
+            saveLocal();
+            applyTheme();
+            applyBanner();
+            render();
+          } else if (state.items.length || state.banner) {
+            await setDoc(ref, { items: state.items, theme: state.theme, banner: state.banner, updatedAt: Date.now() }, { merge: true });
+          }
+        });
+      }
+    });
+
+    $('googleAuthBtn').addEventListener('click', async () => {
+      try {
+        if (currentUser) {
+          await signOut(auth);
+          showToast('👋 Đã đăng xuất Google');
+        } else {
+          await signInWithPopup(auth, provider);
+          showToast('🎉 Đăng nhập Google thành công!');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ Đăng nhập Google thất bại');
+      }
+    });
+
+    $('themeToggle').addEventListener('click', async () => {
+      state.theme = state.theme === 'strawberry' ? 'matcha' : 'strawberry';
+      applyTheme();
+      await persistState();
+      showToast(state.theme === 'matcha' ? '🍵 Matcha Latte' : '🍓 Strawberry Milk');
+    });
+
+    $('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ items: state.items, theme: state.theme, banner: state.banner }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'personal-hub-backup.json';
       a.click();
       URL.revokeObjectURL(a.href);
-      showToast('📦 Đã xuất file sao lưu JSON');
-    }
+      showToast('📦 Đã xuất JSON');
+    });
 
-    function importData(file) {
+    $('importBtn').addEventListener('click', () => $('importFile').click());
+    $('importFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const parsed = JSON.parse(reader.result);
           if (Array.isArray(parsed.items)) {
             state.items = parsed.items;
             if (parsed.theme) state.theme = parsed.theme;
             if (typeof parsed.banner === 'string') state.banner = parsed.banner;
-            saveState();
+            await persistState();
             applyTheme();
             applyBanner();
             render();
-            showToast(`📥 Đã nhập ${state.items.length} mục thành công!`);
-          } else {
-            showToast('⚠️ File JSON không hợp lệ');
+            showToast(`📥 Đã nhập ${state.items.length} mục`);
           }
-        } catch {
-          showToast('⚠️ Không đọc được file JSON');
-        }
+        } catch { showToast('⚠️ File JSON không hợp lệ'); }
       };
       reader.readAsText(file);
-    }
+      e.target.value = '';
+    });
 
-    function initEvents() {
-      $('themeToggle').addEventListener('click', () => {
-        state.theme = state.theme === 'strawberry' ? 'matcha' : 'strawberry';
-        applyTheme();
-        saveState();
-        showToast(state.theme === 'matcha' ? '🍵 Đã chuyển sang Matcha Latte' : '🍓 Đã chuyển sang Strawberry Milk');
-      });
+    $('addBtn').addEventListener('click', openAddModal);
+    $('closeModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
+    $('cancelModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
+    $('itemUrl').addEventListener('input', updatePreview);
+    $('itemGmail').addEventListener('input', updatePreview);
+    document.querySelectorAll('.emoji-pick').forEach(btn => btn.addEventListener('click', () => { $('itemEmoji').value = btn.textContent.trim(); }));
 
-      $('syncBtn').addEventListener('click', () => {
-        showToast('☁️ Dữ liệu đang tự động lưu trên trình duyệt (dùng Xuất/Nhập để đồng bộ máy khác)');
-      });
+    $('itemForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = $('editId').value || 'item_' + Date.now();
+      const existing = state.items.find(i => i.id === id);
+      const payload = {
+        id,
+        type: $('itemType').value,
+        emoji: $('itemEmoji').value.trim() || '🧸',
+        name: $('itemName').value.trim(),
+        url: $('itemUrl').value.trim(),
+        gmail: $('itemGmail').value.trim(),
+        avatar: $('itemAvatar').value.trim(),
+        tags: $('itemTags').value.split(',').map(t => t.trim()).filter(Boolean),
+        note: $('itemNote').value.trim(),
+        pinned: $('itemPinned').checked,
+        clicks: existing ? existing.clicks || 0 : 0,
+        lastOpened: existing ? existing.lastOpened || Date.now() : Date.now(),
+        updatedAt: Date.now()
+      };
+      if (existing) Object.assign(existing, payload);
+      else state.items.unshift(payload);
+      await persistState();
+      render();
+      $('itemModal').classList.add('hidden');
+      showToast(existing ? '💾 Đã cập nhật!' : '✨ Đã thêm mới!');
+    });
 
-      $('exportBtn').addEventListener('click', exportData);
-      $('importBtn').addEventListener('click', () => $('importFile').click());
-      $('importFile').addEventListener('change', (e) => {
-        importData(e.target.files[0]);
-        e.target.value = '';
-      });
-
-      $('addBtn').addEventListener('click', openAddModal);
-      $('closeModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
-      $('cancelModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
-
-      $('itemUrl').addEventListener('input', updatePreview);
-      $('itemGmail').addEventListener('input', updatePreview);
-
-      document.querySelectorAll('.emoji-pick').forEach(btn => {
-        btn.addEventListener('click', () => {
-          $('itemEmoji').value = btn.textContent.trim();
-        });
-      });
-
-      $('itemForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = $('editId').value || 'item_' + Date.now();
-        const existing = state.items.find(i => i.id === id);
-
-        const payload = {
-          id,
-          type: $('itemType').value,
-          emoji: $('itemEmoji').value.trim() || '🧸',
-          name: $('itemName').value.trim(),
-          url: $('itemUrl').value.trim(),
-          gmail: $('itemGmail').value.trim(),
-          avatar: $('itemAvatar').value.trim(),
-          tags: $('itemTags').value.split(',').map(t => t.trim()).filter(Boolean),
-          note: $('itemNote').value.trim(),
-          pinned: $('itemPinned').checked,
-          clicks: existing ? existing.clicks || 0 : 0,
-          lastOpened: existing ? existing.lastOpened || Date.now() : Date.now(),
-          updatedAt: Date.now(),
-        };
-
-        if (existing) {
-          Object.assign(existing, payload);
-          showToast('💾 Đã cập nhật thành công!');
-        } else {
-          state.items.unshift(payload);
-          showToast('✨ Đã thêm mới thành công!');
-        }
-
-        saveState();
-        render();
-        $('itemModal').classList.add('hidden');
-      });
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.tab = btn.dataset.tab;
-          render();
-        });
-      });
-
-      $('searchInput').addEventListener('input', (e) => {
-        state.search = e.target.value;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tab = btn.dataset.tab;
         render();
       });
+    });
 
-      $('sortSelect').addEventListener('change', (e) => {
-        state.sort = e.target.value;
-        render();
-      });
+    $('searchInput').addEventListener('input', (e) => { state.search = e.target.value; render(); });
+    $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 
-      // Banner modal
-      $('bannerBtn').addEventListener('click', () => {
-        $('bannerUrlInput').value = state.banner.startsWith('data:') ? '' : state.banner;
-        $('bannerModal').classList.remove('hidden');
-      });
-      $('closeBannerModal').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
-      $('cancelBannerBtn').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
-
-      $('saveBannerBtn').addEventListener('click', () => {
-        const url = $('bannerUrlInput').value.trim();
-        if (url) {
-          state.banner = url;
-          applyBanner();
-          saveState();
-          showToast('🖼️ Đã đổi ảnh banner!');
-        }
-        $('bannerModal').classList.add('hidden');
-      });
-
-      $('bannerFileInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.banner = reader.result;
-          applyBanner();
-          saveState();
-          showToast('🖼️ Đã tải ảnh banner lên!');
-          $('bannerModal').classList.add('hidden');
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
-      });
-
-      $('resetBannerBtn').addEventListener('click', () => {
-        state.banner = '';
+    $('bannerBtn').addEventListener('click', () => {
+      $('bannerUrlInput').value = state.banner.startsWith('data:') ? '' : state.banner;
+      $('bannerModal').classList.remove('hidden');
+    });
+    $('closeBannerModal').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
+    $('cancelBannerBtn').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
+    $('saveBannerBtn').addEventListener('click', async () => {
+      const url = $('bannerUrlInput').value.trim();
+      if (url) { state.banner = url; applyBanner(); await persistState(); showToast('🖼️ Đã đổi banner'); }
+      $('bannerModal').classList.add('hidden');
+    });
+    $('bannerFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        state.banner = reader.result;
         applyBanner();
-        saveState();
-        showToast('🌸 Đã quay về banner mặc định');
+        await persistState();
+        showToast('🖼️ Đã tải banner');
         $('bannerModal').classList.add('hidden');
-      });
-    }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+    $('resetBannerBtn').addEventListener('click', async () => {
+      state.banner = '';
+      applyBanner();
+      await persistState();
+      showToast('🌸 Banner mặc định');
+      $('bannerModal').classList.add('hidden');
+    });
 
-    loadState();
-    initEvents();
+    loadLocal();
+    updateAuthUI(null);
     render();
   </script>
 </body>
