@@ -107,7 +107,7 @@
       pointer-events: none;
     }
 
-    .modal-backdrop { background: rgba(10, 8, 12, 0.68); backdrop-filter: blur(6px); }
+    .modal-backdrop { background: rgba(10, 8, 12, 0.72); backdrop-filter: blur(6px); }
 
     input, select, textarea {
       background: rgba(255, 255, 255, 0.06);
@@ -147,8 +147,8 @@
           <span id="themeLabel">Strawberry</span>
         </button>
 
-        <button id="googleAuthBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Đăng nhập Google để đồng bộ">
-          <img id="userAvatarImg" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover" />
+        <button id="googleAuthBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Hồ sơ cá nhân & Đồng bộ Google">
+          <img id="userAvatarImg" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover border border-white/25" />
           <span id="googleAuthIcon">🔐</span>
           <span id="googleAuthLabel">Đăng nhập Google</span>
         </button>
@@ -237,7 +237,102 @@
     </section>
   </main>
 
-  <!-- Modal Thêm / Sửa -->
+  <!-- Modal Hồ Sơ Cá Nhân (Profile) -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
+      <!-- Banner Hồ Sơ -->
+      <div id="profileBannerBox" class="relative h-32 bg-cover bg-center" style="background-image: var(--banner-grad);">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25"></div>
+        <button id="closeProfileModal" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center text-sm backdrop-blur-sm transition">✕</button>
+        <div class="absolute bottom-2.5 right-3 flex items-center gap-1.5">
+          <label class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/50 hover:bg-black/70 text-white border border-white/20 cursor-pointer backdrop-blur-sm transition">
+            🖼️ Đổi banner
+            <input id="profileBannerFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="resetProfileBannerBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/45 hover:bg-black/65 text-white/90 border border-white/15 backdrop-blur-sm transition">Mặc định</button>
+        </div>
+      </div>
+
+      <!-- Avatar & Thông tin -->
+      <div class="px-6 pb-6">
+        <div class="relative -mt-12 mb-3 flex items-end justify-between gap-3">
+          <div class="relative group">
+            <img id="profileAvatarPreview" src="" alt="Avatar" class="w-20 h-20 rounded-full object-cover border-4 shadow-lg bg-black/30" style="border-color: var(--card);" />
+            <label class="absolute bottom-0 right-0 w-7 h-7 rounded-full flex items-center justify-center text-xs text-white cursor-pointer shadow-md border-2 transition hover:scale-105" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--card);" title="Tải ảnh avatar từ máy">
+              📷
+              <input id="profileAvatarFile" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 border" style="border-color: var(--border); color: var(--accent);">
+            ☁️ Đã đồng bộ Google
+          </span>
+        </div>
+
+        <div class="mb-4">
+          <h3 id="profileDisplayNameTitle" class="text-xl font-bold truncate">Phuongg Thanh</h3>
+          <p id="profileEmailText" class="text-xs truncate" style="color: var(--muted);">email@gmail.com</p>
+        </div>
+
+        <!-- Thống kê nhanh -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <div class="rounded-2xl p-3 bg-black/20 border text-center" style="border-color: var(--border);">
+            <div id="profileStatChar" class="text-lg font-bold">0</div>
+            <div class="text-[11px]" style="color: var(--muted);">🧸 Character đã lưu</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-black/20 border text-center" style="border-color: var(--border);">
+            <div id="profileStatWeb" class="text-lg font-bold">0</div>
+            <div class="text-[11px]" style="color: var(--muted);">🌐 Website đã lưu</div>
+          </div>
+        </div>
+
+        <!-- Form chỉnh sửa -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">Tên hiển thị</label>
+            <input id="profileNameInput" type="text" placeholder="Nhập tên của bạn..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL ảnh Avatar (hoặc bấm biểu tượng 📷)</label>
+            <input id="profileAvatarUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL ảnh Banner hồ sơ (hoặc bấm Đổi banner)</label>
+            <input id="profileBannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl text-xs" />
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
+          <button id="openLogoutConfirmBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 transition">
+            🚪 Đăng xuất
+          </button>
+          <button id="saveProfileBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">
+            💾 Lưu hồ sơ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hỏi Xác Nhận Đăng Xuất -->
+  <div id="logoutConfirmModal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="text-4xl">🥺</div>
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold">Đăng xuất khỏi Google?</h3>
+        <p class="text-xs leading-relaxed" style="color: var(--muted);">
+          Dữ liệu đã đồng bộ vẫn an toàn trên đám mây. Bạn có chắc chắn muốn đăng xuất không?
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-1">
+        <button id="cancelLogoutBtn" type="button" class="pill-btn px-5 py-2 rounded-full text-sm font-semibold">Hủy</button>
+        <button id="confirmLogoutBtn" type="button" class="px-5 py-2 rounded-full text-sm font-bold bg-rose-500 hover:bg-rose-600 text-white shadow-md transition">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Item -->
   <div id="itemModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
@@ -309,7 +404,7 @@
     </div>
   </div>
 
-  <!-- Modal Đổi Banner -->
+  <!-- Modal Đổi Banner Trang Chính -->
   <div id="bannerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -337,7 +432,7 @@
     </div>
   </div>
 
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl border toast-anim" style="background: var(--card); border-color: var(--accent);"></div>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl border toast-anim" style="background: var(--card); border-color: var(--accent);"></div>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
@@ -355,7 +450,15 @@
     };
 
     const STORAGE_KEY = 'personal_hub_state_v2';
-    const state = { items: [], theme: 'strawberry', banner: '', tab: 'all', search: '', sort: 'recent' };
+    const state = {
+      items: [],
+      theme: 'strawberry',
+      banner: '',
+      profile: { name: '', avatar: '', banner: '' },
+      tab: 'all',
+      search: '',
+      sort: 'recent'
+    };
     const $ = (id) => document.getElementById(id);
 
     const app = initializeApp(FIREBASE_CONFIG);
@@ -387,7 +490,12 @@
     }
 
     function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: state.items, theme: state.theme, banner: state.banner }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        items: state.items,
+        theme: state.theme,
+        banner: state.banner,
+        profile: state.profile
+      }));
     }
 
     async function persistState() {
@@ -398,6 +506,7 @@
             items: state.items,
             theme: state.theme,
             banner: state.banner,
+            profile: state.profile,
             updatedAt: Date.now()
           }, { merge: true });
         } catch (err) {
@@ -415,10 +524,59 @@
           state.items = Array.isArray(parsed.items) ? parsed.items : [];
           state.theme = parsed.theme === 'matcha' ? 'matcha' : 'strawberry';
           state.banner = typeof parsed.banner === 'string' ? parsed.banner : '';
+          state.profile = parsed.profile && typeof parsed.profile === 'object'
+            ? { name: parsed.profile.name || '', avatar: parsed.profile.avatar || '', banner: parsed.profile.banner || '' }
+            : { name: '', avatar: '', banner: '' };
         }
       } catch (_) {}
       applyTheme();
       applyBanner();
+    }
+
+    function getEffectiveName(user) {
+      return (state.profile.name || '').trim() || (user ? (user.displayName || user.email || 'Bạn') : 'Đăng nhập Google');
+    }
+
+    function getEffectiveAvatar(user) {
+      return (state.profile.avatar || '').trim() || (user ? (user.photoURL || '') : '');
+    }
+
+    function updateAuthUI(user) {
+      const img = $('userAvatarImg');
+      if (user) {
+        const avatar = getEffectiveAvatar(user);
+        const name = getEffectiveName(user);
+        img.src = avatar;
+        img.classList.toggle('hidden', !avatar);
+        $('googleAuthIcon').classList.toggle('hidden', !!avatar);
+        $('googleAuthLabel').textContent = name;
+        $('syncStatusText').textContent = '☁️ Đã đồng bộ Google';
+      } else {
+        img.classList.add('hidden');
+        $('googleAuthIcon').classList.remove('hidden');
+        $('googleAuthLabel').textContent = 'Đăng nhập Google';
+        $('syncStatusText').textContent = 'Lưu cục bộ';
+      }
+    }
+
+    function openProfileModal() {
+      if (!currentUser) return;
+      const name = getEffectiveName(currentUser);
+      const avatar = getEffectiveAvatar(currentUser);
+      const pBanner = state.profile.banner || '';
+
+      $('profileDisplayNameTitle').textContent = name;
+      $('profileEmailText').textContent = currentUser.email || '';
+      $('profileAvatarPreview').src = avatar || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
+      $('profileBannerBox').style.backgroundImage = pBanner ? `url("${pBanner}")` : 'var(--banner-grad)';
+      $('profileStatChar').textContent = state.items.filter(i => i.type === 'character').length;
+      $('profileStatWeb').textContent = state.items.filter(i => i.type === 'website').length;
+
+      $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
+      $('profileAvatarUrlInput').value = avatar.startsWith('data:') ? '' : (state.profile.avatar || '');
+      $('profileBannerUrlInput').value = pBanner.startsWith('data:') ? '' : pBanner;
+
+      $('profileModal').classList.remove('hidden');
     }
 
     function buildTargetUrl(rawUrl, gmail) {
@@ -602,22 +760,6 @@
       }
     }
 
-    function updateAuthUI(user) {
-      const img = $('userAvatarImg');
-      if (user) {
-        img.src = user.photoURL || '';
-        img.classList.toggle('hidden', !user.photoURL);
-        $('googleAuthIcon').classList.toggle('hidden', !!user.photoURL);
-        $('googleAuthLabel').textContent = user.displayName || user.email || 'Đã đăng nhập';
-        $('syncStatusText').textContent = '☁️ Đã đồng bộ Google';
-      } else {
-        img.classList.add('hidden');
-        $('googleAuthIcon').classList.remove('hidden');
-        $('googleAuthLabel').textContent = 'Đăng nhập Google';
-        $('syncStatusText').textContent = 'Lưu cục bộ';
-      }
-    }
-
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       updateAuthUI(user);
@@ -630,29 +772,115 @@
             state.items = Array.isArray(data.items) ? data.items : [];
             state.theme = data.theme === 'matcha' ? 'matcha' : 'strawberry';
             state.banner = typeof data.banner === 'string' ? data.banner : '';
+            if (data.profile && typeof data.profile === 'object') {
+              state.profile = {
+                name: data.profile.name || '',
+                avatar: data.profile.avatar || '',
+                banner: data.profile.banner || ''
+              };
+            }
             saveLocal();
             applyTheme();
             applyBanner();
+            updateAuthUI(currentUser);
             render();
-          } else if (state.items.length || state.banner) {
-            await setDoc(ref, { items: state.items, theme: state.theme, banner: state.banner, updatedAt: Date.now() }, { merge: true });
+          } else if (state.items.length || state.banner || state.profile.name) {
+            await setDoc(ref, {
+              items: state.items,
+              theme: state.theme,
+              banner: state.banner,
+              profile: state.profile,
+              updatedAt: Date.now()
+            }, { merge: true });
           }
         });
       }
     });
 
+    // Bấm vào tên/avatar: chưa đăng nhập thì đăng nhập, đã đăng nhập thì mở bảng hồ sơ
     $('googleAuthBtn').addEventListener('click', async () => {
+      if (currentUser) {
+        openProfileModal();
+        return;
+      }
       try {
-        if (currentUser) {
-          await signOut(auth);
-          showToast('👋 Đã đăng xuất Google');
-        } else {
-          await signInWithPopup(auth, provider);
-          showToast('🎉 Đăng nhập Google thành công!');
-        }
+        await signInWithPopup(auth, provider);
+        showToast('🎉 Đăng nhập Google thành công!');
       } catch (err) {
         console.error(err);
         showToast('⚠️ Đăng nhập Google thất bại');
+      }
+    });
+
+    // Profile modal events
+    $('closeProfileModal').addEventListener('click', () => $('profileModal').classList.add('hidden'));
+
+    $('profileAvatarFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.avatar = reader.result;
+        $('profileAvatarPreview').src = reader.result;
+        $('profileAvatarUrlInput').value = '';
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    $('profileBannerFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.banner = reader.result;
+        $('profileBannerBox').style.backgroundImage = `url("${reader.result}")`;
+        $('profileBannerUrlInput').value = '';
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    $('resetProfileBannerBtn').addEventListener('click', () => {
+      state.profile.banner = '';
+      $('profileBannerUrlInput').value = '';
+      $('profileBannerBox').style.backgroundImage = 'var(--banner-grad)';
+    });
+
+    $('saveProfileBtn').addEventListener('click', async () => {
+      const newName = $('profileNameInput').value.trim();
+      const newAvatarUrl = $('profileAvatarUrlInput').value.trim();
+      const newBannerUrl = $('profileBannerUrlInput').value.trim();
+
+      state.profile.name = newName;
+      if (newAvatarUrl) state.profile.avatar = newAvatarUrl;
+      if (newBannerUrl) state.profile.banner = newBannerUrl;
+
+      await persistState();
+      updateAuthUI(currentUser);
+      $('profileDisplayNameTitle').textContent = getEffectiveName(currentUser);
+      $('profileAvatarPreview').src = getEffectiveAvatar(currentUser) || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
+      $('profileBannerBox').style.backgroundImage = state.profile.banner ? `url("${state.profile.banner}")` : 'var(--banner-grad)';
+      showToast('💾 Đã lưu hồ sơ cá nhân!');
+      $('profileModal').classList.add('hidden');
+    });
+
+    // Hỏi xác nhận trước khi đăng xuất
+    $('openLogoutConfirmBtn').addEventListener('click', () => {
+      $('logoutConfirmModal').classList.remove('hidden');
+    });
+    $('cancelLogoutBtn').addEventListener('click', () => {
+      $('logoutConfirmModal').classList.add('hidden');
+    });
+    $('confirmLogoutBtn').addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+        $('logoutConfirmModal').classList.add('hidden');
+        $('profileModal').classList.add('hidden');
+        showToast('👋 Đã đăng xuất Google');
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ Lỗi khi đăng xuất');
       }
     });
 
@@ -664,7 +892,7 @@
     });
 
     $('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ items: state.items, theme: state.theme, banner: state.banner }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ items: state.items, theme: state.theme, banner: state.banner, profile: state.profile }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'personal-hub-backup.json';
@@ -685,9 +913,11 @@
             state.items = parsed.items;
             if (parsed.theme) state.theme = parsed.theme;
             if (typeof parsed.banner === 'string') state.banner = parsed.banner;
+            if (parsed.profile) state.profile = parsed.profile;
             await persistState();
             applyTheme();
             applyBanner();
+            updateAuthUI(currentUser);
             render();
             showToast(`📥 Đã nhập ${state.items.length} mục`);
           }
