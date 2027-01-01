@@ -202,10 +202,25 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .toast-anim { animation: toastIn 0.22s ease; }
+
+    html[data-mode="light"] header.site-header,
+    body[data-mode="light"] header.site-header {
+      background: rgba(255, 255, 255, 0.96) !important;
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      color: #3a2632 !important;
+      border-color: rgba(240, 98, 146, 0.28) !important;
+    }
+    html[data-mode="dark"] header.site-header,
+    body[data-mode="dark"] header.site-header {
+      background: rgba(26, 21, 27, 0.92) !important;
+      background-color: rgba(26, 21, 27, 0.92) !important;
+      color: #fceef5 !important;
+      border-color: rgba(244, 143, 177, 0.24) !important;
+    }
   </style>
 </head>
 <body class="pb-16">
-  <header class="sticky top-0 z-30 border-b backdrop-blur-md transition-colors duration-200" style="border-color: var(--border); background-color: var(--header-bg); color: var(--text);">
+  <header id="siteHeader" class="site-header sticky top-0 z-30 border-b backdrop-blur-md transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0 shrink-0">
         <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">🎀</div>
@@ -637,7 +652,16 @@
 
     function applyAppearance() {
       const root = document.documentElement;
+      const isLight = state.mode === 'light';
+      state.mode = isLight ? 'light' : 'dark';
       root.setAttribute('data-mode', state.mode);
+      document.body.setAttribute('data-mode', state.mode);
+      const hdr = $('siteHeader') || document.querySelector('header.site-header');
+      if (hdr) {
+        hdr.style.background = isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(26, 21, 27, 0.92)';
+        hdr.style.color = isLight ? '#3a2632' : '#fceef5';
+        hdr.style.borderColor = isLight ? 'rgba(240, 98, 146, 0.28)' : 'rgba(244, 143, 177, 0.24)';
+      }
       root.setAttribute('data-palette', state.palette === 'custom' ? 'strawberry' : state.palette);
 
       if (state.palette === 'custom' && state.customAccent) {
