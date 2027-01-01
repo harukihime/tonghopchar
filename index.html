@@ -9,10 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
+    :root,
+    html[data-mode="dark"] {
+      color-scheme: dark;
       --bg: #1c171d;
       --bg-dot: rgba(244, 143, 177, 0.09);
-      --header-bg: rgba(26, 21, 27, 0.8);
+      --header-bg: rgba(26, 21, 27, 0.85);
       --card: #272028;
       --card-hover: #322933;
       --text: #fceef5;
@@ -28,18 +30,19 @@
     }
 
     html[data-mode="light"] {
-      --bg: #fff5f8;
-      --bg-dot: rgba(240, 98, 146, 0.14);
-      --header-bg: rgba(255, 255, 255, 0.86);
-      --card: #ffffff;
-      --card-hover: #fff9fb;
-      --text: #3a2632;
-      --muted: #7a5c6c;
+      color-scheme: light;
+      --bg: #fff5f8 !important;
+      --bg-dot: rgba(240, 98, 146, 0.14) !important;
+      --header-bg: rgba(255, 255, 255, 0.92) !important;
+      --card: #ffffff !important;
+      --card-hover: #fff9fb !important;
+      --text: #3a2632 !important;
+      --muted: #7a5c6c !important;
       --border: rgba(240, 98, 146, 0.25);
-      --pill-bg: rgba(240, 98, 146, 0.08);
-      --input-bg: rgba(0, 0, 0, 0.035);
-      --option-bg: #ffffff;
-      --option-text: #3a2632;
+      --pill-bg: rgba(240, 98, 146, 0.08) !important;
+      --input-bg: rgba(0, 0, 0, 0.04) !important;
+      --option-bg: #ffffff !important;
+      --option-text: #3a2632 !important;
     }
 
     html[data-palette="matcha"] {
@@ -99,6 +102,12 @@
       --accent-2: #e66797;
       --border: rgba(248, 165, 194, 0.3);
       --banner-grad: linear-gradient(135deg, rgba(248, 165, 194, 0.88), rgba(255, 209, 220, 0.82));
+    }
+    html[data-mode="light"][data-palette="sakura"] {
+      --bg: #fff5f8 !important;
+      --text: #3a2632 !important;
+      --muted: #7a5c6c !important;
+      --pill-bg: rgba(230, 103, 151, 0.1) !important;
     }
 
     * { box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
@@ -196,7 +205,7 @@
   </style>
 </head>
 <body class="pb-16">
-  <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="border-color: var(--border); background: var(--header-bg);">
+  <header class="sticky top-0 z-30 border-b backdrop-blur-md transition-colors duration-200" style="border-color: var(--border); background-color: var(--header-bg); color: var(--text);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0 shrink-0">
         <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">🎀</div>
@@ -264,16 +273,16 @@
     <section class="glass-card rounded-3xl p-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
       <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
         <button data-tab="all" class="tab-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🌸 Tất cả</span><span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>🌸 Tất cả</span><span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px]" style="background: var(--input-bg);">0</span>
         </button>
         <button data-tab="character" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🧸 Character</span><span id="countChar" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>🧸 Character</span><span id="countChar" class="px-1.5 py-0.5 rounded-full text-[11px]" style="background: var(--input-bg);">0</span>
         </button>
         <button data-tab="website" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🌐 Website</span><span id="countWeb" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>🌐 Website</span><span id="countWeb" class="px-1.5 py-0.5 rounded-full text-[11px]" style="background: var(--input-bg);">0</span>
         </button>
         <button data-tab="pinned" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>📌 Đã ghim</span><span id="countPinned" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+          <span>📌 Đã ghim</span><span id="countPinned" class="px-1.5 py-0.5 rounded-full text-[11px]" style="background: var(--input-bg);">0</span>
         </button>
       </div>
 
