@@ -203,17 +203,17 @@
     }
     .toast-anim { animation: toastIn 0.22s ease; }
 
-    html[data-mode="light"] header.site-header,
-    body[data-mode="light"] header.site-header {
-      background: rgba(255, 255, 255, 0.96) !important;
-      background-color: rgba(255, 255, 255, 0.96) !important;
+    html[data-mode="light"] #siteHeader,
+    body[data-mode="light"] #siteHeader {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
       color: #3a2632 !important;
       border-color: rgba(240, 98, 146, 0.28) !important;
     }
-    html[data-mode="dark"] header.site-header,
-    body[data-mode="dark"] header.site-header {
-      background: rgba(26, 21, 27, 0.92) !important;
-      background-color: rgba(26, 21, 27, 0.92) !important;
+    html[data-mode="dark"] #siteHeader,
+    body[data-mode="dark"] #siteHeader {
+      background: #1a151b !important;
+      background-color: #1a151b !important;
       color: #fceef5 !important;
       border-color: rgba(244, 143, 177, 0.24) !important;
     }
@@ -592,10 +592,7 @@
 
   <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl border toast-anim" style="background: var(--card); border-color: var(--accent);"></div>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  <script>
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAMVYi3cq0Owm0xsib-3OS7jRqSXje6im4",
@@ -632,11 +629,72 @@
     };
     const $ = (id) => document.getElementById(id);
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
+    let app = null, auth = null, db = null, provider = null;
+    let fbSignInWithPopup = null, fbSignOut = null, fbDoc = null, fbSetDoc = null, fbOnSnapshot = null;
     let currentUser = null, unsubSnapshot = null;
+    let firebaseReady = false;
+
+    async function initFirebaseSafe() {
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+        ]);
+        app = appMod.initializeApp(FIREBASE_CONFIG);
+        auth = authMod.getAuth(app);
+        db = fsMod.getFirestore(app);
+        provider = new authMod.GoogleAuthProvider();
+        fbSignInWithPopup = authMod.signInWithPopup;
+        fbSignOut = authMod.signOut;
+        fbDoc = fsMod.doc;
+        fbSetDoc = fsMod.setDoc;
+        fbOnSnapshot = fsMod.onSnapshot;
+        firebaseReady = true;
+
+        authMod.onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAuthUI(user);
+          if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+          if (user) {
+            const ref = fbDoc(db, 'users', user.uid);
+            unsubSnapshot = fbOnSnapshot(ref, async (snap) => {
+              if (snap.exists()) {
+                const data = snap.data();
+                state.items = Array.isArray(data.items) ? data.items : [];
+                if (data.mode) state.mode = data.mode === 'light' ? 'light' : 'dark';
+                if (data.palette) state.palette = data.palette;
+                if (data.customAccent) state.customAccent = data.customAccent;
+                if (data.customAccent2) state.customAccent2 = data.customAccent2;
+                state.banner = typeof data.banner === 'string' ? data.banner : '';
+                if (data.profile && typeof data.profile === 'object') {
+                  state.profile = { name: data.profile.name || '', avatar: data.profile.avatar || '', banner: data.profile.banner || '' };
+                }
+                saveLocal();
+                applyAppearance();
+                applyBanner();
+                updateAuthUI(currentUser);
+                render();
+              } else if (state.items.length || state.banner || state.profile.name) {
+                await fbSetDoc(ref, {
+                  items: state.items,
+                  mode: state.mode,
+                  palette: state.palette,
+                  customAccent: state.customAccent,
+                  customAccent2: state.customAccent2,
+                  banner: state.banner,
+                  profile: state.profile,
+                  updatedAt: Date.now()
+                }, { merge: true });
+              }
+            });
+          }
+        });
+      } catch (err) {
+        console.warn('Firebase offline/blocked, chạy chế độ Lưu cục bộ:', err);
+        firebaseReady = false;
+      }
+    }
 
     function showToast(msg) {
       const toast = $('toast');
@@ -698,9 +756,9 @@
 
     async function persistState() {
       saveLocal();
-      if (currentUser && db) {
+      if (firebaseReady && currentUser && db && fbSetDoc && fbDoc) {
         try {
-          await setDoc(doc(db, 'users', currentUser.uid), {
+          await fbSetDoc(fbDoc(db, 'users', currentUser.uid), {
             items: state.items,
             mode: state.mode,
             palette: state.palette,
@@ -1006,44 +1064,7 @@
       }
     }
 
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      updateAuthUI(user);
-      if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
-      if (user) {
-        const ref = doc(db, 'users', user.uid);
-        unsubSnapshot = onSnapshot(ref, async (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            state.items = Array.isArray(data.items) ? data.items : [];
-            if (data.mode) state.mode = data.mode === 'light' ? 'light' : 'dark';
-            if (data.palette) state.palette = data.palette;
-            if (data.customAccent) state.customAccent = data.customAccent;
-            if (data.customAccent2) state.customAccent2 = data.customAccent2;
-            state.banner = typeof data.banner === 'string' ? data.banner : '';
-            if (data.profile && typeof data.profile === 'object') {
-              state.profile = { name: data.profile.name || '', avatar: data.profile.avatar || '', banner: data.profile.banner || '' };
-            }
-            saveLocal();
-            applyAppearance();
-            applyBanner();
-            updateAuthUI(currentUser);
-            render();
-          } else if (state.items.length || state.banner || state.profile.name) {
-            await setDoc(ref, {
-              items: state.items,
-              mode: state.mode,
-              palette: state.palette,
-              customAccent: state.customAccent,
-              customAccent2: state.customAccent2,
-              banner: state.banner,
-              profile: state.profile,
-              updatedAt: Date.now()
-            }, { merge: true });
-          }
-        });
-      }
-    });
+
 
     // Chế độ sáng/tối nhanh
     $('modeToggleBtn').addEventListener('click', async () => {
@@ -1081,8 +1102,12 @@
     // Hồ sơ cá nhân
     $('googleAuthBtn').addEventListener('click', async () => {
       if (currentUser) { openProfileModal(); return; }
+      if (!firebaseReady || !fbSignInWithPopup) {
+        showToast('⚠️ Chưa kết nối được Firebase (mở bằng http://localhost hoặc kiểm tra mạng)');
+        return;
+      }
       try {
-        await signInWithPopup(auth, provider);
+        await fbSignInWithPopup(auth, provider);
         showToast('🎉 Đăng nhập Google thành công!');
       } catch (err) {
         console.error(err);
@@ -1153,7 +1178,7 @@
     $('cancelLogoutBtn').addEventListener('click', () => $('logoutConfirmModal').classList.add('hidden'));
     $('confirmLogoutBtn').addEventListener('click', async () => {
       try {
-        await signOut(auth);
+        if (firebaseReady && fbSignOut) await fbSignOut(auth);
         $('logoutConfirmModal').classList.add('hidden');
         $('profileModal').classList.add('hidden');
         showToast('👋 Đã đăng xuất Google');
@@ -1291,6 +1316,7 @@
     loadLocal();
     updateAuthUI(null);
     render();
+    initFirebaseSafe();
   </script>
 </body>
 </html>
