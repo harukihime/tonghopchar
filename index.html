@@ -57,7 +57,6 @@
       padding: 20px 18px 56px;
     }
 
-    /* Header gọn 1 hàng, không rớt dòng */
     .topbar {
       display: flex;
       align-items: center;
@@ -152,7 +151,6 @@
       background: #fff5f8;
     }
 
-    /* Banner */
     .banner {
       margin-top: 16px;
       position: relative;
@@ -237,7 +235,6 @@
       white-space: nowrap;
     }
 
-    /* Toolbar: Tabs bên trái, Tìm kiếm + Sắp xếp + Thêm mới bên phải */
     .toolbar {
       margin-top: 16px;
       background: var(--surface);
@@ -326,7 +323,6 @@
       cursor: pointer;
     }
 
-    /* Grid cards */
     .grid {
       margin-top: 18px;
       display: grid;
@@ -471,7 +467,6 @@
       border-radius: 26px;
     }
 
-    /* Modal */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -559,7 +554,6 @@
       margin-top: 16px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       right: 18px;
@@ -597,10 +591,9 @@
 </head>
 <body data-theme="strawberry">
   <div class="container">
-    <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo">🍓</div>
+        <div class="brand-logo" id="brandLogo">🍓</div>
         <div>
           <div class="brand-title">Personal Hub</div>
           <div class="brand-sub">Character &amp; Website Vault</div>
@@ -619,7 +612,6 @@
       </div>
     </header>
 
-    <!-- Banner -->
     <section class="banner">
       <img id="bannerImg" class="banner-img" alt="Banner" />
       <div class="banner-overlay">
@@ -636,7 +628,6 @@
       </div>
     </section>
 
-    <!-- Toolbar: Tabs + Tìm kiếm + Sắp xếp + Thêm mới -->
     <section class="toolbar">
       <div class="tabs" id="tabs">
         <button class="tab active" data-tab="all" type="button">🌸 Tất cả <span class="tab-count" id="cntAll">0</span></button>
@@ -656,11 +647,9 @@
       </div>
     </section>
 
-    <!-- Grid -->
     <main class="grid" id="grid"></main>
   </div>
 
-  <!-- Modal Thêm / Sửa -->
   <div class="backdrop" id="itemModal">
     <div class="modal">
       <h2 id="modalTitle">Thêm mới</h2>
@@ -710,7 +699,6 @@
     </div>
   </div>
 
-  <!-- Modal Đổi Banner -->
   <div class="backdrop" id="bannerModal">
     <div class="modal">
       <h2>Đổi ảnh banner</h2>
@@ -730,12 +718,11 @@
     </div>
   </div>
 
-  <!-- Modal Đồng bộ (tùy chọn Firebase config lưu local) -->
   <div class="backdrop" id="syncModal">
     <div class="modal">
       <h2>Cấu hình đồng bộ đám mây (Firebase)</h2>
       <p style="font-size:13px;color:var(--muted);margin-top:0;">
-        Dữ liệu luôn tự lưu cục bộ trên trình duyệt. Nếu dán Firebase Web Config (JSON), ứng dụng sẽ đồng bộ thêm lên cloud.
+        Dữ liệu luôn tự lưu cục bộ trên trình duyệt. Nếu dán Firebase Web Config (JSON), ứng dụng sẽ lưu thêm cấu hình này.
       </p>
       <div class="field">
         <label for="firebaseConfigInput">Firebase Config JSON</label>
@@ -778,21 +765,42 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) Object.assign(state, JSON.parse(raw));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.theme = parsed.theme || "strawberry";
+          state.banner = typeof parsed.banner === "string" ? parsed.banner : "";
+          state.tab = parsed.tab || "all";
+          state.sort = parsed.sort || "recent";
+          state.items = Array.isArray(parsed.items) ? parsed.items : [];
+          state.firebaseConfig = typeof parsed.firebaseConfig === "string" ? parsed.firebaseConfig : "";
+        }
       } catch (_) {}
       applyTheme();
       applyBanner();
       updateSyncUI();
+      $("sortSelect").value = state.sort;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === state.tab));
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          banner: state.banner,
+          tab: state.tab,
+          sort: state.sort,
+          items: state.items,
+          firebaseConfig: state.firebaseConfig
+        }));
+      } catch (_) {
+        showToast("Không lưu được (ảnh có thể quá nặng)");
+      }
     }
 
     function applyTheme() {
       document.body.dataset.theme = state.theme;
       $("themeBtn").textContent = state.theme === "strawberry" ? "🍓 Strawberry" : "🍵 Matcha";
-      $(".brand-logo").textContent = state.theme === "strawberry" ? "🍓" : "🍵";
+      $("brandLogo").textContent = state.theme === "strawberry" ? "🍓" : "🍵";
     }
 
     function applyBanner() {
@@ -848,21 +856,21 @@
       $("cntPin").textContent = pinCount;
 
       const q = state.search.trim().toLowerCase();
-      let list = state.items.filter((item) => {
-        if (state.tab === "character" && item.type !== "character") return false;
-        if (state.tab === "website" && item.type !== "website") return false;
-        if (state.tab === "pinned" && !item.pinned) return false;
-        if (!q) return true;
-        const hay = `${item.name} ${item.note || ""} ${(item.tags || []).join(" ")} ${item.gmail || ""}`.toLowerCase();
-        return hay.includes(q);
-      });
-
-      list.sort((a, b) => {
-        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-        if (state.sort === "clicks") return (b.clicks || 0) - (a.clicks || 0);
-        if (state.sort === "name") return a.name.localeCompare(b.name, "vi");
-        return (b.lastOpened || b.updatedAt || 0) - (a.lastOpened || a.updatedAt || 0);
-      });
+      const list = state.items
+        .filter((item) => {
+          if (state.tab === "character" && item.type !== "character") return false;
+          if (state.tab === "website" && item.type !== "website") return false;
+          if (state.tab === "pinned" && !item.pinned) return false;
+          if (!q) return true;
+          const hay = `${item.name} ${item.note || ""} ${(item.tags || []).join(" ")} ${item.gmail || ""}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          if (state.sort === "clicks") return (b.clicks || 0) - (a.clicks || 0);
+          if (state.sort === "name") return a.name.localeCompare(b.name, "vi");
+          return (b.lastOpened || b.updatedAt || 0) - (a.lastOpened || a.updatedAt || 0);
+        });
 
       const grid = $("grid");
       if (!list.length) {
@@ -900,15 +908,15 @@
                   </div>
                 </div>
               </div>
-              <button class="icon-btn" type="button" onclick="openItem('${item.id}')">Mở ↗</button>
+              <button class="icon-btn" type="button" data-action="open" data-id="${escapeHtml(item.id)}">Mở ↗</button>
             </div>
             ${item.note ? `<p class="card-note">${escapeHtml(item.note)}</p>` : ""}
             ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
             <div class="card-footer">
               <span>${item.clicks || 0} lượt mở</span>
               <div class="card-actions">
-                <button class="icon-btn" type="button" onclick="editItem('${item.id}')">Sửa</button>
-                <button class="icon-btn" type="button" onclick="deleteItem('${item.id}')">Xóa</button>
+                <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(item.id)}">Sửa</button>
+                <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(item.id)}">Xóa</button>
               </div>
             </div>
           </article>`;
@@ -957,6 +965,15 @@
     }
 
     function initEvents() {
+      $("grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === "open") openItem(id);
+        if (action === "edit") editItem(id);
+        if (action === "delete") deleteItem(id);
+      });
+
       $("themeBtn").addEventListener("click", () => {
         state.theme = state.theme === "strawberry" ? "matcha" : "strawberry";
         applyTheme();
@@ -968,6 +985,7 @@
         if (!btn) return;
         state.tab = btn.dataset.tab;
         document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
+        saveState();
         render();
       });
 
@@ -978,6 +996,7 @@
 
       $("sortSelect").addEventListener("change", (e) => {
         state.sort = e.target.value;
+        saveState();
         render();
       });
 
@@ -991,6 +1010,10 @@
       });
 
       $("cancelModal").addEventListener("click", () => $("itemModal").classList.remove("open"));
+      $("itemModal").addEventListener("click", (e) => {
+        if (e.target === $("itemModal")) $("itemModal").classList.remove("open");
+      });
+
       $("itemUrl").addEventListener("input", updateUrlPreview);
       $("itemGmail").addEventListener("input", updateUrlPreview);
 
@@ -1023,13 +1046,15 @@
         showToast("Đã lưu thành công ✨");
       });
 
-      // Banner modal
       $("bannerBtn").addEventListener("click", () => {
         $("bannerUrlInput").value = state.banner.startsWith("data:") ? "" : state.banner;
         $("bannerFileInput").value = "";
         $("bannerModal").classList.add("open");
       });
       $("cancelBannerBtn").addEventListener("click", () => $("bannerModal").classList.remove("open"));
+      $("bannerModal").addEventListener("click", (e) => {
+        if (e.target === $("bannerModal")) $("bannerModal").classList.remove("open");
+      });
       $("clearBannerBtn").addEventListener("click", () => {
         state.banner = "";
         applyBanner();
@@ -1055,12 +1080,14 @@
         }
       });
 
-      // Sync modal
       $("syncBtn").addEventListener("click", () => {
         $("firebaseConfigInput").value = state.firebaseConfig || "";
         $("syncModal").classList.add("open");
       });
       $("cancelSyncBtn").addEventListener("click", () => $("syncModal").classList.remove("open"));
+      $("syncModal").addEventListener("click", (e) => {
+        if (e.target === $("syncModal")) $("syncModal").classList.remove("open");
+      });
       $("clearSyncBtn").addEventListener("click", () => {
         state.firebaseConfig = "";
         updateSyncUI();
@@ -1075,7 +1102,6 @@
         showToast("Đã lưu cấu hình đồng bộ");
       });
 
-      // Export / Import
       $("exportBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
@@ -1103,11 +1129,11 @@
           } catch (_) {
             showToast("File JSON không hợp lệ");
           }
+          e.target.value = "";
         };
         reader.readAsText(file);
       });
 
-      // Emoji chips
       $("emojiRow").innerHTML = EMOJIS.map((em) => `<button type="button" class="emoji-chip">${em}</button>`).join("");
       $("emojiRow").addEventListener("click", (e) => {
         const chip = e.target.closest(".emoji-chip");
