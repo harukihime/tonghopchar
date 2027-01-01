@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="strawberry">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Hub — Góc nhỏ lưu trữ Character & Website ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand (tròn trịa, dễ thương, hỗ trợ tiếng Việt đẹp) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==========================================
+           THEME VARIABLES: STRAWBERRY MILK & MATCHA LATTE
+           ========================================== */
+        :root, [data-theme="strawberry"] {
+            --bg-base: #fff7fa;
+            --bg-dot: #f9d5e5;
+            --surface: #ffffff;
+            --surface-soft: #fff0f6;
+            --surface-hover: #ffe5f0;
+            --border-soft: #f7cde0;
+            --border-strong: #f2a7c8;
+            --text-main: #5c3b4c;
+            --text-muted: #9e7588;
+            --accent-start: #ff8fb8;
+            --accent-end: #c4a7f5;
+            --accent-text: #d94c82;
+            --pill-active-bg: linear-gradient(135deg, #ff99be 0%, #c8aff7 100%);
+            --badge-char-bg: #f6eeff;
+            --badge-char-text: #8b5cf6;
+            --badge-char-border: #e4d4ff;
+            --badge-web-bg: #e8faf4;
+            --badge-web-text: #10b981;
+            --badge-web-border: #c3f0df;
+            --shadow-soft: 0 10px 28px -8px rgba(244, 143, 177, 0.28), 0 4px 12px -4px rgba(196, 167, 245, 0.18);
+            --shadow-hover: 0 18px 36px -10px rgba(244, 143, 177, 0.42), 0 8px 18px -6px rgba(196, 167, 245, 0.28);
+            --ring-focus: rgba(255, 143, 184, 0.35);
+            --header-bg: rgba(255, 247, 250, 0.85);
+            --gmail-bg: #fff2f7;
+            --gmail-text: #c24172;
+            --gmail-border: #f7c7da;
+        }
+
+        [data-theme="matcha"] {
+            --bg-base: #f5faf5;
+            --bg-dot: #cfe8d5;
+            --surface: #ffffff;
+            --surface-soft: #eef7ef;
+            --surface-hover: #e1f2e3;
+            --border-soft: #c9e4cf;
+            --border-strong: #9ad1a7;
+            --text-main: #2e4a38;
+            --text-muted: #688a74;
+            --accent-start: #76c893;
+            --accent-end: #99d98c;
+            --accent-text: #2f855a;
+            --pill-active-bg: linear-gradient(135deg, #6cc48c 0%, #a5db8f 100%);
+            --badge-char-bg: #fff6e5;
+            --badge-char-text: #d97706;
+            --badge-char-border: #fde2b8;
+            --badge-web-bg: #e7f6f2;
+            --badge-web-text: #0f766e;
+            --badge-web-border: #bce8de;
+            --shadow-soft: 0 10px 28px -8px rgba(118, 200, 147, 0.26), 0 4px 12px -4px rgba(153, 217, 140, 0.18);
+            --shadow-hover: 0 18px 36px -10px rgba(118, 200, 147, 0.40), 0 8px 18px -6px rgba(153, 217, 140, 0.26);
+            --ring-focus: rgba(118, 200, 147, 0.35);
+            --header-bg: rgba(245, 250, 245, 0.85);
+            --gmail-bg: #edf8f0;
+            --gmail-text: #2c7a52;
+            --gmail-border: #bfe0c9;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+            color: var(--text-main);
+            font-family: 'Quicksand', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom cute scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 9999px;
+            border: 2px solid var(--bg-base);
+        }
+
+        /* Reusable theme utilities */
+        .theme-header {
+            background: var(--header-bg);
+            border-bottom: 1.5px solid var(--border-soft);
+        }
+        .theme-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+        }
+        .theme-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-hover);
+        }
+        .theme-btn-primary {
+            background: var(--pill-active-bg);
+            color: #ffffff;
+            box-shadow: 0 6px 16px -4px var(--ring-focus);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        .theme-btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 20px -4px var(--ring-focus);
+        }
+        .theme-btn-primary:active {
+            transform: scale(0.97);
+        }
+        .theme-btn-soft {
+            background: var(--surface);
+            border: 1.5px solid var(--border-soft);
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+        .theme-btn-soft:hover {
+            background: var(--surface-soft);
+            border-color: var(--border-strong);
+        }
+        .theme-input {
+            background: var(--surface);
+            border: 1.5px solid var(--border-soft);
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+        .theme-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.75;
+        }
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--border-strong);
+            box-shadow: 0 0 0 4px var(--ring-focus);
+        }
+        .tab-active {
+            background: var(--pill-active-bg);
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px -2px var(--ring-focus);
+        }
+        .gmail-chip-active {
+            background: var(--pill-active-bg);
+            color: #ffffff !important;
+            border-color: transparent !important;
+            box-shadow: 0 4px 10px -2px var(--ring-focus);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Cute floating animation for logo */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(3deg); }
+        }
+        .float-cute {
+            animation: gentleFloat 3.6s ease-in-out infinite;
+        }
+        /* Pop-in animation for modal */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.93) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 theme-header backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
+            <!-- Brand & Auto-save Status -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="float-cute w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-sm border border-white/80" style="background: var(--pill-active-bg);">
+            <!-- Right Actions: Theme Toggle, Auth, Export/Import, Add -->
+            <div class="flex items-center gap-2">
+                <!-- Cute Theme Switcher Pill -->
+                <button id="themeToggleBtn" title="Đổi giao diện Strawberry Milk / Matcha Latte" class="theme-btn-soft inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-full cursor-pointer">
+                    <span id="themeIcon" class="text-sm">🍓</span>
+                    <span id="themeLabel" class="hidden sm:inline">Strawberry</span>
+                </button>
+
+                <!-- Auth / User Profile Pill -->
+                <button id="authBtn" class="theme-btn-soft inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-full cursor-pointer" title="Đăng nhập / Đồng bộ đám mây">
+                    <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Đồng bộ</span>
+                </button>
+                <div id="userProfileChip" class="hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-bold" style="background: var(--surface); border-color: var(--border-soft); color: var(--text-main);">
+                    <img id="userAvatar" src="" alt="Avatar" class="w-6 h-6 rounded-full object-cover hidden">
+                    <span id="userAvatarFallback" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] bg-pink-100 text-pink-600">☁️</span>
+                    <span id="userName" class="max-w-[90px] truncate hidden md:inline">Người dùng</span>
+                    <button id="logoutBtn" title="Đăng xuất" class="ml-0.5 text-rose-400 hover:text-rose-500 cursor-pointer">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Export / Import Desktop -->
+                <button id="exportBtn" title="Xuất file sao lưu JSON" class="hidden md:inline-flex theme-btn-soft items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-full">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Xuất</span>
+                </button>
+                <label for="importInput" title="Nhập dữ liệu từ file JSON" class="hidden md:inline-flex theme-btn-soft items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-full cursor-pointer">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Nhập</span>
+                </label>
+                <input type="file" id="importInput" accept=".json" class="hidden">
+
+                <!-- Mobile More Menu -->
+                <div class="relative md:hidden">
+                    <button id="mobileMenuBtn" class="theme-btn-soft p-2 rounded-full" aria-label="Menu thêm">
+                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                    </button>
+                    <div id="mobileDropdown" class="hidden absolute right-0 mt-2 w-44 rounded-2xl p-1.5 z-40" style="background: var(--surface); border: 1.5px solid var(--border-soft); box-shadow: var(--shadow-soft);">
+                        <button id="exportBtnMobile" class="w-full px-3 py-2 text-left text-xs font-semibold rounded-xl flex items-center gap-2 hover:opacity-80" style="color: var(--text-main);">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất file JSON
+                        </button>
+                        <label for="importInput" class="w-full px-3 py-2 text-left text-xs font-semibold rounded-xl flex items-center gap-2 cursor-pointer hover:opacity-80" style="color: var(--text-main);">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nhập file JSON
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Add New Button -->
+                <button id="addNewBtn" class="theme-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold rounded-full">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Thêm mới</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+
+        <!-- Cute Pastel Hero Banner -->
+        <section id="heroBanner" class="relative overflow-hidden rounded-3xl p-6 sm:p-8 border-2 transition-all duration-300" style="border-color: var(--border-soft); box-shadow: var(--shadow-soft); background: var(--pill-active-bg);">
+            <!-- Optional Custom Banner Image Layer -->
+            <div id="bannerImageLayer" class="hidden absolute inset-0 bg-cover bg-center"></div>
+            <!-- Soft Overlay for Readability -->
+            <div id="bannerOverlay" class="absolute inset-0 transition-opacity duration-300" style="background: linear-gradient(120deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 60%, rgba(255,255,255,0.18) 100%);"></div>
+
+            <!-- Decorative Cute SVG Shapes (Clouds & Sparkles) -->
+            <svg class="absolute -bottom-6 -right-6 w-48 h-48 text-white/25 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M40 140c-22 0-40-18-40-40 0-19 13-35 31-39 7-24 29-41 55-41 31 0 56 25 56 56 0 2 0 4-.2 6C159 86 172 101 172 120c0 22-18 40-40 40H40z"/>
+            </svg>
+            <svg class="absolute top-4 right-16 w-8 h-8 text-white/60 float-cute pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+            </svg>
+            <svg class="absolute bottom-5 right-36 w-5 h-5 text-white/50 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+            </svg>
+
+            <!-- Banner Content -->
+            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-xs font-bold shadow-sm" style="color: var(--accent-text);">
+                        <span>🎀</span>
+                        <span>Góc nhỏ sáng tạo của bạn</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white drop-shadow-sm tracking-tight">
+                        Chào mừng bạn quay lại! ✨
+                    </h2>
+                    <p class="text-xs sm:text-sm font-semibold text-white/95 drop-shadow-sm leading-relaxed">
+                        Lưu giữ mọi Character &amp; Website yêu thích — bấm vào là tự động lưu lượt mở và nhảy thẳng vào đúng Gmail trên Google AI Studio.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Quick Stats Pills -->
+                    <div class="flex items-center gap-2 bg-white/85 backdrop-blur-sm px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="color: var(--text-main);">
+                        <span>🧸 <span id="bannerCharCount">0</span> Character</span>
+                        <span class="opacity-30">|</span>
+                        <span>🫧 <span id="bannerWebCount">0</span> Website</span>
+                    </div>
+
+                    <!-- Change Banner Button -->
+                    <button id="openBannerModalBtn" class="inline-flex items-center gap-1.5 bg-white/90 hover:bg-white px-4 py-2 rounded-full text-xs font-bold shadow-sm transition-transform hover:scale-105 cursor-pointer" style="color: var(--accent-text);">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                        <span>Đổi ảnh banner</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Bar: Category Tabs, Search & Sort -->
+        <section class="space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Category Pill Tabs -->
+                <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full self-start" style="background: var(--surface); border: 1.5px solid var(--border-soft); box-shadow: var(--shadow-soft);">
+                    <button data-tab="all" class="tab-btn tab-active px-4 py-1.5 text-xs sm:text-sm font-bold rounded-full transition-all flex items-center gap-1.5">
+                        <span>🌸 Tất cả</span>
+                        <span id="countAll" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/30">0</span>
+                    </button>
+                    <button data-tab="character" class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-bold rounded-full transition-all flex items-center gap-1.5" style="color: var(--text-muted);">
+                        <span>🧸 Character</span>
+                        <span id="countChar" class="px-1.5 py-0.5 text-[11px] rounded-full" style="background: var(--surface-soft);">0</span>
+                    </button>
+                    <button data-tab="website" class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-bold rounded-full transition-all flex items-center gap-1.5" style="color: var(--text-muted);">
+                        <span>🫧 Website</span>
+                        <span id="countWeb" class="px-1.5 py-0.5 text-[11px] rounded-full" style="background: var(--surface-soft);">0</span>
+                    </button>
+                    <button data-tab="favorite" class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-bold rounded-full transition-all flex items-center gap-1.5" style="color: var(--text-muted);">
+                        <span>💌 Đã ghim</span>
+                        <span id="countFav" class="px-1.5 py-0.5 text-[11px] rounded-full" style="background: var(--surface-soft);">0</span>
+                    </button>
+                </div>
+
+                <!-- Search Input & Sort Select -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+                    <div class="relative flex-1 lg:w-72">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Tìm tên, tag hoặc ghi chú..."
+                            class="theme-input w-full pl-10 pr-9 py-2.5 text-sm font-medium rounded-full"
+                        >
+                        <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:opacity-75" style="color: var(--text-muted);">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <select id="sortSelect" aria-label="Sắp xếp" class="theme-input px-4 py-2.5 text-xs font-bold rounded-full cursor-pointer">
+                        <option value="recent">🕒 Gần đây nhất</option>
+                        <option value="popular">🔥 Mở nhiều nhất</option>
+                        <option value="name">🔤 Tên A–Z</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Grid -->
+        <section id="itemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Rendered dynamically -->
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 px-6 text-center rounded-3xl border-2 border-dashed" style="background: var(--surface); border-color: var(--border-soft);">
+            <div class="text-5xl mb-3 float-cute">🧸</div>
+            <h3 class="text-base font-bold" style="color: var(--text-main);">Chưa tìm thấy bé nào ở đây nè</h3>
+            <p class="text-xs sm:text-sm font-medium mt-1.5 max-w-sm" style="color: var(--text-muted);">
+                Thử đổi bộ lọc hoặc bấm nút <strong>"Thêm mới"</strong> để cất giữ Character hay Website yêu thích của bạn nhé ✨
+            </p>
+        </div>
+    </main>
+
+    <!-- Cute Footer -->
+    <footer class="py-6 mt-8 border-t" style="border-color: var(--border-soft);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium" style="color: var(--text-muted);">
+            <p>Được làm với sự dịu dàng 🌸 Mọi dữ liệu tự động lưu ngay trên trình duyệt của bạn.</p>
+            <p class="flex items-center gap-1.5">
+                <span>✨ Tự động gắn</span>
+                <code class="px-2 py-0.5 rounded-full font-mono text-[11px]" style="background: var(--surface-soft); color: var(--accent-text);">?authuser=</code>
+                <span>cho Google AI Studio</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Add / Edit Modal -->
+    <div id="itemModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+        <div class="animate-pop rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto" style="background: var(--surface); border: 2px solid var(--border-soft); box-shadow: var(--shadow-hover);">
+            <!-- Modal Header -->
+            <div class="sticky top-0 px-6 py-4 flex items-center justify-between z-10 rounded-t-3xl" style="background: var(--surface-soft); border-bottom: 1.5px solid var(--border-soft);">
+                <h2 id="modalTitle" class="text-base font-bold flex items-center gap-2" style="color: var(--text-main);">
+                    <span>✨ Thêm mục mới</span>
+                </h2>
+                <button id="closeModalBtn" class="p-1.5 rounded-full transition-colors hover:bg-white/70" style="color: var(--text-muted);">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="itemForm" class="p-6 space-y-4">
+                <input type="hidden" id="itemId">
+
+                <!-- Type Switcher -->
+                <div>
+                    <label class="block text-xs font-bold mb-2" style="color: var(--text-muted);">Phân loại</label>
+                    <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full" style="background: var(--surface-soft); border: 1.5px solid var(--border-soft);">
+                        <button type="button" data-type="character" class="type-select-btn tab-active py-2 text-xs font-bold rounded-full flex items-center justify-center gap-1.5 transition-all">
+                            <span>🧸 Character</span>
+                        </button>
+                        <button type="button" data-type="website" class="type-select-btn py-2 text-xs font-bold rounded-full flex items-center justify-center gap-1.5 transition-all" style="color: var(--text-muted);">
+                            <span>🫧 Website</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Name & Tag -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label id="nameLabel" for="itemName" class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">Tên nhân vật <span class="text-rose-400">*</span></label>
+                        <input type="text" id="itemName" required placeholder="VD: Mochi — Pháp sư bánh ngọt" class="theme-input w-full px-4 py-2.5 text-sm font-medium rounded-2xl">
+                    </div>
+                    <div>
+                        <label id="tagLabel" for="itemTag" class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">Tag / Thế giới</label>
+                        <input type="text" id="itemTag" placeholder="VD: Fantasy, Cozy, Dev..." class="theme-input w-full px-4 py-2.5 text-sm font-medium rounded-2xl">
+                    </div>
+                </div>
+
+                <!-- URL -->
+                <div>
+                    <label for="itemUrl" class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">Đường dẫn URL (Google AI Studio / Web) <span class="text-rose-400">*</span></label>
+                    <input type="url" id="itemUrl" required placeholder="https://aistudio.google.com/prompts/..." class="theme-input w-full px-4 py-2.5 text-xs font-mono rounded-2xl">
+                </div>
+
+                <!-- Linked Gmail & Live Preview -->
+                <div class="p-4 rounded-2xl space-y-2.5" style="background: var(--surface-soft); border: 1.5px dashed var(--border-strong);">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <label for="itemGmail" class="text-xs font-bold flex items-center gap-1.5" style="color: var(--accent-text);">
+                            <span>💌 Gmail liên kết (tự nhảy đúng tài khoản)</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold" style="color: var(--text-muted);">
+                            <input type="checkbox" id="forceAiStudio" class="rounded accent-pink-400">
+                            <span>Luôn gắn authuser</span>
+                        </label>
+                    </div>
+                    <input type="text" id="itemGmail" list="gmailSuggestions" placeholder="VD: abc@gmail.com hoặc số thứ tự 0, 1, 2" class="theme-input w-full px-4 py-2 text-sm font-medium rounded-xl">
+                    <datalist id="gmailSuggestions"></datalist>
+
+                    <!-- Live URL Preview Box -->
+                    <div id="urlPreviewBox" class="hidden text-[11px] break-all px-3 py-2 rounded-xl" style="background: var(--surface); border: 1px solid var(--border-soft); color: var(--text-muted);">
+                        <span class="font-bold" style="color: var(--accent-text);">🔗 Link sẽ mở: </span>
+                        <span id="urlPreviewText" class="font-mono" style="color: var(--text-main);"></span>
+                    </div>
+                </div>
+
+                <!-- Emoji Avatar Picker & Optional Image URL -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold" style="color: var(--text-main);">Chọn Emoji đại diện hoặc dán URL ảnh (tùy chọn)</label>
+                    <div id="emojiPicker" class="flex items-center gap-1.5 flex-wrap">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <input type="hidden" id="itemEmoji" value="🧸">
+                    <input type="url" id="itemAvatar" placeholder="Hoặc dán link ảnh https://... (sẽ ưu tiên hơn emoji)" class="theme-input w-full px-4 py-2 text-xs font-medium rounded-2xl mt-1">
+                </div>
+
+                <!-- Description / Notes -->
+                <div>
+                    <label id="descLabel" for="itemDesc" class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">Ghi chú / Backstory / System Prompt</label>
+                    <textarea id="itemDesc" rows="3" placeholder="Viết vài dòng dễ thương về nhân vật hoặc ghi chú website..." class="theme-input w-full px-4 py-2.5 text-sm font-medium rounded-2xl resize-y"></textarea>
+                </div>
+
+                <!-- Favorite Toggle -->
+                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold pt-1" style="color: var(--text-main);">
+                    <input type="checkbox" id="itemFav" class="w-4 h-4 rounded accent-pink-400">
+                    <span>💌 Ghim bé này lên đầu danh sách</span>
+                </label>
+
+                <!-- Form Actions -->
+                <div class="flex items-center justify-end gap-2 pt-3 border-t" style="border-color: var(--border-soft);">
+                    <button type="button" id="cancelModalBtn" class="theme-btn-soft px-5 py-2.5 text-xs font-bold rounded-full">
+                        Hủy nha
+                    </button>
+                    <button type="submit" class="theme-btn-primary px-6 py-2.5 text-xs font-bold rounded-full">
+                        Lưu lại nè ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal (Cute, No alert/confirm) -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+        <div class="animate-pop rounded-3xl w-full max-w-sm p-6 space-y-4 text-center" style="background: var(--surface); border: 2px solid var(--border-soft); box-shadow: var(--shadow-hover);">
+            <div class="text-4xl">🥺</div>
+            <div>
+                <h3 class="text-base font-bold" style="color: var(--text-main);">Bạn muốn xóa mục này thật sao?</h3>
+                <p id="deleteItemName" class="text-xs font-medium mt-1.5" style="color: var(--text-muted);">Hành động này không thể hoàn tác đâu nhé.</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-2">
+                <button id="cancelDeleteBtn" class="theme-btn-soft px-5 py-2 text-xs font-bold rounded-full">Giữ lại</button>
+                <button id="confirmDeleteBtn" class="px-5 py-2 text-xs font-bold text-white bg-rose-400 hover:bg-rose-500 rounded-full transition-colors">Xóa luôn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customize Banner Modal -->
+    <div id="bannerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+        <div class="animate-pop rounded-3xl w-full max-w-md p-6 space-y-4" style="background: var(--surface); border: 2px solid var(--border-soft); box-shadow: var(--shadow-hover);">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold flex items-center gap-2" style="color: var(--text-main);">
+                    <span>🖼️ Tùy chỉnh ảnh banner</span>
+                </h3>
+                <button id="closeBannerModalBtn" class="p-1.5 rounded-full hover:bg-pink-50" style="color: var(--text-muted);">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label for="bannerUrlInput" class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">Dán URL ảnh banner</label>
+                    <input type="url" id="bannerUrlInput" placeholder="https://..." class="theme-input w-full px-4 py-2.5 text-xs font-medium rounded-2xl">
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--text-muted);">
+                    <span class="flex-1 border-t" style="border-color: var(--border-soft);"></span>
+                    <span>hoặc</span>
+                    <span class="flex-1 border-t" style="border-color: var(--border-soft);"></span>
+                </div>
+
+                <label for="bannerFileInput" class="theme-btn-soft w-full py-2.5 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>Tải ảnh từ máy tính</span>
+                </label>
+                <input type="file" id="bannerFileInput" accept="image/*" class="hidden">
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border-soft);">
+                <button id="resetBannerBtn" class="theme-btn-soft px-4 py-2 text-xs font-bold rounded-full">Về mặc định</button>
+                <div class="flex items-center gap-2">
+                    <button id="cancelBannerBtn" class="theme-btn-soft px-4 py-2 text-xs font-bold rounded-full">Đóng</button>
+                    <button id="saveBannerUrlBtn" class="theme-btn-primary px-5 py-2 text-xs font-bold rounded-full">Áp dụng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cute Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full text-xs font-bold" style="background: var(--surface); border: 2px solid var(--border-strong); color: var(--text-main); box-shadow: var(--shadow-hover);">
+            <span id="toastEmoji" class="text-sm">✨</span>
+            <span id="toastMessage">Đã lưu rồi nè ✨</span>
+        </div>
+    </div>
+
+    <!-- Cloud Auth Modal -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+        <div class="animate-pop rounded-3xl w-full max-w-sm p-6 space-y-4 text-center" style="background: var(--surface); border: 2px solid var(--border-soft); box-shadow: var(--shadow-hover);">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold flex items-center gap-2" style="color: var(--text-main);">
+                    <span>☁️ Đồng bộ đám mây</span>
+                </h3>
+                <button id="closeAuthModalBtn" class="p-1.5 rounded-full hover:bg-pink-50" style="color: var(--text-muted);">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs font-medium leading-relaxed" style="color: var(--text-muted);">
+                Đăng nhập để tự động đồng bộ Character, Website, theme và ảnh banner giữa điện thoại và máy tính theo thời gian thực ✨
+            </p>
+            <button id="googleSignInBtn" type="button" class="theme-btn-primary w-full py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2">
+                <span>🔐 Đăng nhập bằng Google</span>
+            </button>
+            <div class="flex items-center gap-2 text-[11px] font-semibold" style="color: var(--text-muted);">
+                <span class="flex-1 border-t" style="border-color: var(--border-soft);"></span>
+                <span>hoặc dùng Email</span>
+                <span class="flex-1 border-t" style="border-color: var(--border-soft);"></span>
+            </div>
+            <form id="emailAuthForm" class="space-y-2.5 text-left">
+                <input type="email" id="authEmailInput" required placeholder="Email của bạn..." class="theme-input w-full px-4 py-2 text-xs font-medium rounded-2xl">
+                <input type="password" id="authPassInput" required minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự)" class="theme-input w-full px-4 py-2 text-xs font-medium rounded-2xl">
+                <button type="submit" class="theme-btn-soft w-full py-2 rounded-full text-xs font-bold">
+                    Đăng nhập / Tạo tài khoản
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            onAuthStateChanged,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            deleteDoc,
+            onSnapshot,
+            collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * ==========================================
+         * FIREBASE SETUP (Mandatory Rules Compliant)
+         * ==========================================
+         */
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'personal-hub-cute';
+        const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeItems = null;
+        let unsubscribeSettings = null;
+
+        if (hasFirebaseConfig) {
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+            } catch (e) {
+                console.error('Lỗi khởi tạo Firebase:', e);
+            }
+        }
+
+        function updateSyncStatus(text, colorClass = 'bg-emerald-400', animate = false) {
+            const statusEl = document.getElementById('saveStatus');
+            if (!statusEl) return;
+            statusEl.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass} ${animate ? 'animate-ping' : ''}"></span><span>${text}</span>`;
+        }
+
+        function updateUserUI(user) {
+            const authBtn = document.getElementById('authBtn');
+            const chip = document.getElementById('userProfileChip');
+            const avatar = document.getElementById('userAvatar');
+            const fallback = document.getElementById('userAvatarFallback');
+            const nameEl = document.getElementById('userName');
+
+            if (user && !user.isAnonymous) {
+                authBtn.classList.add('hidden');
+                chip.classList.remove('hidden');
+                chip.classList.add('inline-flex');
+                nameEl.textContent = user.displayName || user.email || 'Đã đăng nhập';
+                if (user.photoURL) {
+                    avatar.src = user.photoURL;
+                    avatar.classList.remove('hidden');
+                    fallback.classList.add('hidden');
+                } else {
+                    avatar.classList.add('hidden');
+                    fallback.classList.remove('hidden');
+                }
+            } else {
+                authBtn.classList.remove('hidden');
+                chip.classList.add('hidden');
+                chip.classList.remove('inline-flex');
+            }
+        }
+
+        async function syncItemToCloud(item) {
+            if (!db || !currentUser) return;
+            updateSyncStatus('Đang đồng bộ...', 'bg-amber-400', true);
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'items', item.id);
+                await setDoc(ref, item);
+                updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-400');
+            } catch (e) {
+                console.error('Lỗi lưu item lên Firestore:', e);
+                updateSyncStatus('Chế độ cục bộ', 'bg-rose-400');
+            }
+        }
+
+        async function deleteItemFromCloud(itemId) {
+            if (!db || !currentUser) return;
+            updateSyncStatus('Đang đồng bộ...', 'bg-amber-400', true);
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'items', itemId);
+                await deleteDoc(ref);
+                updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-400');
+            } catch (e) {
+                console.error('Lỗi xóa item trên Firestore:', e);
+                updateSyncStatus('Chế độ cục bộ', 'bg-rose-400');
+            }
+        }
+
+        async function syncSettingsToCloud() {
+            if (!db || !currentUser) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'preferences');
+                await setDoc(ref, {
+                    theme: state.theme,
+                    bannerUrl: state.bannerUrl,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {
+                console.error('Lỗi lưu settings lên Firestore:', e);
+            }
+        }
+
+        function subscribeCloudData(user) {
+            if (unsubscribeItems) unsubscribeItems();
+            if (unsubscribeSettings) unsubscribeSettings();
+            if (!db || !user) return;
+
+            const itemsCol = collection(db, 'artifacts', appId, 'users', user.uid, 'items');
+            unsubscribeItems = onSnapshot(itemsCol, (snapshot) => {
+                if (snapshot.empty) {
+                    // Đẩy dữ liệu hiện có lên đám mây nếu là lần đầu
+                    state.items.forEach(item => syncItemToCloud(item));
+                } else {
+                    state.items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    render();
+                }
+                updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-400');
+            }, (error) => {
+                console.error('Lỗi lắng nghe items:', error);
+                updateSyncStatus('Chế độ cục bộ', 'bg-rose-400');
+            });
+
+            const settingsRef = doc(db, 'artifacts', appId, 'users', user.uid, 'settings', 'preferences');
+            unsubscribeSettings = onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.theme && data.theme !== state.theme) applyTheme(data.theme, false);
+                    if (typeof data.bannerUrl === 'string' && data.bannerUrl !== state.bannerUrl) applyBanner(data.bannerUrl, false);
+                }
+            }, (error) => {
+                console.error('Lỗi lắng nghe settings:', error);
+            });
+        }
+
+        async function initFirebaseAuth() {
+            if (!auth) {
+                updateSyncStatus('Chế độ cục bộ', 'bg-amber-400');
+                return;
+            }
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.error('Lỗi xác thực ban đầu:', e);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                updateUserUI(user);
+                if (user) {
+                    subscribeCloudData(user);
+                } else {
+                    updateSyncStatus('Chế độ cục bộ', 'bg-amber-400');
+                }
+            });
+        }
+
+        /**
+         * ==========================================
+         * CONFIG & DEFAULT DATA
+         * ==========================================
+         */
+        const STORAGE_KEY = 'personal_hub_cute_v1';
+        const THEME_KEY = 'personal_hub_cute_theme_v1';
+        const BANNER_KEY = 'personal_hub_cute_banner_v1';
+
+        const EMOJI_OPTIONS = ['🧸', '🎀', '🌸', '🍓', '🍵', '🐱', '🐰', '🦋', '🌙', '✨', '🫧', '💌', '🍰', '🎨', '💻'];
+
+        const DEFAULT_ITEMS = [
+            {
+                id: 'cute-char-1',
+                type: 'character',
+                name: 'Mochi — Pháp sư Bánh Ngọt',
+                tag: 'Cozy Fantasy',
+                desc: 'Cô phù thủy nhỏ sống trong tiệm bánh trên mây, luôn sẵn sàng lắng nghe bạn tâm sự và cùng viết nên những câu chuyện dịu dàng trên Google AI Studio.',
+                emoji: '🍰',
+                avatar: '',
+                url: 'https://aistudio.google.com/prompts/new_chat',
+                gmail: 'story.cute@gmail.com',
+                forceAuthUser: false,
+                favorite: true,
+                clicks: 14,
+                lastAccessed: Date.now() - 1000 * 60 * 25,
+                createdAt: Date.now() - 1000 * 60 * 60 * 24 * 3
+            },
+            {
+                id: 'cute-char-2',
+                type: 'character',
+                name: 'Bơ — Trợ lý Code Siêu Ngoan',
+                tag: 'Study / Dev',
+                desc: 'Chuyên gia giải thích code dễ hiểu, review giao diện xinh xắn và sửa bug cực kỳ kiên nhẫn. Luôn nhắc bạn uống nước khi làm việc khuya.',
+                emoji: '🍵',
+                avatar: '',
+                url: 'https://aistudio.google.com/app/prompts/new_chat',
+                gmail: 'work.dev@gmail.com',
+                forceAuthUser: false,
+                favorite: true,
+                clicks: 9,
+                lastAccessed: Date.now() - 1000 * 60 * 60 * 3,
+                createdAt: Date.now() - 1000 * 60 * 60 * 24 * 2
+            },
+            {
+                id: 'cute-web-1',
+                type: 'website',
+                name: 'Google AI Studio — Góc Sáng Tạo',
+                tag: 'AI Tool',
+                desc: 'Nơi thử nghiệm các prompt, tạo nhân vật mới và chạy các mô hình Gemini. Bấm vào là nhảy thẳng vào đúng Gmail làm việc luôn!',
+                emoji: '🫧',
+                avatar: '',
+                url: 'https://aistudio.google.com/',
+                gmail: 'work.dev@gmail.com',
+                forceAuthUser: false,
+                favorite: false,
+                clicks: 21,
+                lastAccessed: Date.now() - 1000 * 60 * 10,
+                createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5
+            }
+        ];
+
+        let state = {
+            items: [],
+            theme: 'strawberry', // 'strawberry' | 'matcha'
+            bannerUrl: '',
+            activeTab: 'all',    // 'all' | 'character' | 'website' | 'favorite'
+            sortBy: 'recent',    // 'recent' | 'popular' | 'name'
+            searchQuery: '',
+            formType: 'character',
+            deleteTargetId: null
+        };
+
+        function applyTheme(theme, pushCloud = true) {
+            state.theme = theme === 'matcha' ? 'matcha' : 'strawberry';
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (icon) icon.textContent = state.theme === 'matcha' ? '🍵' : '🍓';
+            if (label) label.textContent = state.theme === 'matcha' ? 'Matcha' : 'Strawberry';
+            if (pushCloud) syncSettingsToCloud();
+        }
+
+        function applyBanner(url, pushCloud = true) {
+            state.bannerUrl = (url || '').trim();
+            const imgLayer = document.getElementById('bannerImageLayer');
+            const overlay = document.getElementById('bannerOverlay');
+            if (state.bannerUrl) {
+                imgLayer.style.backgroundImage = `url("${state.bannerUrl.replace(/"/g, '\\"')}")`;
+                imgLayer.classList.remove('hidden');
+                overlay.style.background = 'linear-gradient(120deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.38) 100%)';
+            } else {
+                imgLayer.style.backgroundImage = '';
+                imgLayer.classList.add('hidden');
+                overlay.style.background = 'linear-gradient(120deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 60%, rgba(255,255,255,0.18) 100%)';
+            }
+            if (pushCloud) syncSettingsToCloud();
+        }
+
+        function loadState() {
+            applyTheme('strawberry', false);
+            applyBanner('', false);
+            state.items = [...DEFAULT_ITEMS];
+        }
+
+        function saveItems(showPulse = true) {
+            if (showPulse && currentUser && db) {
+                updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-400');
+            }
+        }
+
+        /**
+         * ==========================================
+         * GOOGLE AI STUDIO SMART URL BUILDER
+         * ==========================================
+         */
+        function buildTargetUrl(rawUrl, gmail, forceAuthUser = false) {
+            const trimmedUrl = (rawUrl || '').trim();
+            const trimmedGmail = (gmail || '').trim();
+            if (!trimmedUrl) return '';
+            if (!trimmedGmail) return trimmedUrl;
+
+            const isAiStudio = trimmedUrl.toLowerCase().includes('aistudio.google.com');
+            const isGoogleService = /google\.com/i.test(trimmedUrl);
+
+            if (!isAiStudio && !forceAuthUser && !isGoogleService) {
+                return trimmedUrl;
+            }
+
+            try {
+                const urlObj = new URL(trimmedUrl);
+                urlObj.searchParams.set('authuser', trimmedGmail);
+                return urlObj.toString();
+            } catch (e) {
+                const cleanBase = trimmedUrl.replace(/([?&])authuser=[^&]*(&|$)/, '$1').replace(/[?&]$/, '');
+                const sep = cleanBase.includes('?') ? '&' : '?';
+                return `${cleanBase}${sep}authuser=${encodeURIComponent(trimmedGmail)}`;
+            }
+        }
+
+        /**
+         * ==========================================
+         * HELPERS
+         * ==========================================
+         */
+        function formatRelativeTime(timestamp) {
+            if (!timestamp) return 'Chưa mở';
+            const diffSec = Math.floor((Date.now() - timestamp) / 1000);
+            if (diffSec < 60) return 'Vừa xong';
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} phút trước`;
+            const diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return `${diffHour} giờ trước`;
+            const diffDay = Math.floor(diffHour / 24);
+            if (diffDay < 30) return `${diffDay} ngày trước`;
+            return new Date(timestamp).toLocaleDateString('vi-VN');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function copyText(text, successMsg = 'Đã sao chép rồi nè ✨') {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(successMsg, '📋');
+            } catch (err) {
+                showToast('Chưa sao chép được 🥺', '⚠️');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message, emoji = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastEmoji').textContent = emoji;
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 2400);
+        }
+
+        /**
+         * ==========================================
+         * RENDERING
+         * ==========================================
+         */
+        function getUniqueGmails() {
+            const set = new Set();
+            state.items.forEach(item => {
+                if (item.gmail && item.gmail.trim()) set.add(item.gmail.trim());
+            });
+            return Array.from(set).sort();
+        }
+
+        function renderGmailSuggestions() {
+            const gmails = getUniqueGmails();
+            const datalist = document.getElementById('gmailSuggestions');
+            if (datalist) {
+                datalist.innerHTML = gmails.map(g => `<option value="${escapeHtml(g)}"></option>`).join('');
+            }
+        }
+
+        function updateCounts() {
+            const charCount = state.items.filter(i => i.type === 'character').length;
+            const webCount = state.items.filter(i => i.type === 'website').length;
+            document.getElementById('countAll').textContent = state.items.length;
+            document.getElementById('countChar').textContent = charCount;
+            document.getElementById('countWeb').textContent = webCount;
+            document.getElementById('countFav').textContent = state.items.filter(i => i.favorite).length;
+            const bannerChar = document.getElementById('bannerCharCount');
+            const bannerWeb = document.getElementById('bannerWebCount');
+            if (bannerChar) bannerChar.textContent = charCount;
+            if (bannerWeb) bannerWeb.textContent = webCount;
+        }
+
+        function getFilteredItems() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return state.items
+                .filter(item => {
+                    if (state.activeTab === 'character' && item.type !== 'character') return false;
+                    if (state.activeTab === 'website' && item.type !== 'website') return false;
+                    if (state.activeTab === 'favorite' && !item.favorite) return false;
+                    if (q) {
+                        const haystack = `${item.name} ${item.tag} ${item.desc} ${item.gmail} ${item.url}`.toLowerCase();
+                        return haystack.includes(q);
+                    }
+                    return true;
+                })
+                .sort((a, b) => {
+                    if (Boolean(b.favorite) !== Boolean(a.favorite)) return b.favorite ? 1 : -1;
+                    if (state.sortBy === 'popular') return (b.clicks || 0) - (a.clicks || 0);
+                    if (state.sortBy === 'name') return (a.name || '').localeCompare(b.name || '', 'vi');
+                    return (b.lastAccessed || 0) - (a.lastAccessed || 0);
+                });
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('itemsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const filtered = getFilteredItems();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            grid.innerHTML = filtered.map(item => {
+                const isChar = item.type === 'character';
+                const isAiStudio = (item.url || '').toLowerCase().includes('aistudio.google.com') || item.forceAuthUser;
+                const displayEmoji = item.emoji || (isChar ? '🧸' : '🫧');
+                const hasImage = item.avatar && item.avatar.trim();
+
+                return `
+                    <article
+                        data-id="${escapeHtml(item.id)}"
+                        class="theme-card group relative flex flex-col justify-between rounded-3xl p-5 cursor-pointer select-none"
+                    >
+                        <div>
+                            <!-- Top Row: Avatar + Title + Pin -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-start gap-3.5 min-w-0">
+                                    ${hasImage ? `
+                                        <img
+                                            src="${escapeHtml(item.avatar)}"
+                                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                            alt="${escapeHtml(item.name)}"
+                                            class="w-12 h-12 rounded-2xl object-cover shrink-0 border-2"
+                                            style="border-color: var(--border-soft);"
+                                        >
+                                        <div class="hidden w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 border-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
+                                            ${displayEmoji}
+                                        </div>
+                                    ` : `
+                                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 border-2" style="background: var(--surface-soft); border-color: var(--border-soft);">
+                                            ${displayEmoji}
+                                        </div>
+                                    `}
+                                    <div class="min-w-0">
+                                        <h3 class="text-[15px] font-bold truncate" style="color: var(--text-main);">
+                                            ${escapeHtml(item.name)}
+                                        </h3>
+                                        <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                                            <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full border" style="
+                                                background: ${isChar ? 'var(--badge-char-bg)' : 'var(--badge-web-bg)'};
+                                                color: ${isChar ? 'var(--badge-char-text)' : 'var(--badge-web-text)'};
+                                                border-color: ${isChar ? 'var(--badge-char-border)' : 'var(--badge-web-border)'};
+                                            ">
+                                                ${isChar ? '🧸 Character' : '🫧 Website'}
+                                            </span>
+                                            ${item.tag ? `
+                                                <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full" style="background: var(--surface-soft); color: var(--text-muted);">
+                                                    ${escapeHtml(item.tag)}
+                                                </span>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Favorite Pin Button -->
+                                <button
+                                    data-action="fav"
+                                    title="${item.favorite ? 'Bỏ ghim' : 'Ghim lên đầu'}"
+                                    class="p-2 rounded-full transition-transform hover:scale-110 shrink-0"
+                                    style="background: ${item.favorite ? 'var(--surface-soft)' : 'transparent'};"
+                                >
+                                    <span class="text-base leading-none">${item.favorite ? '💌' : '🤍'}</span>
+                                </button>
+                            </div>
+
+                            <!-- Description -->
+                            <p class="mt-3.5 text-xs sm:text-[13px] leading-relaxed font-medium line-clamp-3" style="color: var(--text-muted);">
+                                ${escapeHtml(item.desc || 'Chưa có ghi chú nào cho mục này đâu nè ~')}
+                            </p>
+
+                            <!-- Gmail Badge -->
+                            ${item.gmail ? `
+                                <div class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border max-w-full" style="background: var(--gmail-bg); color: var(--gmail-text); border-color: var(--gmail-border);">
+                                    <span>📧</span>
+                                    <span class="truncate">${escapeHtml(item.gmail)}</span>
+                                    ${isAiStudio ? `<span class="px-1.5 py-0.5 text-[9px] rounded-full bg-white/80 shrink-0">AI Studio ✨</span>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Bottom Stats & Quick Actions -->
+                        <div class="mt-4 pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-soft);">
+                            <div class="flex items-center gap-3 text-[11px] font-semibold" style="color: var(--text-muted);">
+                                <span title="Số lượt mở" class="inline-flex items-center gap-1">
+                                    <span>👆</span> ${item.clicks || 0}
+                                </span>
+                                <span title="Truy cập gần nhất" class="inline-flex items-center gap-1">
+                                    <span>🕒</span> ${formatRelativeTime(item.lastAccessed)}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <button data-action="copy-url" title="Sao chép link (kèm authuser)" class="p-1.5 rounded-full transition-colors hover:bg-pink-50" style="color: var(--text-muted);">
+                                    <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                                </button>
+                                ${item.desc ? `
+                                    <button data-action="copy-desc" title="Sao chép ghi chú" class="p-1.5 rounded-full transition-colors hover:bg-pink-50" style="color: var(--text-muted);">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                ` : ''}
+                                <button data-action="edit" title="Chỉnh sửa" class="p-1.5 rounded-full transition-colors hover:bg-pink-50" style="color: var(--text-muted);">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button data-action="delete" title="Xóa" class="p-1.5 rounded-full transition-colors hover:text-rose-500 hover:bg-rose-50" style="color: var(--text-muted);">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Bind card interactions
+            grid.querySelectorAll('.theme-card').forEach(card => {
+                const id = card.dataset.id;
+                card.addEventListener('click', (e) => {
+                    const actionBtn = e.target.closest('button[data-action]');
+                    const item = state.items.find(i => i.id === id);
+                    if (!item) return;
+
+                    if (actionBtn) {
+                        e.stopPropagation();
+                        const action = actionBtn.dataset.action;
+                        if (action === 'fav') {
+                            item.favorite = !item.favorite;
+                            syncItemToCloud(item);
+                            render();
+                            showToast(item.favorite ? 'Đã ghim lên đầu rồi nè' : 'Đã bỏ ghim rồi nha', item.favorite ? '💌' : '🤍');
+                        } else if (action === 'copy-url') {
+                            copyText(buildTargetUrl(item.url, item.gmail, item.forceAuthUser), 'Đã sao chép đường dẫn rồi nè!');
+                        } else if (action === 'copy-desc') {
+                            copyText(item.desc, 'Đã sao chép ghi chú rồi nè!');
+                        } else if (action === 'edit') {
+                            openModal(item);
+                        } else if (action === 'delete') {
+                            openDeleteModal(item);
+                        }
+                        return;
+                    }
+
+                    // Click on card: auto-save click count & timestamp + jump to smart URL
+                    item.clicks = (item.clicks || 0) + 1;
+                    item.lastAccessed = Date.now();
+                    syncItemToCloud(item);
+
+                    const finalUrl = buildTargetUrl(item.url, item.gmail, item.forceAuthUser);
+                    window.open(finalUrl, '_blank', 'noopener,noreferrer');
+                    showToast('Đang mở link & đã lưu lượt truy cập', '🚀');
+                    render();
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        function renderEmojiPicker(selectedEmoji = '🧸') {
+            const picker = document.getElementById('emojiPicker');
+            document.getElementById('itemEmoji').value = selectedEmoji;
+            picker.innerHTML = EMOJI_OPTIONS.map(emoji => `
+                <button
+                    type="button"
+                    data-emoji="${emoji}"
+                    class="w-9 h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:scale-110"
+                    style="
+                        background: ${emoji === selectedEmoji ? 'var(--pill-active-bg)' : 'var(--surface-soft)'};
+                        border: 1.5px solid ${emoji === selectedEmoji ? 'transparent' : 'var(--border-soft)'};
+                    "
+                >${emoji}</button>
+            `).join('');
+
+            picker.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => renderEmojiPicker(btn.dataset.emoji));
+            });
+        }
+
+        function render() {
+            updateCounts();
+            renderGmailSuggestions();
+            renderCards();
+        }
+
+        /**
+         * ==========================================
+         * MODAL & FORM
+         * ==========================================
+         */
+        function setFormType(type) {
+            state.formType = type;
+            document.querySelectorAll('.type-select-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.classList.add('tab-active');
+                    btn.style.color = '#ffffff';
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.style.color = 'var(--text-muted)';
+                }
+            });
+
+            const nameLabel = document.getElementById('nameLabel');
+            const descLabel = document.getElementById('descLabel');
+            if (type === 'character') {
+                nameLabel.innerHTML = 'Tên nhân vật <span class="text-rose-400">*</span>';
+                descLabel.textContent = 'Ghi chú / Backstory / System Prompt';
+            } else {
+                nameLabel.innerHTML = 'Tên website <span class="text-rose-400">*</span>';
+                descLabel.textContent = 'Mô tả website / Ghi chú ngắn';
+            }
+        }
+
+        function updateUrlPreview() {
+            const url = document.getElementById('itemUrl').value;
+            const gmail = document.getElementById('itemGmail').value;
+            const force = document.getElementById('forceAiStudio').checked;
+            const box = document.getElementById('urlPreviewBox');
+            const text = document.getElementById('urlPreviewText');
+
+            if (url && gmail) {
+                text.textContent = buildTargetUrl(url, gmail, force);
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function openModal(item = null) {
+            const modal = document.getElementById('itemModal');
+            const title = document.getElementById('modalTitle');
+
+            if (item) {
+                title.innerHTML = '<span>🎀 Chỉnh sửa mục</span>';
+                document.getElementById('itemId').value = item.id;
+                document.getElementById('itemName').value = item.name || '';
+                document.getElementById('itemTag').value = item.tag || '';
+                document.getElementById('itemUrl').value = item.url || '';
+                document.getElementById('itemGmail').value = item.gmail || '';
+                document.getElementById('forceAiStudio').checked = Boolean(item.forceAuthUser);
+                document.getElementById('itemAvatar').value = item.avatar || '';
+                document.getElementById('itemDesc').value = item.desc || '';
+                document.getElementById('itemFav').checked = Boolean(item.favorite);
+                setFormType(item.type || 'character');
+                renderEmojiPicker(item.emoji || (item.type === 'website' ? '🫧' : '🧸'));
+            } else {
+                title.innerHTML = '<span>✨ Thêm mục mới</span>';
+                document.getElementById('itemForm').reset();
+                document.getElementById('itemId').value = '';
+                const defaultType = state.activeTab === 'website' ? 'website' : 'character';
+                setFormType(defaultType);
+                renderEmojiPicker(defaultType === 'website' ? '🫧' : '🧸');
+            }
+
+            updateUrlPreview();
+            modal.classList.remove('hidden');
+            document.getElementById('itemName').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('itemModal').classList.add('hidden');
+        }
+
+        function openDeleteModal(item) {
+            state.deleteTargetId = item.id;
+            document.getElementById('deleteItemName').textContent = `Bạn có chắc muốn xóa "${item.name}" không?`;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            state.deleteTargetId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        /**
+         * ==========================================
+         * EXPORT / IMPORT JSON
+         * ==========================================
+         */
+        function exportData() {
+            const dataStr = JSON.stringify(state.items, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `personal-hub-cute-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file sao lưu JSON rồi nè!', '🎁');
+        }
+
+        function importData(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) {
+                        showToast('File JSON chưa đúng định dạng 🥺', '⚠️');
+                        return;
+                    }
+                    state.items = imported;
+                    imported.forEach(item => syncItemToCloud(item));
+                    render();
+                    showToast('Đã nhập & đồng bộ dữ liệu rồi nè ✨', '🎁');
+                } catch (err) {
+                    showToast('Không đọc được file JSON 🥺', '⚠️');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function initEvents() {
+            // Theme toggle
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                applyTheme(state.theme === 'strawberry' ? 'matcha' : 'strawberry');
+            });
+
+            // Category Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeTab = btn.dataset.tab;
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        if (b.dataset.tab === state.activeTab) {
+                            b.classList.add('tab-active');
+                            b.style.color = '#ffffff';
+                        } else {
+                            b.classList.remove('tab-active');
+                            b.style.color = 'var(--text-muted)';
+                        }
+                    });
+                    renderCards();
+                });
+            });
+
+            // Auth Modal events
+            const authModal = document.getElementById('authModal');
+            document.getElementById('authBtn').addEventListener('click', () => authModal.classList.remove('hidden'));
+            document.getElementById('closeAuthModalBtn').addEventListener('click', () => authModal.classList.add('hidden'));
+            authModal.addEventListener('click', (e) => {
+                if (e.target.id === 'authModal') authModal.classList.add('hidden');
+            });
+            document.getElementById('googleSignInBtn').addEventListener('click', async () => {
+                if (!auth) return showToast('Chưa có cấu hình đồng bộ đám mây 🥺', '⚠️');
+                try {
+                    const provider = new GoogleAuthProvider();
+                    await signInWithPopup(auth, provider);
+                    authModal.classList.add('hidden');
+                    showToast('Đăng nhập Google thành công! ✨', '☁️');
+                } catch (err) {
+                    showToast('Chưa đăng nhập được, thử lại nhé 🥺', '⚠️');
+                }
+            });
+            document.getElementById('emailAuthForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!auth) return showToast('Chưa có cấu hình đồng bộ đám mây 🥺', '⚠️');
+                const email = document.getElementById('authEmailInput').value.trim();
+                const pass = document.getElementById('authPassInput').value;
+                try {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                    authModal.classList.add('hidden');
+                    showToast('Đăng nhập thành công! ✨', '☁️');
+                } catch (err) {
+                    try {
+                        await createUserWithEmailAndPassword(auth, email, pass);
+                        authModal.classList.add('hidden');
+                        showToast('Đã tạo tài khoản & đồng bộ! ✨', '🎉');
+                    } catch (createErr) {
+                        showToast('Kiểm tra lại email hoặc mật khẩu nhé 🥺', '⚠️');
+                    }
+                }
+            });
+            document.getElementById('logoutBtn').addEventListener('click', async () => {
+                if (auth) {
+                    await signOut(auth);
+                    showToast('Đã đăng xuất rồi nha', '👋');
+                }
+            });
+
+            // Search & Sort
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderCards();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                state.searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderCards();
+            });
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                renderCards();
+            });
+
+            // Banner Customization Modal
+            const bannerModal = document.getElementById('bannerModal');
+            const closeBannerModal = () => bannerModal.classList.add('hidden');
+            document.getElementById('openBannerModalBtn').addEventListener('click', () => {
+                document.getElementById('bannerUrlInput').value = state.bannerUrl.startsWith('data:') ? '' : state.bannerUrl;
+                bannerModal.classList.remove('hidden');
+            });
+            document.getElementById('closeBannerModalBtn').addEventListener('click', closeBannerModal);
+            document.getElementById('cancelBannerBtn').addEventListener('click', closeBannerModal);
+            bannerModal.addEventListener('click', (e) => {
+                if (e.target.id === 'bannerModal') closeBannerModal();
+            });
+            document.getElementById('saveBannerUrlBtn').addEventListener('click', () => {
+                const url = document.getElementById('bannerUrlInput').value.trim();
+                applyBanner(url);
+                closeBannerModal();
+                showToast('Đã cập nhật ảnh banner rồi nè ✨', '🖼️');
+            });
+            document.getElementById('resetBannerBtn').addEventListener('click', () => {
+                applyBanner('');
+                closeBannerModal();
+                showToast('Đã quay về banner pastel mặc định', '🌸');
+            });
+            document.getElementById('bannerFileInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    applyBanner(ev.target.result);
+                    closeBannerModal();
+                    showToast('Đã tải ảnh banner từ máy rồi nè ✨', '🖼️');
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            // Modal events
+            document.getElementById('addNewBtn').addEventListener('click', () => openModal());
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+            document.getElementById('itemModal').addEventListener('click', (e) => {
+                if (e.target.id === 'itemModal') closeModal();
+            });
+
+            document.querySelectorAll('.type-select-btn').forEach(btn => {
+                btn.addEventListener('click', () => setFormType(btn.dataset.type));
+            });
+
+            ['itemUrl', 'itemGmail', 'forceAiStudio'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateUrlPreview);
+                document.getElementById(id).addEventListener('change', updateUrlPreview);
+            });
+
+            // Submit form
+            document.getElementById('itemForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('itemId').value;
+                const payload = {
+                    type: state.formType,
+                    name: document.getElementById('itemName').value.trim(),
+                    tag: document.getElementById('itemTag').value.trim(),
+                    url: document.getElementById('itemUrl').value.trim(),
+                    gmail: document.getElementById('itemGmail').value.trim(),
+                    forceAuthUser: document.getElementById('forceAiStudio').checked,
+                    emoji: document.getElementById('itemEmoji').value,
+                    avatar: document.getElementById('itemAvatar').value.trim(),
+                    desc: document.getElementById('itemDesc').value.trim(),
+                    favorite: document.getElementById('itemFav').checked,
+                };
+
+                if (id) {
+                    const idx = state.items.findIndex(i => i.id === id);
+                    if (idx !== -1) {
+                        state.items[idx] = { ...state.items[idx], ...payload };
+                        syncItemToCloud(state.items[idx]);
+                        showToast('Đã cập nhật & đồng bộ rồi nè ✨', '🎀');
+                    }
+                } else {
+                    const newItem = {
+                        id: 'hub-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        ...payload,
+                        clicks: 0,
+                        lastAccessed: Date.now(),
+                        createdAt: Date.now()
+                    };
+                    state.items.unshift(newItem);
+                    syncItemToCloud(newItem);
+                    showToast('Đã thêm mới & đồng bộ rồi nè ✨', '🌸');
+                }
+
+                closeModal();
+                render();
+            });
+
+            // Delete modal
+            document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+                if (state.deleteTargetId) {
+                    deleteItemFromCloud(state.deleteTargetId);
+                    state.items = state.items.filter(i => i.id !== state.deleteTargetId);
+                    render();
+                    showToast('Đã xóa mục rồi nha', '🫧');
+                }
+                closeDeleteModal();
+            });
+
+            // Export / Import
+            document.getElementById('exportBtn').addEventListener('click', exportData);
+            document.getElementById('exportBtnMobile').addEventListener('click', () => {
+                exportData();
+                document.getElementById('mobileDropdown').classList.add('hidden');
+            });
+            document.getElementById('importInput').addEventListener('change', (e) => {
+                importData(e.target.files[0]);
+                e.target.value = '';
+                document.getElementById('mobileDropdown').classList.add('hidden');
+            });
+
+            // Mobile menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('mobileDropdown').classList.toggle('hidden');
+            });
+            document.addEventListener('click', () => {
+                document.getElementById('mobileDropdown').classList.add('hidden');
+            });
+        }
+
+        // Start app
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initEvents();
+            initFirebaseAuth();
+            render();
+        });
+    </script>
+</body>
+</html>
