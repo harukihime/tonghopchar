@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-mode="dark" data-palette="strawberry">
+<html lang="vi" data-mode="dark" data-palette="matcha">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,95 +10,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #1c171d;
-      --bg-dot: rgba(244, 143, 177, 0.09);
-      --header-bg: rgba(26, 21, 27, 0.8);
-      --card: #272028;
-      --card-hover: #322933;
-      --text: #fceef5;
-      --muted: #c8afc0;
+      --accent: #81c784;
+      --accent-2: #4caf50;
+      --accent-rgb: 129, 199, 132;
+      --banner-grad: linear-gradient(135deg, rgba(129, 199, 132, 0.85), rgba(128, 203, 196, 0.82));
+    }
+
+    html[data-palette="strawberry"] {
       --accent: #f48fb1;
       --accent-2: #f06292;
-      --border: rgba(244, 143, 177, 0.24);
-      --pill-bg: rgba(255, 255, 255, 0.07);
+      --accent-rgb: 244, 143, 177;
+      --banner-grad: linear-gradient(135deg, rgba(244, 143, 177, 0.85), rgba(179, 157, 219, 0.82));
+    }
+    html[data-palette="matcha"] {
+      --accent: #81c784;
+      --accent-2: #4caf50;
+      --accent-rgb: 129, 199, 132;
+      --banner-grad: linear-gradient(135deg, rgba(129, 199, 132, 0.85), rgba(128, 203, 196, 0.82));
+    }
+    html[data-palette="lavender"] {
+      --accent: #b39ddb;
+      --accent-2: #9575cd;
+      --accent-rgb: 179, 157, 219;
+      --banner-grad: linear-gradient(135deg, rgba(179, 157, 219, 0.88), rgba(244, 143, 177, 0.78));
+    }
+    html[data-palette="sky"] {
+      --accent: #81d4fa;
+      --accent-2: #4fc3f7;
+      --accent-rgb: 129, 212, 250;
+      --banner-grad: linear-gradient(135deg, rgba(129, 212, 250, 0.86), rgba(179, 157, 219, 0.8));
+    }
+    html[data-palette="peach"] {
+      --accent: #ffab91;
+      --accent-2: #ff8a65;
+      --accent-rgb: 255, 171, 145;
+      --banner-grad: linear-gradient(135deg, rgba(255, 171, 145, 0.88), rgba(244, 143, 177, 0.8));
+    }
+
+    html[data-mode="dark"] {
+      --bg: #18141a;
+      --bg-dot: rgba(var(--accent-rgb), 0.11);
+      --header-bg: rgba(24, 20, 26, 0.9);
+      --card: #241e27;
+      --card-hover: #2e2632;
+      --text: #fcf4f8;
+      --muted: #c2b0be;
+      --border: rgba(var(--accent-rgb), 0.24);
+      --pill-bg: rgba(255, 255, 255, 0.08);
       --input-bg: rgba(255, 255, 255, 0.06);
-      --banner-grad: linear-gradient(135deg, rgba(244, 143, 177, 0.85), rgba(179, 157, 219, 0.8));
-      --option-bg: #231d23;
-      --option-text: #fceef5;
+      --option-bg: #241e27;
     }
 
     html[data-mode="light"] {
-      --bg: #fff5f8;
-      --bg-dot: rgba(240, 98, 146, 0.14);
-      --header-bg: rgba(255, 255, 255, 0.86);
+      --bg: #fdf8fb;
+      --bg-dot: rgba(var(--accent-rgb), 0.22);
+      --header-bg: rgba(255, 255, 255, 0.92);
       --card: #ffffff;
-      --card-hover: #fff9fb;
-      --text: #3a2632;
-      --muted: #7a5c6c;
-      --border: rgba(240, 98, 146, 0.25);
-      --pill-bg: rgba(240, 98, 146, 0.08);
-      --input-bg: rgba(0, 0, 0, 0.035);
+      --card-hover: #fff6fa;
+      --text: #2f232c;
+      --muted: #766272;
+      --border: rgba(var(--accent-rgb), 0.35);
+      --pill-bg: rgba(var(--accent-rgb), 0.11);
+      --input-bg: rgba(var(--accent-rgb), 0.07);
       --option-bg: #ffffff;
-      --option-text: #3a2632;
-    }
-
-    html[data-palette="matcha"] {
-      --accent: #81c784;
-      --accent-2: #55a85a;
-      --border: rgba(129, 199, 132, 0.28);
-      --banner-grad: linear-gradient(135deg, rgba(129, 199, 132, 0.85), rgba(100, 181, 176, 0.8));
-    }
-    html[data-mode="light"][data-palette="matcha"] {
-      --bg: #f3fbf4;
-      --text: #203624;
-      --muted: #537358;
-      --pill-bg: rgba(85, 168, 90, 0.1);
-    }
-
-    html[data-palette="lavender"] {
-      --accent: #b39ddb;
-      --accent-2: #8e6fc9;
-      --border: rgba(179, 157, 219, 0.28);
-      --banner-grad: linear-gradient(135deg, rgba(179, 157, 219, 0.86), rgba(244, 143, 177, 0.78));
-    }
-    html[data-mode="light"][data-palette="lavender"] {
-      --bg: #f7f3ff;
-      --text: #2c2142;
-      --muted: #675885;
-      --pill-bg: rgba(142, 111, 201, 0.1);
-    }
-
-    html[data-palette="sky"] {
-      --accent: #64b5f6;
-      --accent-2: #4295e0;
-      --border: rgba(100, 181, 246, 0.28);
-      --banner-grad: linear-gradient(135deg, rgba(100, 181, 246, 0.85), rgba(129, 212, 250, 0.82));
-    }
-    html[data-mode="light"][data-palette="sky"] {
-      --bg: #f2f8ff;
-      --text: #1c3148;
-      --muted: #516f8f;
-      --pill-bg: rgba(66, 149, 224, 0.1);
-    }
-
-    html[data-palette="peach"] {
-      --accent: #ffab91;
-      --accent-2: #f48063;
-      --border: rgba(255, 171, 145, 0.3);
-      --banner-grad: linear-gradient(135deg, rgba(255, 171, 145, 0.88), rgba(255, 204, 128, 0.82));
-    }
-    html[data-mode="light"][data-palette="peach"] {
-      --bg: #fff6f1;
-      --text: #44271e;
-      --muted: #825d50;
-      --pill-bg: rgba(244, 128, 99, 0.1);
-    }
-
-    html[data-palette="sakura"] {
-      --accent: #f8a5c2;
-      --accent-2: #e66797;
-      --border: rgba(248, 165, 194, 0.3);
-      --banner-grad: linear-gradient(135deg, rgba(248, 165, 194, 0.88), rgba(255, 209, 220, 0.82));
     }
 
     * { box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
@@ -106,24 +80,37 @@
     body {
       margin: 0;
       background-color: var(--bg);
-      background-image: radial-gradient(var(--bg-dot) 1.4px, transparent 1.4px);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
       background-size: 22px 22px;
       color: var(--text);
       min-height: 100vh;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
+
+    .site-header {
+      background: var(--header-bg);
+      border-color: var(--border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .header-actions::-webkit-scrollbar { display: none; }
 
     .glass-card {
       background: var(--card);
       border: 1px solid var(--border);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .glass-card:hover {
       background: var(--card-hover);
       transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
     }
 
     .pill-btn {
@@ -132,28 +119,32 @@
       color: var(--text);
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    .pill-btn:hover { border-color: var(--accent); filter: brightness(1.06); }
+    .pill-btn:hover { border-color: var(--accent); }
 
     .accent-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.18s ease, transform 0.18s ease;
     }
 
     .accent-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .tab-btn { white-space: nowrap; flex-shrink: 0; transition: all 0.18s ease; }
+    .tab-btn { white-space: nowrap; flex-shrink: 0; }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     .banner-box {
@@ -168,11 +159,11 @@
     .banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(20, 16, 22, 0.58) 0%, rgba(20, 16, 22, 0.22) 55%, rgba(20, 16, 22, 0.42) 100%);
+      background: linear-gradient(90deg, rgba(20, 16, 22, 0.62) 0%, rgba(20, 16, 22, 0.25) 55%, rgba(20, 16, 22, 0.48) 100%);
       pointer-events: none;
     }
 
-    .modal-backdrop { background: rgba(10, 8, 12, 0.65); backdrop-filter: blur(6px); }
+    .modal-backdrop { background: rgba(10, 8, 12, 0.72); backdrop-filter: blur(6px); }
 
     input, select, textarea {
       background: var(--input-bg);
@@ -181,52 +172,49 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
-    }
-
-    option { background: var(--option-bg); color: var(--option-text); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    option { background: var(--option-bg); color: var(--text); }
 
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .toast-anim { animation: toastIn 0.22s ease; }
+    .toast-anim { animation: toastIn 0.2s ease; }
   </style>
 </head>
 <body class="pb-16">
-  <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="border-color: var(--border); background: var(--header-bg);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">🎀</div>
+  <header class="site-header sticky top-0 z-30 h-16 border-b backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">🎀</div>
         <div class="leading-tight hidden sm:block">
-          <div class="font-bold text-base tracking-wide">Personal Hub</div>
-          <div id="syncStatusText" class="text-[11px]" style="color: var(--muted);">Lưu cục bộ</div>
+          <div class="font-bold text-base tracking-wide whitespace-nowrap">Personal Hub</div>
+          <div id="syncStatusText" class="text-[11px] whitespace-nowrap" style="color: var(--muted);">Lưu cục bộ</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 overflow-x-auto shrink-0">
-        <button id="modeToggleBtn" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1" title="Chuyển Sáng / Tối">
+      <div class="header-actions">
+        <button id="modeToggle" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold" title="Chuyển Sáng / Tối">
           <span id="modeIcon">🌙</span>
+          <span id="modeLabel">Tối</span>
         </button>
 
-        <button id="themeModalBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Chọn bảng màu & theme theo banner">
-          <span>🎨</span>
-          <span id="paletteLabel">Strawberry</span>
+        <button id="themeToggle" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold" title="Đổi bảng màu">
+          <span id="themeIcon">🍵</span>
+          <span id="themeLabel">Matcha</span>
         </button>
 
-        <button id="googleAuthBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Hồ sơ cá nhân & Đồng bộ Google">
-          <img id="userAvatarImg" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover border border-white/25" />
+        <button id="googleAuthBtn" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold" title="Hồ sơ cá nhân & Đồng bộ Google">
+          <img id="userAvatarImg" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover shrink-0" />
           <span id="googleAuthIcon">🔐</span>
-          <span id="googleAuthLabel">Đăng nhập Google</span>
+          <span id="googleAuthLabel" class="max-w-[120px] truncate">Đăng nhập Google</span>
         </button>
 
-        <button id="exportBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+        <button id="exportBtn" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold">
           <span>↓</span><span>Xuất</span>
         </button>
 
-        <button id="importBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+        <button id="importBtn" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold">
           <span>↑</span><span>Nhập</span>
         </button>
         <input type="file" id="importFile" accept=".json" class="hidden" />
@@ -239,22 +227,22 @@
       <div class="banner-overlay"></div>
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl space-y-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-black/35 backdrop-blur-sm border border-white/15 text-white">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-black/35 border border-white/15 text-white">
             🌸 Góc nhỏ sáng tạo của bạn
           </span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-white drop-shadow">Chào mừng bạn quay lại! ✨</h1>
-          <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed drop-shadow">
+          <h1 class="text-2xl sm:text-3xl font-bold text-white">Chào mừng bạn quay lại! ✨</h1>
+          <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed">
             Lưu giữ mọi Character &amp; Website yêu thích — bấm vào là tự động lưu lượt mở và nhảy thẳng vào đúng Gmail trên Google AI Studio.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <div class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/40 backdrop-blur-md border border-white/15 flex items-center gap-2.5 text-white">
+          <div class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/40 border border-white/15 flex items-center gap-2.5 text-white whitespace-nowrap">
             <span>🧸 <span id="statChar">0</span> Character</span>
             <span class="opacity-40">|</span>
             <span>🌐 <span id="statWeb">0</span> Website</span>
           </div>
-          <button id="bannerBtn" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/45 hover:bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center gap-1.5 transition">
+          <button id="bannerBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/45 hover:bg-black/60 border border-white/20 text-white flex items-center gap-1.5 whitespace-nowrap">
             <span>🖼️</span><span>Đổi ảnh banner</span>
           </button>
         </div>
@@ -263,16 +251,16 @@
 
     <section class="glass-card rounded-3xl p-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
       <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
-        <button data-tab="all" class="tab-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
+        <button data-tab="all" type="button" class="tab-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
           <span>🌸 Tất cả</span><span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
-        <button data-tab="character" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
+        <button data-tab="character" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
           <span>🧸 Character</span><span id="countChar" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
-        <button data-tab="website" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
+        <button data-tab="website" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
           <span>🌐 Website</span><span id="countWeb" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
-        <button data-tab="pinned" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
+        <button data-tab="pinned" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
           <span>📌 Đã ghim</span><span id="countPinned" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
       </div>
@@ -283,7 +271,7 @@
           <input id="searchInput" type="text" placeholder="Tìm tên, tag hoặc ghi chú..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
         </div>
 
-        <button id="addBtn" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5">
+        <button id="addBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold">
           <span>＋</span><span>Thêm mới</span>
         </button>
 
@@ -306,172 +294,80 @@
     </section>
   </main>
 
-  <!-- Modal Chọn Màu & Sáng/Tối -->
-  <div id="themeModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">🎨 Màu sắc &amp; Giao diện</h3>
-        <button id="closeThemeModal" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">✕</button>
-      </div>
-
-      <!-- Chế độ Sáng / Tối -->
-      <div class="space-y-2">
-        <div class="text-xs font-semibold" style="color: var(--muted);">Chế độ hiển thị</div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" data-set-mode="light" class="mode-choice pill-btn py-2.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2">
-            ☀️ Sáng (Light)
-          </button>
-          <button type="button" data-set-mode="dark" class="mode-choice pill-btn py-2.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2">
-            🌙 Tối (Dark)
-          </button>
-        </div>
-      </div>
-
-      <!-- Bảng màu -->
-      <div class="space-y-2">
-        <div class="text-xs font-semibold" style="color: var(--muted);">Chọn bảng màu yêu thích</div>
-        <div class="grid grid-cols-3 gap-2.5">
-          <button type="button" data-set-palette="strawberry" class="pill-btn p-2.5 rounded-2xl text-xs font-semibold flex flex-col items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg,#f48fb1,#f06292);"></span>
-            <span>Strawberry</span>
-          </button>
-          <button type="button" data-set-palette="matcha" class="pill-btn p-2.5 rounded-2xl text-xs font-semibold flex flex-col items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg,#81c784,#55a85a);"></span>
-            <span>Matcha</span>
-          </button>
-          <button type="button" data-set-palette="lavender" class="pill-btn p-2.5 rounded-2xl text-xs font-semibold flex flex-col items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg,#b39ddb,#8e6fc9);"></span>
-            <span>Lavender</span>
-          </button>
-          <button type="button" data-set-palette="sky" class="pill-btn p-2.5 rounded-2xl text-xs font-semibold flex flex-col items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg,#64b5f6,#4295e0);"></span>
-            <span>Sky Blue</span>
-          </button>
-          <button type="button" data-set-palette="peach" class="pill-btn p-2.5 rounded-2xl text-xs font-semibold flex flex-col items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg,#ffab91,#f48063);"></span>
-            <span>Peach</span>
-          </button>
-          <button type="button" data-set-palette="sakura" class="pill-btn p-2.5 rounded-2xl text-xs font-semibold flex flex-col items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full" style="background: linear-gradient(135deg,#f8a5c2,#e66797);"></span>
-            <span>Sakura</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Tự động lấy màu theo ảnh banner -->
-      <div class="pt-2 border-t space-y-2" style="border-color: var(--border);">
-        <div class="text-xs font-semibold" style="color: var(--muted);">Đồng bộ màu theo ảnh Banner</div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="matchMainBannerBtn" class="accent-btn flex-1 py-2.5 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5">
-            🪄 Lấy màu từ Banner chính
-          </button>
-          <button type="button" id="matchProfileBannerBtn" class="pill-btn py-2.5 px-3.5 rounded-2xl text-xs font-semibold">
-            Banner hồ sơ
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Hồ Sơ Cá Nhân (Profile) -->
+  <!-- Modal Hồ Sơ -->
   <div id="profileModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
-      <!-- Banner Hồ Sơ (đã sửa z-index & pointer-events để bấm mượt) -->
-      <div id="profileBannerBox" class="relative h-32 bg-cover bg-center cursor-pointer" style="background-image: var(--banner-grad);" title="Bấm để đổi ảnh banner hồ sơ">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25 pointer-events-none"></div>
-        <button id="closeProfileModal" type="button" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center text-sm backdrop-blur-sm transition">✕</button>
-        <div class="absolute bottom-2.5 right-3 z-20 flex items-center gap-1.5" onclick="event.stopPropagation()">
-          <label class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 hover:bg-black/75 text-white border border-white/25 cursor-pointer backdrop-blur-sm transition">
+      <div id="profileBannerBox" class="relative h-32 bg-cover bg-center" style="background-image: var(--banner-grad);">
+        <div class="absolute inset-0 bg-black/30 pointer-events-none"></div>
+        <button id="closeProfileModal" type="button" class="relative z-10 float-right m-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center text-sm">✕</button>
+        <div class="relative z-10 px-3 pb-2.5 pt-16 flex items-center justify-end gap-1.5">
+          <label class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 text-white border border-white/20 cursor-pointer">
             🖼️ Đổi banner
             <input id="profileBannerFile" type="file" accept="image/*" class="hidden" />
           </label>
-          <button id="resetProfileBannerBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/45 hover:bg-black/65 text-white/90 border border-white/20 backdrop-blur-sm transition">Mặc định</button>
+          <button id="resetProfileBannerBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/50 text-white border border-white/15">Mặc định</button>
         </div>
       </div>
 
-      <!-- Avatar & Thông tin -->
       <div class="px-6 pb-6">
-        <div class="relative z-10 -mt-12 mb-3 flex items-end justify-between gap-3">
+        <div class="relative -mt-12 mb-3 flex items-end justify-between gap-3">
           <div class="relative">
-            <img id="profileAvatarPreview" src="" alt="Avatar" class="w-20 h-20 rounded-full object-cover border-4 shadow-lg bg-black/30" style="border-color: var(--card);" />
-            <label class="absolute bottom-0 right-0 w-7 h-7 rounded-full flex items-center justify-center text-xs text-white cursor-pointer shadow-md border-2 transition hover:scale-105" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--card);" title="Tải ảnh avatar từ máy">
+            <img id="profileAvatarPreview" src="" alt="Avatar" class="w-20 h-20 rounded-full object-cover border-4 bg-black/30" style="border-color: var(--card);" />
+            <label class="absolute bottom-0 right-0 w-7 h-7 rounded-full flex items-center justify-center text-xs text-white cursor-pointer border-2" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--card);">
               📷
               <input id="profileAvatarFile" type="file" accept="image/*" class="hidden" />
             </label>
           </div>
-          <span class="px-3 py-1 rounded-full text-[11px] font-semibold border" style="background: var(--pill-bg); border-color: var(--border); color: var(--accent);">
-            ☁️ Đã đồng bộ Google
-          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 border" style="border-color: var(--border); color: var(--accent);">☁️ Google Sync</span>
         </div>
 
         <div class="mb-4">
-          <h3 id="profileDisplayNameTitle" class="text-xl font-bold truncate">Phuongg Thanh</h3>
-          <p id="profileEmailText" class="text-xs truncate" style="color: var(--muted);">email@gmail.com</p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 mb-4">
-          <div class="rounded-2xl p-3 border text-center" style="background: var(--input-bg); border-color: var(--border);">
-            <div id="profileStatChar" class="text-lg font-bold">0</div>
-            <div class="text-[11px]" style="color: var(--muted);">🧸 Character đã lưu</div>
-          </div>
-          <div class="rounded-2xl p-3 border text-center" style="background: var(--input-bg); border-color: var(--border);">
-            <div id="profileStatWeb" class="text-lg font-bold">0</div>
-            <div class="text-[11px]" style="color: var(--muted);">🌐 Website đã lưu</div>
-          </div>
+          <h3 id="profileDisplayNameTitle" class="text-xl font-bold truncate">Souta</h3>
+          <p id="profileEmailText" class="text-xs truncate" style="color: var(--muted);"></p>
         </div>
 
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">Tên hiển thị</label>
-            <input id="profileNameInput" type="text" placeholder="Nhập tên của bạn..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+            <input id="profileNameInput" type="text" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
           </div>
-
           <div>
-            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL ảnh Avatar (hoặc bấm biểu tượng 📷)</label>
-            <input id="profileAvatarUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-xs" />
+            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL Avatar</label>
+            <input id="profileAvatarUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl text-xs" />
           </div>
-
           <div>
-            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL ảnh Banner hồ sơ (hoặc bấm Đổi banner)</label>
-            <input id="profileBannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-xs" />
+            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL Banner hồ sơ</label>
+            <input id="profileBannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl text-xs" />
           </div>
         </div>
 
         <div class="mt-5 pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
-          <button id="openLogoutConfirmBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-400/30 transition">
-            🚪 Đăng xuất
-          </button>
-          <button id="saveProfileBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">
-            💾 Lưu hồ sơ
-          </button>
+          <button id="openLogoutConfirmBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">🚪 Đăng xuất</button>
+          <button id="saveProfileBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">💾 Lưu hồ sơ</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Hỏi Xác Nhận Đăng Xuất -->
+  <!-- Modal Xác nhận Đăng xuất -->
   <div id="logoutConfirmModal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4">
       <div class="text-4xl">🥺</div>
-      <div class="space-y-1">
-        <h3 class="text-lg font-bold">Đăng xuất khỏi Google?</h3>
-        <p class="text-xs leading-relaxed" style="color: var(--muted);">
-          Dữ liệu đã đồng bộ vẫn an toàn trên đám mây. Bạn có chắc chắn muốn đăng xuất không?
-        </p>
-      </div>
-      <div class="flex items-center justify-center gap-2.5 pt-1">
+      <h3 class="text-lg font-bold">Đăng xuất khỏi Google?</h3>
+      <p class="text-xs" style="color: var(--muted);">Dữ liệu đã đồng bộ vẫn nằm trên đám mây. Bạn có chắc muốn đăng xuất?</p>
+      <div class="flex items-center justify-center gap-2.5">
         <button id="cancelLogoutBtn" type="button" class="pill-btn px-5 py-2 rounded-full text-sm font-semibold">Hủy</button>
-        <button id="confirmLogoutBtn" type="button" class="px-5 py-2 rounded-full text-sm font-bold bg-rose-500 hover:bg-rose-600 text-white shadow-md transition">Đăng xuất</button>
+        <button id="confirmLogoutBtn" type="button" class="px-5 py-2 rounded-full text-sm font-bold bg-rose-500 text-white">Đăng xuất</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Thêm / Sửa Item -->
+  <!-- Modal Thêm / Sửa -->
   <div id="itemModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modalTitle" class="text-lg font-bold">✨ Thêm mới</h3>
-        <button id="closeModal" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">✕</button>
+        <button id="closeModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
       </div>
       <form id="itemForm" class="space-y-3.5">
         <input type="hidden" id="editId" />
@@ -488,21 +384,21 @@
             <input id="itemEmoji" type="text" value="🧸" maxlength="4" class="w-full px-3.5 py-2.5 rounded-2xl text-sm text-center" />
           </div>
         </div>
+
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🧸</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🌸</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🎀</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🦋</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🐱</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🐰</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🍓</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">✨</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🌐</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base flex items-center justify-center">🎮</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🧸</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🌸</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🎀</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🦋</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🐱</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🐰</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🍓</button>
+          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">✨</button>
         </div>
+
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tên Character / Website *</label>
-          <input id="itemName" type="text" required placeholder="VD: Bé Kuronami, Chat AI Studio..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          <input id="itemName" type="text" required placeholder="VD: Bé Kuronami, Mộ Thanh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Đường dẫn URL *</label>
@@ -512,22 +408,22 @@
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Gmail / Thứ tự tài khoản Google AI Studio (tùy chọn)</label>
           <input id="itemGmail" type="text" list="gmailSuggestions" placeholder="VD: tenban@gmail.com hoặc 0, 1, 2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
           <datalist id="gmailSuggestions"></datalist>
-          <div id="urlPreview" class="hidden mt-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-black/20 break-all" style="color: var(--accent);"></div>
+          <div id="urlPreview" class="hidden mt-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-black/25 break-all" style="color: var(--accent);"></div>
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">URL ảnh đại diện (tùy chọn)</label>
-          <input id="itemAvatar" type="url" placeholder="https://... (để trống sẽ dùng Emoji)" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          <input id="itemAvatar" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
-          <input id="itemTags" type="text" placeholder="roleplay, fantasy, ai studio..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          <input id="itemTags" type="text" placeholder="roleplay, fantasy..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Ghi chú</label>
-          <textarea id="itemNote" rows="2" placeholder="Mô tả ngắn, tính cách nhân vật hoặc lưu ý..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+          <textarea id="itemNote" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
         </div>
-        <label class="flex items-center gap-2 text-sm cursor-pointer select-none">
-          <input id="itemPinned" type="checkbox" class="rounded accent-pink-400" />
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="itemPinned" type="checkbox" />
           <span>📌 Ghim lên đầu trang</span>
         </label>
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -538,29 +434,25 @@
     </div>
   </div>
 
-  <!-- Modal Đổi Banner Trang Chính -->
+  <!-- Modal Đổi Banner -->
   <div id="bannerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">🖼️ Đổi ảnh Banner</h3>
-        <button id="closeBannerModal" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">✕</button>
+        <button id="closeBannerModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
       </div>
       <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Dán đường dẫn ảnh (URL)</label>
-          <input id="bannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-        </div>
-        <div class="text-center text-xs" style="color: var(--muted);">— hoặc —</div>
-        <label class="pill-btn w-full py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
+        <input id="bannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        <label class="pill-btn w-full py-2.5 rounded-2xl text-sm font-semibold justify-center cursor-pointer">
           <span>📁 Tải ảnh từ máy tính</span>
           <input id="bannerFileInput" type="file" accept="image/*" class="hidden" />
         </label>
       </div>
       <div class="flex items-center justify-between pt-2">
-        <button type="button" id="resetBannerBtn" class="pill-btn px-3.5 py-2 rounded-full text-xs font-semibold">Mặc định</button>
+        <button id="resetBannerBtn" type="button" class="pill-btn px-3.5 py-2 rounded-full text-xs font-semibold">Mặc định</button>
         <div class="flex items-center gap-2">
-          <button type="button" id="cancelBannerBtn" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Đóng</button>
-          <button type="button" id="saveBannerBtn" class="accent-btn px-4 py-2 rounded-full text-sm font-bold">Áp dụng</button>
+          <button id="cancelBannerBtn" type="button" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Đóng</button>
+          <button id="saveBannerBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-sm font-bold">Áp dụng</button>
         </div>
       </div>
     </div>
@@ -583,43 +475,33 @@
       measurementId: "G-P9MRQWXZ26"
     };
 
+    const PALETTES = ['matcha', 'strawberry', 'lavender', 'sky', 'peach'];
     const STORAGE_KEY = 'personal_hub_state_v3';
-    const PALETTE_NAMES = {
-      strawberry: 'Strawberry',
-      matcha: 'Matcha',
-      lavender: 'Lavender',
-      sky: 'Sky Blue',
-      peach: 'Peach',
-      sakura: 'Sakura',
-      custom: 'Theo Banner'
-    };
 
     const state = {
       items: [],
       mode: 'dark',
-      palette: 'strawberry',
-      customAccent: '',
-      customAccent2: '',
+      palette: 'matcha',
       banner: '',
       profile: { name: '', avatar: '', banner: '' },
       tab: 'all',
       search: '',
       sort: 'recent'
     };
-    const $ = (id) => document.getElementById(id);
 
+    const $ = (id) => document.getElementById(id);
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
-    let currentUser = null, unsubSnapshot = null;
+    let currentUser = null, unsubSnapshot = null, isApplyingRemote = false;
 
     function showToast(msg) {
       const toast = $('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
     function escapeHtml(str = '') {
@@ -627,124 +509,79 @@
     }
 
     function applyAppearance() {
-      const root = document.documentElement;
-      root.setAttribute('data-mode', state.mode);
-      root.setAttribute('data-palette', state.palette === 'custom' ? 'strawberry' : state.palette);
-
-      if (state.palette === 'custom' && state.customAccent) {
-        root.style.setProperty('--accent', state.customAccent);
-        root.style.setProperty('--accent-2', state.customAccent2 || state.customAccent);
-        root.style.setProperty('--border', state.customAccent + '44');
-        root.style.setProperty('--banner-grad', `linear-gradient(135deg, ${state.customAccent}, ${state.customAccent2 || state.customAccent})`);
-      } else {
-        root.style.removeProperty('--accent');
-        root.style.removeProperty('--accent-2');
-        root.style.removeProperty('--border');
-        root.style.removeProperty('--banner-grad');
-      }
-
+      document.documentElement.setAttribute('data-mode', state.mode);
+      document.documentElement.setAttribute('data-palette', state.palette);
       $('modeIcon').textContent = state.mode === 'light' ? '☀️' : '🌙';
-      $('paletteLabel').textContent = PALETTE_NAMES[state.palette] || 'Strawberry';
-    }
+      $('modeLabel').textContent = state.mode === 'light' ? 'Sáng' : 'Tối';
 
-    function applyBanner() {
+      const labels = { matcha: 'Matcha', strawberry: 'Strawberry', lavender: 'Lavender', sky: 'Sky', peach: 'Peach' };
+      const icons = { matcha: '🍵', strawberry: '🍓', lavender: '🪻', sky: '🩵', peach: '🍑' };
+      $('themeIcon').textContent = icons[state.palette] || '🍵';
+      $('themeLabel').textContent = labels[state.palette] || 'Matcha';
+
       $('bannerBox').style.backgroundImage = state.banner ? `url("${state.banner}")` : 'var(--banner-grad)';
     }
 
     function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        items: state.items,
-        mode: state.mode,
-        palette: state.palette,
-        customAccent: state.customAccent,
-        customAccent2: state.customAccent2,
-        banner: state.banner,
-        profile: state.profile
-      }));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          items: state.items,
+          mode: state.mode,
+          palette: state.palette,
+          banner: state.banner,
+          profile: state.profile
+        }));
+      } catch (err) {
+        console.warn('localStorage full:', err);
+      }
     }
 
-    async function persistState() {
-      saveLocal();
-      if (currentUser && db) {
-        try {
-          await setDoc(doc(db, 'users', currentUser.uid), {
-            items: state.items,
-            mode: state.mode,
-            palette: state.palette,
-            customAccent: state.customAccent,
-            customAccent2: state.customAccent2,
-            banner: state.banner,
-            profile: state.profile,
-            updatedAt: Date.now()
-          }, { merge: true });
-        } catch (err) {
-          console.error(err);
-          showToast('⚠️ Lỗi đồng bộ đám mây');
-        }
+    function sanitizeForCloud(val) {
+      return typeof val === 'string' && val.startsWith('data:') && val.length > 180000 ? '' : val;
+    }
+
+    async function syncCloud() {
+      if (!currentUser || !db) return;
+      try {
+        const cloudPayload = {
+          items: state.items.map(i => ({ ...i, avatar: sanitizeForCloud(i.avatar || '') })),
+          mode: state.mode,
+          palette: state.palette,
+          banner: sanitizeForCloud(state.banner),
+          profile: {
+            name: state.profile.name || '',
+            avatar: sanitizeForCloud(state.profile.avatar || ''),
+            banner: sanitizeForCloud(state.profile.banner || '')
+          },
+          updatedAt: Date.now()
+        };
+        await setDoc(doc(db, 'users', currentUser.uid), cloudPayload, { merge: true });
+      } catch (err) {
+        console.error('Firestore sync error:', err);
+        showToast('⚠️ Đã lưu máy, đồng bộ đám mây lỗi: ' + (err.code || 'check rules/size'));
       }
+    }
+
+    function saveAll() {
+      saveLocal();
+      syncCloud();
     }
 
     function loadLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('personal_hub_state_v2');
         if (raw) {
-          const parsed = JSON.parse(raw);
-          state.items = Array.isArray(parsed.items) ? parsed.items : [];
-          state.mode = parsed.mode === 'light' ? 'light' : 'dark';
-          state.palette = parsed.palette || parsed.theme || 'strawberry';
-          state.customAccent = parsed.customAccent || '';
-          state.customAccent2 = parsed.customAccent2 || '';
-          state.banner = typeof parsed.banner === 'string' ? parsed.banner : '';
-          state.profile = parsed.profile && typeof parsed.profile === 'object'
-            ? { name: parsed.profile.name || '', avatar: parsed.profile.avatar || '', banner: parsed.profile.banner || '' }
+          const p = JSON.parse(raw);
+          state.items = Array.isArray(p.items) ? p.items : [];
+          state.mode = p.mode === 'light' ? 'light' : 'dark';
+          state.palette = PALETTES.includes(p.palette) ? p.palette : (p.theme === 'strawberry' ? 'strawberry' : 'matcha');
+          state.banner = typeof p.banner === 'string' ? p.banner : '';
+          state.profile = p.profile && typeof p.profile === 'object'
+            ? { name: p.profile.name || '', avatar: p.profile.avatar || '', banner: p.profile.banner || '' }
             : { name: '', avatar: '', banner: '' };
         }
       } catch (_) {}
       applyAppearance();
-      applyBanner();
-    }
-
-    // Tự động trích màu chủ đạo từ ảnh banner
-    function extractAndApplyColorFromBanner(imgSrc) {
-      if (!imgSrc) {
-        showToast('⚠️ Bạn chưa đặt ảnh banner nào để lấy màu');
-        return;
-      }
-      const img = new Image();
-      img.crossOrigin = 'Anonymous';
-      img.onload = async () => {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 40;
-          canvas.height = 40;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, 40, 40);
-          const data = ctx.getImageData(0, 0, 40, 40).data;
-
-          let r = 0, g = 0, b = 0, count = 0;
-          for (let i = 0; i < data.length; i += 16) {
-            const rr = data[i], gg = data[i + 1], bb = data[i + 2];
-            const lum = (rr + gg + bb) / 3;
-            if (lum > 30 && lum < 235) { r += rr; g += gg; b += bb; count++; }
-          }
-          if (!count) { r = 244; g = 143; b = 177; count = 1; }
-          r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
-
-          const hex1 = '#' + [r, g, b].map(x => Math.min(255, Math.max(0, x)).toString(16).padStart(2, '0')).join('');
-          const hex2 = '#' + [r, g, b].map(x => Math.min(255, Math.max(0, Math.round(x * 0.78))).toString(16).padStart(2, '0')).join('');
-
-          state.palette = 'custom';
-          state.customAccent = hex1;
-          state.customAccent2 = hex2;
-          applyAppearance();
-          await persistState();
-          showToast('🪄 Đã đổi màu web theo ảnh Banner!');
-        } catch {
-          showToast('⚠️ Ảnh này chặn đọc màu (CORS), hãy thử tải ảnh trực tiếp từ máy nhé');
-        }
-      };
-      img.onerror = () => showToast('⚠️ Không tải được ảnh để phân tích màu');
-      img.src = imgSrc;
     }
 
     function getEffectiveName(user) {
@@ -772,26 +609,6 @@
       }
     }
 
-    function openProfileModal() {
-      if (!currentUser) return;
-      const name = getEffectiveName(currentUser);
-      const avatar = getEffectiveAvatar(currentUser);
-      const pBanner = state.profile.banner || '';
-
-      $('profileDisplayNameTitle').textContent = name;
-      $('profileEmailText').textContent = currentUser.email || '';
-      $('profileAvatarPreview').src = avatar || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
-      $('profileBannerBox').style.backgroundImage = pBanner ? `url("${pBanner}")` : 'var(--banner-grad)';
-      $('profileStatChar').textContent = state.items.filter(i => i.type === 'character').length;
-      $('profileStatWeb').textContent = state.items.filter(i => i.type === 'website').length;
-
-      $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
-      $('profileAvatarUrlInput').value = avatar.startsWith('data:') ? '' : (state.profile.avatar || '');
-      $('profileBannerUrlInput').value = pBanner.startsWith('data:') ? '' : pBanner;
-
-      $('profileModal').classList.remove('hidden');
-    }
-
     function buildTargetUrl(rawUrl, gmail) {
       if (!rawUrl) return '';
       const clean = rawUrl.trim();
@@ -814,11 +631,6 @@
              d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     }
 
-    function renderGmailSuggestions() {
-      const emails = [...new Set(state.items.map(i => (i.gmail || '').trim()).filter(Boolean))];
-      $('gmailSuggestions').innerHTML = emails.map(e => `<option value="${escapeHtml(e)}"></option>`).join('');
-    }
-
     function render() {
       $('statChar').textContent = state.items.filter(i => i.type === 'character').length;
       $('statWeb').textContent = state.items.filter(i => i.type === 'website').length;
@@ -826,6 +638,9 @@
       $('countChar').textContent = state.items.filter(i => i.type === 'character').length;
       $('countWeb').textContent = state.items.filter(i => i.type === 'website').length;
       $('countPinned').textContent = state.items.filter(i => i.pinned).length;
+
+      const emails = [...new Set(state.items.map(i => (i.gmail || '').trim()).filter(Boolean))];
+      $('gmailSuggestions').innerHTML = emails.map(e => `<option value="${escapeHtml(e)}"></option>`).join('');
 
       let list = [...state.items];
       if (state.tab === 'character') list = list.filter(i => i.type === 'character');
@@ -859,10 +674,10 @@
       $('emptyState').classList.add('hidden');
       grid.innerHTML = list.map(item => {
         const avatarHtml = item.avatar
-          ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-12 h-12 rounded-2xl object-cover border" style="border-color: var(--border);" onerror="this.style.display='none'" />`
+          ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-12 h-12 rounded-2xl object-cover border shrink-0" style="border-color: var(--border);" onerror="this.style.display='none'" />`
           : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background: var(--pill-bg); border: 1px solid var(--border);">${escapeHtml(item.emoji || '🧸')}</div>`;
         const tagsHtml = (item.tags || []).slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--pill-bg);">#${escapeHtml(t)}</span>`).join('');
-        const gmailBadge = item.gmail ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="background: var(--input-bg); border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>` : '';
+        const gmailBadge = item.gmail ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>` : '';
 
         return `
           <article class="glass-card rounded-3xl p-4 flex flex-col gap-3 cursor-pointer" data-open="${item.id}">
@@ -882,12 +697,12 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
-                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" data-pin="${item.id}">${item.pinned ? '📍' : '📌'}</button>
-                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" data-edit="${item.id}">✏️</button>
-                <button class="pill-btn w-7 h-7 rounded-full text-xs flex items-center justify-center" data-del="${item.id}">🗑️</button>
+                <button type="button" class="pill-btn w-7 h-7 rounded-full text-xs justify-center" data-pin="${item.id}">${item.pinned ? '📍' : '📌'}</button>
+                <button type="button" class="pill-btn w-7 h-7 rounded-full text-xs justify-center" data-edit="${item.id}">✏️</button>
+                <button type="button" class="pill-btn w-7 h-7 rounded-full text-xs justify-center" data-del="${item.id}">🗑️</button>
               </div>
             </div>
-            ${item.note ? `<p class="text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">${escapeHtml(item.note)}</p>` : ''}
+            ${item.note ? `<p class="text-xs leading-relaxed" style="color: var(--muted);">${escapeHtml(item.note)}</p>` : ''}
             <div class="flex flex-wrap items-center gap-1.5">${gmailBadge}${tagsHtml}</div>
             <div class="mt-auto pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border); color: var(--muted);">
               <span>🕒 ${formatTime(item.lastOpened || item.updatedAt)}</span>
@@ -897,68 +712,51 @@
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openItem(el.dataset.open)));
-      grid.querySelectorAll('[data-pin]').forEach(el => el.addEventListener('click', () => togglePin(el.dataset.pin)));
-      grid.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => openEditModal(el.dataset.edit)));
-      grid.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => deleteItem(el.dataset.del)));
-      renderGmailSuggestions();
-    }
+      grid.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => {
+        const item = state.items.find(i => i.id === el.dataset.open);
+        if (!item) return;
+        item.clicks = (item.clicks || 0) + 1;
+        item.lastOpened = Date.now();
+        saveAll();
+        render();
+        window.open(buildTargetUrl(item.url, item.gmail), '_blank', 'noopener');
+      }));
 
-    async function openItem(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      item.clicks = (item.clicks || 0) + 1;
-      item.lastOpened = Date.now();
-      await persistState();
-      render();
-      window.open(buildTargetUrl(item.url, item.gmail), '_blank', 'noopener');
-      showToast(`✨ Đang mở ${item.name}`);
-    }
+      grid.querySelectorAll('[data-pin]').forEach(el => el.addEventListener('click', () => {
+        const item = state.items.find(i => i.id === el.dataset.pin);
+        if (!item) return;
+        item.pinned = !item.pinned;
+        item.updatedAt = Date.now();
+        saveAll();
+        render();
+      }));
 
-    async function togglePin(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      item.pinned = !item.pinned;
-      item.updatedAt = Date.now();
-      await persistState();
-      render();
-      showToast(item.pinned ? '📌 Đã ghim lên đầu' : 'Đã bỏ ghim');
-    }
+      grid.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => {
+        const item = state.items.find(i => i.id === el.dataset.edit);
+        if (!item) return;
+        $('modalTitle').textContent = '✏️ Chỉnh sửa';
+        $('editId').value = item.id;
+        $('itemType').value = item.type || 'character';
+        $('itemEmoji').value = item.emoji || '🧸';
+        $('itemName').value = item.name || '';
+        $('itemUrl').value = item.url || '';
+        $('itemGmail').value = item.gmail || '';
+        $('itemAvatar').value = item.avatar || '';
+        $('itemTags').value = (item.tags || []).join(', ');
+        $('itemNote').value = item.note || '';
+        $('itemPinned').checked = !!item.pinned;
+        updatePreview();
+        $('itemModal').classList.remove('hidden');
+      }));
 
-    async function deleteItem(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item || !confirm(`Xóa "${item.name}" nhé?`)) return;
-      state.items = state.items.filter(i => i.id !== id);
-      await persistState();
-      render();
-      showToast('🗑️ Đã xóa thành công');
-    }
-
-    function openAddModal() {
-      $('modalTitle').textContent = '✨ Thêm mới';
-      $('editId').value = '';
-      $('itemForm').reset();
-      $('itemEmoji').value = '🧸';
-      $('urlPreview').classList.add('hidden');
-      $('itemModal').classList.remove('hidden');
-    }
-
-    function openEditModal(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      $('modalTitle').textContent = '✏️ Chỉnh sửa';
-      $('editId').value = item.id;
-      $('itemType').value = item.type || 'character';
-      $('itemEmoji').value = item.emoji || '🧸';
-      $('itemName').value = item.name || '';
-      $('itemUrl').value = item.url || '';
-      $('itemGmail').value = item.gmail || '';
-      $('itemAvatar').value = item.avatar || '';
-      $('itemTags').value = (item.tags || []).join(', ');
-      $('itemNote').value = item.note || '';
-      $('itemPinned').checked = !!item.pinned;
-      updatePreview();
-      $('itemModal').classList.remove('hidden');
+      grid.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => {
+        const item = state.items.find(i => i.id === el.dataset.del);
+        if (!item || !confirm(`Xóa "${item.name}" nhé?`)) return;
+        state.items = state.items.filter(i => i.id !== item.id);
+        saveAll();
+        render();
+        showToast('🗑️ Đã xóa');
+      }));
     }
 
     function updatePreview() {
@@ -981,208 +779,120 @@
         const ref = doc(db, 'users', user.uid);
         unsubSnapshot = onSnapshot(ref, async (snap) => {
           if (snap.exists()) {
-            const data = snap.data();
-            state.items = Array.isArray(data.items) ? data.items : [];
-            if (data.mode) state.mode = data.mode === 'light' ? 'light' : 'dark';
-            if (data.palette) state.palette = data.palette;
-            if (data.customAccent) state.customAccent = data.customAccent;
-            if (data.customAccent2) state.customAccent2 = data.customAccent2;
-            state.banner = typeof data.banner === 'string' ? data.banner : '';
-            if (data.profile && typeof data.profile === 'object') {
-              state.profile = { name: data.profile.name || '', avatar: data.profile.avatar || '', banner: data.profile.banner || '' };
+            const d = snap.data();
+            isApplyingRemote = true;
+            if (Array.isArray(d.items) && (d.items.length > 0 || state.items.length === 0)) {
+              state.items = d.items;
+            }
+            if (d.mode === 'light' || d.mode === 'dark') state.mode = d.mode;
+            if (PALETTES.includes(d.palette)) state.palette = d.palette;
+            if (typeof d.banner === 'string' && d.banner) state.banner = d.banner;
+            if (d.profile && typeof d.profile === 'object') {
+              state.profile = {
+                name: d.profile.name || state.profile.name,
+                avatar: d.profile.avatar || state.profile.avatar,
+                banner: d.profile.banner || state.profile.banner
+              };
             }
             saveLocal();
             applyAppearance();
-            applyBanner();
             updateAuthUI(currentUser);
             render();
-          } else if (state.items.length || state.banner || state.profile.name) {
-            await setDoc(ref, {
-              items: state.items,
-              mode: state.mode,
-              palette: state.palette,
-              customAccent: state.customAccent,
-              customAccent2: state.customAccent2,
-              banner: state.banner,
-              profile: state.profile,
-              updatedAt: Date.now()
-            }, { merge: true });
+            isApplyingRemote = false;
+          } else if (state.items.length) {
+            await syncCloud();
           }
         });
       }
     });
 
-    // Chế độ sáng/tối nhanh
-    $('modeToggleBtn').addEventListener('click', async () => {
+    $('modeToggle').addEventListener('click', () => {
       state.mode = state.mode === 'dark' ? 'light' : 'dark';
       applyAppearance();
-      await persistState();
-      showToast(state.mode === 'light' ? '☀️ Chế độ Sáng' : '🌙 Chế độ Tối');
+      saveAll();
     });
 
-    // Modal chọn màu
-    $('themeModalBtn').addEventListener('click', () => $('themeModal').classList.remove('hidden'));
-    $('closeThemeModal').addEventListener('click', () => $('themeModal').classList.add('hidden'));
-
-    document.querySelectorAll('[data-set-mode]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        state.mode = btn.dataset.setMode;
-        applyAppearance();
-        await persistState();
-        showToast(state.mode === 'light' ? '☀️ Đã chuyển sang chế độ Sáng' : '🌙 Đã chuyển sang chế độ Tối');
-      });
+    $('themeToggle').addEventListener('click', () => {
+      const idx = PALETTES.indexOf(state.palette);
+      state.palette = PALETTES[(idx + 1) % PALETTES.length];
+      applyAppearance();
+      saveAll();
     });
 
-    document.querySelectorAll('[data-set-palette]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        state.palette = btn.dataset.setPalette;
-        applyAppearance();
-        await persistState();
-        showToast(`🎨 Đã đổi sang màu ${PALETTE_NAMES[state.palette]}`);
-      });
-    });
-
-    $('matchMainBannerBtn').addEventListener('click', () => extractAndApplyColorFromBanner(state.banner));
-    $('matchProfileBannerBtn').addEventListener('click', () => extractAndApplyColorFromBanner(state.profile.banner));
-
-    // Hồ sơ cá nhân
     $('googleAuthBtn').addEventListener('click', async () => {
-      if (currentUser) { openProfileModal(); return; }
+      if (currentUser) {
+        $('profileDisplayNameTitle').textContent = getEffectiveName(currentUser);
+        $('profileEmailText').textContent = currentUser.email || '';
+        $('profileAvatarPreview').src = getEffectiveAvatar(currentUser) || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
+        $('profileBannerBox').style.backgroundImage = state.profile.banner ? `url("${state.profile.banner}")` : 'var(--banner-grad)';
+        $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
+        $('profileAvatarUrlInput').value = (state.profile.avatar || '').startsWith('data:') ? '' : (state.profile.avatar || '');
+        $('profileBannerUrlInput').value = (state.profile.banner || '').startsWith('data:') ? '' : (state.profile.banner || '');
+        $('profileModal').classList.remove('hidden');
+        return;
+      }
       try {
         await signInWithPopup(auth, provider);
         showToast('🎉 Đăng nhập Google thành công!');
       } catch (err) {
         console.error(err);
-        showToast('⚠️ Đăng nhập Google thất bại');
+        showToast('⚠️ Đăng nhập thất bại');
       }
     });
 
-    $('closeProfileModal').addEventListener('click', (e) => {
-      e.stopPropagation();
-      $('profileModal').classList.add('hidden');
-    });
-
-    // Bấm thẳng vào nền banner hồ sơ cũng chọn được ảnh
-    $('profileBannerBox').addEventListener('click', () => {
-      $('profileBannerFile').click();
-    });
-
+    $('closeProfileModal').addEventListener('click', () => $('profileModal').classList.add('hidden'));
     $('profileAvatarFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.profile.avatar = reader.result;
-        $('profileAvatarPreview').src = reader.result;
-        $('profileAvatarUrlInput').value = '';
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
+      const r = new FileReader();
+      r.onload = () => { state.profile.avatar = r.result; $('profileAvatarPreview').src = r.result; };
+      r.readAsDataURL(file);
     });
-
     $('profileBannerFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.profile.banner = reader.result;
-        $('profileBannerBox').style.backgroundImage = `url("${reader.result}")`;
-        $('profileBannerUrlInput').value = '';
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
+      const r = new FileReader();
+      r.onload = () => { state.profile.banner = r.result; $('profileBannerBox').style.backgroundImage = `url("${r.result}")`; };
+      r.readAsDataURL(file);
     });
-
-    $('resetProfileBannerBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
+    $('resetProfileBannerBtn').addEventListener('click', () => {
       state.profile.banner = '';
-      $('profileBannerUrlInput').value = '';
       $('profileBannerBox').style.backgroundImage = 'var(--banner-grad)';
     });
-
-    $('saveProfileBtn').addEventListener('click', async () => {
-      const newName = $('profileNameInput').value.trim();
-      const newAvatarUrl = $('profileAvatarUrlInput').value.trim();
-      const newBannerUrl = $('profileBannerUrlInput').value.trim();
-
-      state.profile.name = newName;
-      if (newAvatarUrl) state.profile.avatar = newAvatarUrl;
-      if (newBannerUrl) state.profile.banner = newBannerUrl;
-
-      await persistState();
+    $('saveProfileBtn').addEventListener('click', () => {
+      state.profile.name = $('profileNameInput').value.trim();
+      if ($('profileAvatarUrlInput').value.trim()) state.profile.avatar = $('profileAvatarUrlInput').value.trim();
+      if ($('profileBannerUrlInput').value.trim()) state.profile.banner = $('profileBannerUrlInput').value.trim();
       updateAuthUI(currentUser);
-      showToast('💾 Đã lưu hồ sơ cá nhân!');
+      saveAll();
       $('profileModal').classList.add('hidden');
+      showToast('💾 Đã lưu hồ sơ');
     });
 
-    // Xác nhận đăng xuất
     $('openLogoutConfirmBtn').addEventListener('click', () => $('logoutConfirmModal').classList.remove('hidden'));
     $('cancelLogoutBtn').addEventListener('click', () => $('logoutConfirmModal').classList.add('hidden'));
     $('confirmLogoutBtn').addEventListener('click', async () => {
-      try {
-        await signOut(auth);
-        $('logoutConfirmModal').classList.add('hidden');
-        $('profileModal').classList.add('hidden');
-        showToast('👋 Đã đăng xuất Google');
-      } catch (err) {
-        console.error(err);
-        showToast('⚠️ Lỗi khi đăng xuất');
-      }
+      await signOut(auth);
+      $('logoutConfirmModal').classList.add('hidden');
+      $('profileModal').classList.add('hidden');
+      showToast('👋 Đã đăng xuất');
     });
 
-    // Export / Import
-    $('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({
-        items: state.items, mode: state.mode, palette: state.palette,
-        customAccent: state.customAccent, customAccent2: state.customAccent2,
-        banner: state.banner, profile: state.profile
-      }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'personal-hub-backup.json';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast('📦 Đã xuất JSON');
+    $('addBtn').addEventListener('click', () => {
+      $('modalTitle').textContent = '✨ Thêm mới';
+      $('editId').value = '';
+      $('itemForm').reset();
+      $('itemEmoji').value = '🧸';
+      $('urlPreview').classList.add('hidden');
+      $('itemModal').classList.remove('hidden');
     });
-
-    $('importBtn').addEventListener('click', () => $('importFile').click());
-    $('importFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed.items)) {
-            state.items = parsed.items;
-            if (parsed.mode) state.mode = parsed.mode;
-            if (parsed.palette) state.palette = parsed.palette;
-            if (parsed.customAccent) state.customAccent = parsed.customAccent;
-            if (parsed.customAccent2) state.customAccent2 = parsed.customAccent2;
-            if (typeof parsed.banner === 'string') state.banner = parsed.banner;
-            if (parsed.profile) state.profile = parsed.profile;
-            await persistState();
-            applyAppearance();
-            applyBanner();
-            updateAuthUI(currentUser);
-            render();
-            showToast(`📥 Đã nhập ${state.items.length} mục`);
-          }
-        } catch { showToast('⚠️ File JSON không hợp lệ'); }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    // Item Modal
-    $('addBtn').addEventListener('click', openAddModal);
     $('closeModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
     $('cancelModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
     $('itemUrl').addEventListener('input', updatePreview);
     $('itemGmail').addEventListener('input', updatePreview);
     document.querySelectorAll('.emoji-pick').forEach(btn => btn.addEventListener('click', () => { $('itemEmoji').value = btn.textContent.trim(); }));
 
-    $('itemForm').addEventListener('submit', async (e) => {
+    $('itemForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = $('editId').value || 'item_' + Date.now();
       const existing = state.items.find(i => i.id === id);
@@ -1203,55 +913,79 @@
       };
       if (existing) Object.assign(existing, payload);
       else state.items.unshift(payload);
-      await persistState();
+
+      saveAll();
       render();
       $('itemModal').classList.add('hidden');
-      showToast(existing ? '💾 Đã cập nhật!' : '✨ Đã thêm mới!');
+      showToast(existing ? '💾 Đã cập nhật!' : '✨ Đã lưu thành công!');
     });
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.tab = btn.dataset.tab;
-        render();
-      });
-    });
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.tab = btn.dataset.tab;
+      render();
+    }));
 
     $('searchInput').addEventListener('input', (e) => { state.search = e.target.value; render(); });
     $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 
-    // Main Banner Modal
+    $('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'personal-hub-backup.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    $('importBtn').addEventListener('click', () => $('importFile').click());
+    $('importFile').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          if (Array.isArray(p.items)) {
+            state.items = p.items;
+            if (p.mode) state.mode = p.mode;
+            if (p.palette) state.palette = p.palette;
+            if (typeof p.banner === 'string') state.banner = p.banner;
+            if (p.profile) state.profile = p.profile;
+            applyAppearance();
+            updateAuthUI(currentUser);
+            saveAll();
+            render();
+            showToast(`📥 Đã nhập ${state.items.length} mục`);
+          }
+        } catch { showToast('⚠️ File JSON không hợp lệ'); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+
     $('bannerBtn').addEventListener('click', () => {
       $('bannerUrlInput').value = state.banner.startsWith('data:') ? '' : state.banner;
       $('bannerModal').classList.remove('hidden');
     });
     $('closeBannerModal').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
     $('cancelBannerBtn').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
-    $('saveBannerBtn').addEventListener('click', async () => {
+    $('saveBannerBtn').addEventListener('click', () => {
       const url = $('bannerUrlInput').value.trim();
-      if (url) { state.banner = url; applyBanner(); await persistState(); showToast('🖼️ Đã đổi banner'); }
+      if (url) { state.banner = url; applyAppearance(); saveAll(); }
       $('bannerModal').classList.add('hidden');
     });
     $('bannerFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        state.banner = reader.result;
-        applyBanner();
-        await persistState();
-        showToast('🖼️ Đã tải banner');
-        $('bannerModal').classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { state.banner = r.result; applyAppearance(); saveAll(); $('bannerModal').classList.add('hidden'); };
+      r.readAsDataURL(f);
     });
-    $('resetBannerBtn').addEventListener('click', async () => {
+    $('resetBannerBtn').addEventListener('click', () => {
       state.banner = '';
-      applyBanner();
-      await persistState();
-      showToast('🌸 Banner mặc định');
+      applyAppearance();
+      saveAll();
       $('bannerModal').classList.add('hidden');
     });
 
