@@ -270,7 +270,7 @@
       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 lg:flex-1 lg:justify-end">
         <div class="relative flex-1 min-w-[200px] lg:max-w-sm">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-65">🔍</span>
-          <input id="searchInput" type="text" placeholder="Tìm tên, tag, plot, lệnh..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
+          <input id="searchInput" type="text" placeholder="Tìm tên, tag, nội dung, lệnh..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
         </div>
 
         <div class="relative shrink-0">
@@ -340,12 +340,9 @@
 
         <div id="detailTagsWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
 
-        <div id="detailPlotSection" class="hidden mb-3">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <div class="text-[11px] font-semibold" style="color: var(--muted);">Plot</div>
-            <button id="copyPlotBtn" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">📋 Copy plot</button>
-          </div>
-          <p id="detailPlot" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
+        <div id="detailInfoSection" class="hidden mb-3">
+          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Thông tin char</div>
+          <p id="detailInfo" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
         </div>
 
         <div id="detailPromptSection" class="hidden mb-3">
@@ -363,12 +360,15 @@
 
         <div id="detailLinksSection" class="mb-5 space-y-2"></div>
 
-        <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border);">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border);">
           <div class="flex items-center gap-2">
             <button id="detailEditBtn" type="button" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold">✏️ Sửa</button>
             <button id="detailDeleteBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">🗑️</button>
           </div>
-          <button id="detailOpenBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">Mở link ↗</button>
+          <div class="flex items-center gap-2">
+            <button id="detailPlotBtn" type="button" class="hidden pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold">Plot ↗</button>
+            <button id="detailOpenBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">Mở link ↗</button>
+          </div>
         </div>
       </div>
     </div>
@@ -410,13 +410,18 @@
         </div>
 
         <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Thông tin char</label>
+          <textarea id="charInfo" rows="2" placeholder="Tính cách, bối cảnh, mối quan hệ..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+        </div>
+
+        <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
           <input id="charTags" type="text" placeholder="roleplay, fantasy, BE..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Plot (tùy chọn)</label>
-          <textarea id="charPlot" rows="3" placeholder="Tóm tắt cốt truyện, mở đầu cảnh hoặc link plot..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Nội dung (tùy chọn)</label>
+          <textarea id="charPlot" rows="3" placeholder="Dán link plot hoặc tóm tắt nội dung cảnh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
         </div>
 
         <div>
@@ -443,7 +448,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: Tạo / Sửa Creator (chỉ cần link Facebook, link Website, có thêm ảnh) -->
+  <!-- Modal 2: Tạo / Sửa Creator -->
   <div id="creatorModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -651,11 +656,9 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function linkifyHtml(str = '') {
-      return escapeHtml(str).replace(
-        /(https?:\/\/[^\s<]+)/g,
-        '<a href="$1" target="_blank" rel="noopener" class="underline break-all" style="color: var(--accent);" onclick="event.stopPropagation()">$1</a>'
-      );
+    function extractFirstUrl(str = '') {
+      const m = String(str).match(/https?:\/\/[^\s<]+/);
+      return m ? m[0] : '';
     }
 
     function compressImageFile(file, maxSize = 640, quality = 0.78) {
@@ -814,6 +817,7 @@
       $('charName').value = item ? item.name || '' : '';
       $('charEmoji').value = item ? item.emoji || '🧸' : '🧸';
       $('charGmail').value = item ? item.gmail || '' : '';
+      $('charInfo').value = item ? item.charInfo || '' : '';
       $('charTags').value = item ? (item.tags || []).join(', ') : '';
       $('charPlot').value = item ? item.plot || '' : '';
       $('charUrl').value = item ? item.url || '' : '';
@@ -863,6 +867,10 @@
       return '';
     }
 
+    function getPlotUrl(item) {
+      return extractFirstUrl(item.plot || '');
+    }
+
     function openItemDetailModal(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
@@ -895,11 +903,11 @@
         tagsWrap.classList.add('hidden');
       }
 
-      if (t === 'character' && item.plot) {
-        $('detailPlot').innerHTML = linkifyHtml(item.plot);
-        $('detailPlotSection').classList.remove('hidden');
+      if (t === 'character' && item.charInfo) {
+        $('detailInfo').textContent = item.charInfo;
+        $('detailInfoSection').classList.remove('hidden');
       } else {
-        $('detailPlotSection').classList.add('hidden');
+        $('detailInfoSection').classList.add('hidden');
       }
 
       if (t === 'prompt' && item.prompt) {
@@ -938,6 +946,9 @@
         $('detailOpenBtn').classList.add('hidden');
       }
 
+      const plotUrl = t === 'character' ? getPlotUrl(item) : '';
+      $('detailPlotBtn').classList.toggle('hidden', !plotUrl);
+
       $('itemDetailModal').classList.remove('hidden');
     }
 
@@ -951,6 +962,17 @@
       saveAll();
       render();
       window.open(target, '_blank', 'noopener');
+    }
+
+    function openPlotItem(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      const plotUrl = getPlotUrl(item);
+      if (!plotUrl) return;
+      item.lastOpened = Date.now();
+      saveAll();
+      render();
+      window.open(plotUrl, '_blank', 'noopener');
     }
 
     function render() {
@@ -982,6 +1004,7 @@
         list = list.filter(i =>
           (i.name || '').toLowerCase().includes(q) ||
           (i.tags || []).some(t => t.toLowerCase().includes(q)) ||
+          (i.charInfo || '').toLowerCase().includes(q) ||
           (i.plot || '').toLowerCase().includes(q) ||
           (i.prompt || '').toLowerCase().includes(q) ||
           (i.note || '').toLowerCase().includes(q) ||
@@ -1018,7 +1041,7 @@
         let badges = '';
         if (t === 'character') {
           if (item.gmail) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>`;
-          if (item.plot) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); background: var(--pill-bg);">📜 Plot</span>`;
+          if (item.plot) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); background: var(--pill-bg);">📜 Nội dung</span>`;
         }
         if (t === 'creator') {
           if (item.facebook) badges += `<a href="${escapeHtml(item.facebook)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border hover:border-[var(--accent)]" style="border-color: var(--border); color: var(--accent);">Facebook ↗</a>`;
@@ -1028,14 +1051,21 @@
         const summary = t === 'prompt'
           ? (item.prompt || '')
           : t === 'character'
-            ? (item.note || item.plot || '')
+            ? (item.charInfo || item.note || '')
             : '';
 
-        const footerRight = t === 'prompt'
-          ? `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-copy-prompt="${item.id}">📋 Copy lệnh</button>`
-          : getPrimaryUrl(item)
-            ? `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`
-            : '';
+        let footerRight = '';
+        if (t === 'prompt') {
+          footerRight = `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-copy-prompt="${item.id}">📋 Copy lệnh</button>`;
+        } else if (t === 'character') {
+          const plotUrl = getPlotUrl(item);
+          const parts = [];
+          if (plotUrl) parts.push(`<button type="button" class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-semibold" data-open-plot="${item.id}">Plot ↗</button>`);
+          if (getPrimaryUrl(item)) parts.push(`<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`);
+          footerRight = `<div class="flex items-center gap-2">${parts.join('')}</div>`;
+        } else if (getPrimaryUrl(item)) {
+          footerRight = `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`;
+        }
 
         return `
           <article class="glass-card rounded-3xl p-4 flex flex-col gap-3 cursor-pointer" data-detail="${item.id}">
@@ -1070,6 +1100,7 @@
       }).join('');
 
       grid.querySelectorAll('[data-detail]').forEach(el => el.addEventListener('click', () => openItemDetailModal(el.dataset.detail)));
+      grid.querySelectorAll('[data-open-plot]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openPlotItem(el.dataset.openPlot); }));
       grid.querySelectorAll('[data-open-link]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openExternalItem(el.dataset.openLink); }));
       grid.querySelectorAll('[data-copy-prompt]').forEach(el => el.addEventListener('click', async (e) => {
         e.stopPropagation();
@@ -1182,6 +1213,7 @@
         emoji: $('charEmoji').value.trim() || '🧸',
         avatar: draftCharAvatar,
         gmail: $('charGmail').value.trim(),
+        charInfo: $('charInfo').value.trim(),
         tags: $('charTags').value.split(',').map(t => t.trim()).filter(Boolean),
         plot: $('charPlot').value.trim(),
         url: $('charUrl').value.trim(),
@@ -1263,18 +1295,13 @@
 
     // Detail modal
     $('closeDetailModal').addEventListener('click', () => $('itemDetailModal').classList.add('hidden'));
-    $('copyPlotBtn').addEventListener('click', async () => {
-      const item = state.items.find(i => i.id === activeDetailId);
-      if (!item || !item.plot) return;
-      await navigator.clipboard.writeText(item.plot);
-      showToast('📋 Đã copy plot!');
-    });
     $('copyPromptBtn').addEventListener('click', async () => {
       const item = state.items.find(i => i.id === activeDetailId);
       if (!item || !item.prompt) return;
       await navigator.clipboard.writeText(item.prompt);
       showToast('📋 Đã copy lệnh!');
     });
+    $('detailPlotBtn').addEventListener('click', () => activeDetailId && openPlotItem(activeDetailId));
     $('detailOpenBtn').addEventListener('click', () => activeDetailId && openExternalItem(activeDetailId));
     $('detailEditBtn').addEventListener('click', () => {
       if (!activeDetailId) return;
