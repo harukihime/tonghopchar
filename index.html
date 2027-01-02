@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-mode="dark" data-palette="matcha">
+<html lang="vi" data-mode="dark" data-palette="lavender">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,10 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #81c784;
-      --accent-2: #4caf50;
-      --accent-rgb: 129, 199, 132;
-      --banner-grad: linear-gradient(135deg, rgba(129, 199, 132, 0.85), rgba(128, 203, 196, 0.82));
+      --accent: #b39ddb;
+      --accent-2: #9575cd;
+      --accent-rgb: 179, 157, 219;
+      --banner-grad: linear-gradient(135deg, rgba(179, 157, 219, 0.88), rgba(244, 143, 177, 0.78));
     }
 
     html[data-palette="strawberry"] {
@@ -200,8 +200,8 @@
         </button>
 
         <button id="themeToggle" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold" title="Đổi bảng màu">
-          <span id="themeIcon">🍵</span>
-          <span id="themeLabel">Matcha</span>
+          <span id="themeIcon">🪻</span>
+          <span id="themeLabel">Lavender</span>
         </button>
 
         <button id="googleAuthBtn" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold" title="Hồ sơ cá nhân & Đồng bộ Google">
@@ -232,7 +232,7 @@
           </span>
           <h1 class="text-2xl sm:text-3xl font-bold text-white">Chào mừng bạn quay lại! ✨</h1>
           <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed">
-            Lưu giữ mọi Character &amp; Website yêu thích — bấm vào là tự động lưu lượt mở và nhảy thẳng vào đúng Gmail trên Google AI Studio.
+            Lưu giữ mọi Character, Website &amp; Link plot — bấm vào thẻ để xem Profile, bấm "Mở ngay ↗" để nhảy thẳng vào đúng Gmail trên Google AI Studio.
           </p>
         </div>
 
@@ -268,7 +268,7 @@
       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 lg:flex-1 lg:justify-end">
         <div class="relative flex-1 min-w-[200px] lg:max-w-sm">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-65">🔍</span>
-          <input id="searchInput" type="text" placeholder="Tìm tên, tag hoặc ghi chú..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
+          <input id="searchInput" type="text" placeholder="Tìm tên, tag, plot hoặc ghi chú..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
         </div>
 
         <button id="addBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold">
@@ -294,7 +294,67 @@
     </section>
   </main>
 
-  <!-- Modal Hồ Sơ -->
+  <!-- Modal Xem Profile Character / Website -->
+  <div id="itemDetailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
+      <div class="relative h-24" style="background-image: var(--banner-grad);">
+        <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
+        <button id="closeDetailModal" type="button" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="px-6 pb-6">
+        <div class="relative -mt-10 mb-3 flex items-end justify-between gap-3">
+          <div id="detailAvatarWrap" class="w-20 h-20 rounded-2xl border-4 flex items-center justify-center text-4xl overflow-hidden shadow-lg" style="border-color: var(--card); background: var(--pill-bg);"></div>
+          <span id="detailTypeBadge" class="px-3 py-1 rounded-full text-xs font-semibold border" style="border-color: var(--border); background: var(--pill-bg); color: var(--accent);"></span>
+        </div>
+
+        <div class="flex items-center gap-2 mb-1">
+          <h3 id="detailName" class="text-xl font-bold truncate"></h3>
+          <span id="detailPinnedIcon" class="hidden" title="Đã ghim">📌</span>
+        </div>
+        <div class="text-xs mb-3 flex items-center gap-2" style="color: var(--muted);">
+          <span id="detailClicks">0 lượt mở</span>
+          <span>•</span>
+          <span id="detailTime">Chưa mở</span>
+        </div>
+
+        <div id="detailGmailWrap" class="hidden mb-3">
+          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Tài khoản Gmail Google AI Studio</div>
+          <div id="detailGmail" class="px-3 py-2 rounded-2xl text-xs font-semibold border break-all" style="border-color: var(--border); background: var(--pill-bg); color: var(--accent);"></div>
+        </div>
+
+        <div id="detailTagsWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
+
+        <div class="mb-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-[11px] font-semibold" style="color: var(--muted);">Link plot</div>
+            <button id="copyPlotBtn" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">📋 Copy plot</button>
+          </div>
+          <p id="detailPlot" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
+        </div>
+
+        <div class="mb-4">
+          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Ghi chú / Mô tả</div>
+          <p id="detailNote" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
+        </div>
+
+        <div class="mb-5">
+          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Đường dẫn</div>
+          <div id="detailUrlText" class="text-xs break-all px-3 py-2 rounded-2xl border" style="border-color: var(--border); color: var(--muted);"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border);">
+          <div class="flex items-center gap-2">
+            <button id="detailEditBtn" type="button" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold">✏️ Sửa</button>
+            <button id="detailDeleteBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">🗑️</button>
+          </div>
+          <button id="detailOpenBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">Mở link ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hồ Sơ Cá Nhân -->
   <div id="profileModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
       <div id="profileBannerBox" class="relative h-32 bg-cover bg-center" style="background-image: var(--banner-grad);">
@@ -419,6 +479,10 @@
           <input id="itemTags" type="text" placeholder="roleplay, fantasy..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
         <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Link plot (tùy chọn)</label>
+          <textarea id="itemPlot" rows="3" placeholder="Dán link plot, tóm tắt cốt truyện hoặc mở đầu cảnh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+        </div>
+        <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Ghi chú</label>
           <textarea id="itemNote" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
         </div>
@@ -475,13 +539,13 @@
       measurementId: "G-P9MRQWXZ26"
     };
 
-    const PALETTES = ['matcha', 'strawberry', 'lavender', 'sky', 'peach'];
+    const PALETTES = ['lavender', 'matcha', 'strawberry', 'sky', 'peach'];
     const STORAGE_KEY = 'personal_hub_state_v3';
 
     const state = {
       items: [],
       mode: 'dark',
-      palette: 'matcha',
+      palette: 'lavender',
       banner: '',
       profile: { name: '', avatar: '', banner: '' },
       tab: 'all',
@@ -494,7 +558,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
-    let currentUser = null, unsubSnapshot = null, isApplyingRemote = false;
+    let currentUser = null, unsubSnapshot = null, activeDetailId = null;
 
     function showToast(msg) {
       const toast = $('toast');
@@ -508,6 +572,14 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function linkifyHtml(str = '') {
+      const escaped = escapeHtml(str);
+      return escaped.replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a href="$1" target="_blank" rel="noopener" class="underline break-all" style="color: var(--accent);" onclick="event.stopPropagation()">$1</a>'
+      );
+    }
+
     function applyAppearance() {
       document.documentElement.setAttribute('data-mode', state.mode);
       document.documentElement.setAttribute('data-palette', state.palette);
@@ -516,8 +588,8 @@
 
       const labels = { matcha: 'Matcha', strawberry: 'Strawberry', lavender: 'Lavender', sky: 'Sky', peach: 'Peach' };
       const icons = { matcha: '🍵', strawberry: '🍓', lavender: '🪻', sky: '🩵', peach: '🍑' };
-      $('themeIcon').textContent = icons[state.palette] || '🍵';
-      $('themeLabel').textContent = labels[state.palette] || 'Matcha';
+      $('themeIcon').textContent = icons[state.palette] || '🪻';
+      $('themeLabel').textContent = labels[state.palette] || 'Lavender';
 
       $('bannerBox').style.backgroundImage = state.banner ? `url("${state.banner}")` : 'var(--banner-grad)';
     }
@@ -574,7 +646,7 @@
           const p = JSON.parse(raw);
           state.items = Array.isArray(p.items) ? p.items : [];
           state.mode = p.mode === 'light' ? 'light' : 'dark';
-          state.palette = PALETTES.includes(p.palette) ? p.palette : (p.theme === 'strawberry' ? 'strawberry' : 'matcha');
+          state.palette = PALETTES.includes(p.palette) ? p.palette : (p.theme === 'strawberry' ? 'strawberry' : 'lavender');
           state.banner = typeof p.banner === 'string' ? p.banner : '';
           state.profile = p.profile && typeof p.profile === 'object'
             ? { name: p.profile.name || '', avatar: p.profile.avatar || '', banner: p.profile.banner || '' }
@@ -607,6 +679,91 @@
         $('googleAuthLabel').textContent = 'Đăng nhập Google';
         $('syncStatusText').textContent = 'Lưu cục bộ';
       }
+    }
+
+    function openProfileModal() {
+      if (!currentUser) return;
+      $('profileDisplayNameTitle').textContent = getEffectiveName(currentUser);
+      $('profileEmailText').textContent = currentUser.email || '';
+      $('profileAvatarPreview').src = getEffectiveAvatar(currentUser) || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
+      $('profileBannerBox').style.backgroundImage = state.profile.banner ? `url("${state.profile.banner}")` : 'var(--banner-grad)';
+      $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
+      $('profileAvatarUrlInput').value = (state.profile.avatar || '').startsWith('data:') ? '' : (state.profile.avatar || '');
+      $('profileBannerUrlInput').value = (state.profile.banner || '').startsWith('data:') ? '' : (state.profile.banner || '');
+      $('profileModal').classList.remove('hidden');
+    }
+
+    function openItemDetailModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      activeDetailId = item.id;
+
+      const wrap = $('detailAvatarWrap');
+      wrap.innerHTML = item.avatar
+        ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-full h-full object-cover" />`
+        : escapeHtml(item.emoji || '🧸');
+
+      $('detailTypeBadge').textContent = item.type === 'character' ? '🧸 Character' : '🌐 Website';
+      $('detailName').textContent = item.name || '';
+      $('detailPinnedIcon').classList.toggle('hidden', !item.pinned);
+      $('detailClicks').textContent = `${item.clicks || 0} lượt mở`;
+      $('detailTime').textContent = `Cập nhật: ${formatTime(item.lastOpened || item.updatedAt)}`;
+
+      if (item.gmail) {
+        $('detailGmail').textContent = item.gmail;
+        $('detailGmailWrap').classList.remove('hidden');
+      } else {
+        $('detailGmailWrap').classList.add('hidden');
+      }
+
+      const tagsWrap = $('detailTagsWrap');
+      if (Array.isArray(item.tags) && item.tags.length) {
+        tagsWrap.innerHTML = item.tags.map(t => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background: var(--pill-bg);">#${escapeHtml(t)}</span>`).join('');
+        tagsWrap.classList.remove('hidden');
+      } else {
+        tagsWrap.classList.add('hidden');
+      }
+
+      if (item.plot) {
+        $('detailPlot').innerHTML = linkifyHtml(item.plot);
+        $('copyPlotBtn').classList.remove('hidden');
+      } else {
+        $('detailPlot').textContent = 'Chưa có link plot cho bé này ✨';
+        $('copyPlotBtn').classList.add('hidden');
+      }
+
+      $('detailNote').textContent = item.note || 'Chưa có ghi chú nào cho bé này ✨';
+      $('detailUrlText').textContent = buildTargetUrl(item.url, item.gmail);
+      $('itemDetailModal').classList.remove('hidden');
+    }
+
+    function openEditItemModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      $('modalTitle').textContent = '✏️ Chỉnh sửa';
+      $('editId').value = item.id;
+      $('itemType').value = item.type || 'character';
+      $('itemEmoji').value = item.emoji || '🧸';
+      $('itemName').value = item.name || '';
+      $('itemUrl').value = item.url || '';
+      $('itemGmail').value = item.gmail || '';
+      $('itemAvatar').value = item.avatar || '';
+      $('itemTags').value = (item.tags || []).join(', ');
+      $('itemPlot').value = item.plot || '';
+      $('itemNote').value = item.note || '';
+      $('itemPinned').checked = !!item.pinned;
+      updatePreview();
+      $('itemModal').classList.remove('hidden');
+    }
+
+    function openExternalItem(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      item.clicks = (item.clicks || 0) + 1;
+      item.lastOpened = Date.now();
+      saveAll();
+      render();
+      window.open(buildTargetUrl(item.url, item.gmail), '_blank', 'noopener');
     }
 
     function buildTargetUrl(rawUrl, gmail) {
@@ -652,6 +809,7 @@
         list = list.filter(i =>
           (i.name || '').toLowerCase().includes(q) ||
           (i.tags || []).some(t => t.toLowerCase().includes(q)) ||
+          (i.plot || '').toLowerCase().includes(q) ||
           (i.note || '').toLowerCase().includes(q) ||
           (i.gmail || '').toLowerCase().includes(q)
         );
@@ -678,9 +836,10 @@
           : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background: var(--pill-bg); border: 1px solid var(--border);">${escapeHtml(item.emoji || '🧸')}</div>`;
         const tagsHtml = (item.tags || []).slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--pill-bg);">#${escapeHtml(t)}</span>`).join('');
         const gmailBadge = item.gmail ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>` : '';
+        const plotBadge = item.plot ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); background: var(--pill-bg);">📜 Có plot</span>` : '';
 
         return `
-          <article class="glass-card rounded-3xl p-4 flex flex-col gap-3 cursor-pointer" data-open="${item.id}">
+          <article class="glass-card rounded-3xl p-4 flex flex-col gap-3 cursor-pointer" data-detail="${item.id}">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 ${avatarHtml}
@@ -702,24 +861,23 @@
                 <button type="button" class="pill-btn w-7 h-7 rounded-full text-xs justify-center" data-del="${item.id}">🗑️</button>
               </div>
             </div>
-            ${item.note ? `<p class="text-xs leading-relaxed" style="color: var(--muted);">${escapeHtml(item.note)}</p>` : ''}
-            <div class="flex flex-wrap items-center gap-1.5">${gmailBadge}${tagsHtml}</div>
+            ${item.note ? `<p class="text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">${escapeHtml(item.note)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5">${gmailBadge}${plotBadge}${tagsHtml}</div>
             <div class="mt-auto pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border); color: var(--muted);">
               <span>🕒 ${formatTime(item.lastOpened || item.updatedAt)}</span>
-              <span class="font-semibold" style="color: var(--accent);">Mở ngay ↗</span>
+              <button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>
             </div>
           </article>
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => {
-        const item = state.items.find(i => i.id === el.dataset.open);
-        if (!item) return;
-        item.clicks = (item.clicks || 0) + 1;
-        item.lastOpened = Date.now();
-        saveAll();
-        render();
-        window.open(buildTargetUrl(item.url, item.gmail), '_blank', 'noopener');
+      grid.querySelectorAll('[data-detail]').forEach(el => el.addEventListener('click', () => {
+        openItemDetailModal(el.dataset.detail);
+      }));
+
+      grid.querySelectorAll('[data-open-link]').forEach(el => el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openExternalItem(el.dataset.openLink);
       }));
 
       grid.querySelectorAll('[data-pin]').forEach(el => el.addEventListener('click', () => {
@@ -732,21 +890,7 @@
       }));
 
       grid.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => {
-        const item = state.items.find(i => i.id === el.dataset.edit);
-        if (!item) return;
-        $('modalTitle').textContent = '✏️ Chỉnh sửa';
-        $('editId').value = item.id;
-        $('itemType').value = item.type || 'character';
-        $('itemEmoji').value = item.emoji || '🧸';
-        $('itemName').value = item.name || '';
-        $('itemUrl').value = item.url || '';
-        $('itemGmail').value = item.gmail || '';
-        $('itemAvatar').value = item.avatar || '';
-        $('itemTags').value = (item.tags || []).join(', ');
-        $('itemNote').value = item.note || '';
-        $('itemPinned').checked = !!item.pinned;
-        updatePreview();
-        $('itemModal').classList.remove('hidden');
+        openEditItemModal(el.dataset.edit);
       }));
 
       grid.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => {
@@ -780,7 +924,6 @@
         unsubSnapshot = onSnapshot(ref, async (snap) => {
           if (snap.exists()) {
             const d = snap.data();
-            isApplyingRemote = true;
             if (Array.isArray(d.items) && (d.items.length > 0 || state.items.length === 0)) {
               state.items = d.items;
             }
@@ -798,12 +941,42 @@
             applyAppearance();
             updateAuthUI(currentUser);
             render();
-            isApplyingRemote = false;
           } else if (state.items.length) {
             await syncCloud();
           }
         });
       }
+    });
+
+    $('closeDetailModal').addEventListener('click', () => $('itemDetailModal').classList.add('hidden'));
+    $('copyPlotBtn').addEventListener('click', async () => {
+      const item = state.items.find(i => i.id === activeDetailId);
+      if (!item || !item.plot) return;
+      try {
+        await navigator.clipboard.writeText(item.plot);
+        showToast('📋 Đã copy link plot!');
+      } catch {
+        showToast('⚠️ Không copy được trên trình duyệt này');
+      }
+    });
+    $('detailOpenBtn').addEventListener('click', () => {
+      if (!activeDetailId) return;
+      openExternalItem(activeDetailId);
+    });
+    $('detailEditBtn').addEventListener('click', () => {
+      if (!activeDetailId) return;
+      $('itemDetailModal').classList.add('hidden');
+      openEditItemModal(activeDetailId);
+    });
+    $('detailDeleteBtn').addEventListener('click', () => {
+      if (!activeDetailId) return;
+      const item = state.items.find(i => i.id === activeDetailId);
+      if (!item || !confirm(`Xóa "${item.name}" nhé?`)) return;
+      state.items = state.items.filter(i => i.id !== item.id);
+      $('itemDetailModal').classList.add('hidden');
+      saveAll();
+      render();
+      showToast('🗑️ Đã xóa');
     });
 
     $('modeToggle').addEventListener('click', () => {
@@ -819,16 +992,11 @@
       saveAll();
     });
 
-    $('googleAuthBtn').addEventListener('click', async () => {
+    $('googleAuthBtn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (currentUser) {
-        $('profileDisplayNameTitle').textContent = getEffectiveName(currentUser);
-        $('profileEmailText').textContent = currentUser.email || '';
-        $('profileAvatarPreview').src = getEffectiveAvatar(currentUser) || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
-        $('profileBannerBox').style.backgroundImage = state.profile.banner ? `url("${state.profile.banner}")` : 'var(--banner-grad)';
-        $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
-        $('profileAvatarUrlInput').value = (state.profile.avatar || '').startsWith('data:') ? '' : (state.profile.avatar || '');
-        $('profileBannerUrlInput').value = (state.profile.banner || '').startsWith('data:') ? '' : (state.profile.banner || '');
-        $('profileModal').classList.remove('hidden');
+        openProfileModal();
         return;
       }
       try {
@@ -905,6 +1073,7 @@
         gmail: $('itemGmail').value.trim(),
         avatar: $('itemAvatar').value.trim(),
         tags: $('itemTags').value.split(',').map(t => t.trim()).filter(Boolean),
+        plot: $('itemPlot').value.trim(),
         note: $('itemNote').value.trim(),
         pinned: $('itemPinned').checked,
         clicks: existing ? existing.clicks || 0 : 0,
