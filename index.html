@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Hub — Character & Website</title>
+  <title>Personal Hub — Character, Creator & Kho lệnh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,10 +86,7 @@
       min-height: 100vh;
     }
 
-    .site-header {
-      background: var(--header-bg);
-      border-color: var(--border);
-    }
+    .site-header { background: var(--header-bg); border-color: var(--border); }
 
     .header-actions {
       display: flex;
@@ -232,7 +229,7 @@
           </span>
           <h1 class="text-2xl sm:text-3xl font-bold text-white">Chào mừng bạn quay lại! ✨</h1>
           <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed">
-            Lưu giữ mọi Character, Website &amp; Link plot — bấm vào thẻ để xem Profile, bấm "Mở ngay ↗" để nhảy thẳng vào đúng Gmail trên Google AI Studio.
+            Quản lý Character, Creator &amp; Kho lệnh — bấm vào thẻ để xem chi tiết, hoặc bấm mở link để nhảy thẳng vào đúng Gmail trên Google AI Studio.
           </p>
         </div>
 
@@ -240,7 +237,9 @@
           <div class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/40 border border-white/15 flex items-center gap-2.5 text-white whitespace-nowrap">
             <span>🧸 <span id="statChar">0</span> Character</span>
             <span class="opacity-40">|</span>
-            <span>🌐 <span id="statWeb">0</span> Website</span>
+            <span>🎨 <span id="statCreator">0</span> Creator</span>
+            <span class="opacity-40">|</span>
+            <span>⚡ <span id="statPrompt">0</span> Lệnh</span>
           </div>
           <button id="bannerBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/45 hover:bg-black/60 border border-white/20 text-white flex items-center gap-1.5 whitespace-nowrap">
             <span>🖼️</span><span>Đổi ảnh banner</span>
@@ -257,8 +256,11 @@
         <button data-tab="character" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
           <span>🧸 Character</span><span id="countChar" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
-        <button data-tab="website" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
-          <span>🌐 Website</span><span id="countWeb" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+        <button data-tab="creator" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
+          <span>🎨 Creator</span><span id="countCreator" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+        </button>
+        <button data-tab="prompt" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
+          <span>⚡ Kho lệnh</span><span id="countPrompt" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
         </button>
         <button data-tab="pinned" type="button" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="border-color: var(--border); background: var(--pill-bg);">
           <span>📌 Đã ghim</span><span id="countPinned" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
@@ -268,12 +270,25 @@
       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 lg:flex-1 lg:justify-end">
         <div class="relative flex-1 min-w-[200px] lg:max-w-sm">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-65">🔍</span>
-          <input id="searchInput" type="text" placeholder="Tìm tên, tag, plot hoặc ghi chú..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
+          <input id="searchInput" type="text" placeholder="Tìm tên, tag, plot, lệnh..." class="w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm" />
         </div>
 
-        <button id="addBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold">
-          <span>＋</span><span>Thêm mới</span>
-        </button>
+        <div class="relative shrink-0">
+          <button id="addMenuBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold">
+            <span>＋</span><span>Thêm mới</span><span>▾</span>
+          </button>
+          <div id="addMenuDropdown" class="hidden absolute right-0 mt-2 w-48 rounded-2xl p-1.5 shadow-2xl border z-40 space-y-1" style="background: var(--card); border-color: var(--border);">
+            <button id="openAddCharBtn" type="button" class="w-full text-left px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 flex items-center gap-2">
+              <span>🧸</span><span>Tạo Char</span>
+            </button>
+            <button id="openAddCreatorBtn" type="button" class="w-full text-left px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 flex items-center gap-2">
+              <span>🎨</span><span>Tạo Creator</span>
+            </button>
+            <button id="openAddPromptBtn" type="button" class="w-full text-left px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 flex items-center gap-2">
+              <span>⚡</span><span>Thêm vào kho lệnh</span>
+            </button>
+          </div>
+        </div>
 
         <select id="sortSelect" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold shrink-0 cursor-pointer">
           <option value="recent">🕒 Gần đây nhất</option>
@@ -289,12 +304,12 @@
       <div class="text-5xl">🧸</div>
       <h2 class="text-lg font-bold">Chưa tìm thấy bé nào ở đây nè</h2>
       <p class="text-sm max-w-md mx-auto" style="color: var(--muted);">
-        Thử đổi bộ lọc hoặc bấm nút <strong>"Thêm mới"</strong> để cất giữ Character hay Website yêu thích của bạn nhé ✨
+        Thử đổi bộ lọc hoặc bấm nút <strong>"Thêm mới"</strong> để tạo Char, Creator hay Kho lệnh nhé ✨
       </p>
     </section>
   </main>
 
-  <!-- Modal Xem Profile Character / Website -->
+  <!-- Modal Xem Chi Tiết -->
   <div id="itemDetailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
       <div class="relative h-24" style="background-image: var(--banner-grad);">
@@ -319,29 +334,34 @@
         </div>
 
         <div id="detailGmailWrap" class="hidden mb-3">
-          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Tài khoản Gmail Google AI Studio</div>
+          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Gmail / Thứ tự tài khoản Google AI Studio</div>
           <div id="detailGmail" class="px-3 py-2 rounded-2xl text-xs font-semibold border break-all" style="border-color: var(--border); background: var(--pill-bg); color: var(--accent);"></div>
         </div>
 
         <div id="detailTagsWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
 
-        <div class="mb-3">
+        <div id="detailPlotSection" class="hidden mb-3">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <div class="text-[11px] font-semibold" style="color: var(--muted);">Link plot</div>
+            <div class="text-[11px] font-semibold" style="color: var(--muted);">Plot</div>
             <button id="copyPlotBtn" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">📋 Copy plot</button>
           </div>
           <p id="detailPlot" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
         </div>
 
-        <div class="mb-4">
-          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Ghi chú / Mô tả</div>
+        <div id="detailPromptSection" class="hidden mb-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-[11px] font-semibold" style="color: var(--muted);">Nội dung lệnh</div>
+            <button id="copyPromptBtn" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">📋 Copy lệnh</button>
+          </div>
+          <pre id="detailPrompt" class="text-xs leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border font-mono" style="border-color: var(--border); background: var(--pill-bg);"></pre>
+        </div>
+
+        <div id="detailNoteSection" class="mb-4">
+          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Ghi chú</div>
           <p id="detailNote" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
         </div>
 
-        <div class="mb-5">
-          <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Đường dẫn</div>
-          <div id="detailUrlText" class="text-xs break-all px-3 py-2 rounded-2xl border" style="border-color: var(--border); color: var(--muted);"></div>
-        </div>
+        <div id="detailLinksSection" class="mb-5 space-y-2"></div>
 
         <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border);">
           <div class="flex items-center gap-2">
@@ -354,6 +374,154 @@
     </div>
   </div>
 
+  <!-- Modal 1: Tạo / Sửa Char -->
+  <div id="charModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="charModalTitle" class="text-lg font-bold">🧸 Tạo Char</h3>
+        <button data-close="charModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
+      </div>
+      <form id="charForm" class="space-y-3.5">
+        <input type="hidden" id="charEditId" />
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tên Character *</label>
+            <input id="charName" type="text" required placeholder="VD: Mộ Thanh, Thời Uyển Quân..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Emoji</label>
+            <input id="charEmoji" type="text" value="🧸" maxlength="4" class="w-full px-3.5 py-2.5 rounded-2xl text-sm text-center" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <img id="charAvatarPreview" src="" alt="" class="hidden w-14 h-14 rounded-2xl object-cover border shrink-0" style="border-color: var(--border);" />
+          <label class="pill-btn flex-1 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold justify-center cursor-pointer">
+            <span>🖼️ Chọn ảnh đại diện</span>
+            <input id="charAvatarFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="charClearAvatarBtn" type="button" class="pill-btn px-3 py-2.5 rounded-2xl text-xs">Xóa ảnh</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Gmail / Thứ tự tài khoản Google AI Studio (tùy chọn)</label>
+          <input id="charGmail" type="text" list="gmailSuggestions" placeholder="VD: tenban@gmail.com hoặc 0, 1, 2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          <datalist id="gmailSuggestions"></datalist>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
+          <input id="charTags" type="text" placeholder="roleplay, fantasy, BE..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Plot (tùy chọn)</label>
+          <textarea id="charPlot" rows="3" placeholder="Tóm tắt cốt truyện, mở đầu cảnh hoặc link plot..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Link char *</label>
+          <input id="charUrl" type="url" required placeholder="https://aistudio.google.com/..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          <div id="charUrlPreview" class="hidden mt-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-black/25 break-all" style="color: var(--accent);"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Ghi chú</label>
+          <textarea id="charNote" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="charPinned" type="checkbox" />
+          <span>📌 Ghim lên đầu trang</span>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button data-close="charModal" type="button" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Hủy</button>
+          <button type="submit" class="accent-btn px-5 py-2 rounded-full text-sm font-bold">💾 Lưu ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Tạo / Sửa Creator (chỉ cần link Facebook, link Website, có thêm ảnh) -->
+  <div id="creatorModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="creatorModalTitle" class="text-lg font-bold">🎨 Tạo Creator</h3>
+        <button data-close="creatorModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
+      </div>
+      <form id="creatorForm" class="space-y-3.5">
+        <input type="hidden" id="creatorEditId" />
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tên Creator *</label>
+          <input id="creatorName" type="text" required placeholder="VD: Tên tác giả / studio..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+
+        <div class="flex items-center gap-3">
+          <img id="creatorAvatarPreview" src="" alt="" class="hidden w-14 h-14 rounded-2xl object-cover border shrink-0" style="border-color: var(--border);" />
+          <label class="pill-btn flex-1 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold justify-center cursor-pointer">
+            <span>🖼️ Chọn ảnh</span>
+            <input id="creatorAvatarFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="creatorClearAvatarBtn" type="button" class="pill-btn px-3 py-2.5 rounded-2xl text-xs">Xóa ảnh</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Link Facebook</label>
+          <input id="creatorFacebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Link Website</label>
+          <input id="creatorWebsite" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="creatorPinned" type="checkbox" />
+          <span>📌 Ghim lên đầu trang</span>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button data-close="creatorModal" type="button" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Hủy</button>
+          <button type="submit" class="accent-btn px-5 py-2 rounded-full text-sm font-bold">💾 Lưu ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Thêm / Sửa Kho lệnh -->
+  <div id="promptModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="promptModalTitle" class="text-lg font-bold">⚡ Thêm vào kho lệnh</h3>
+        <button data-close="promptModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
+      </div>
+      <form id="promptForm" class="space-y-3.5">
+        <input type="hidden" id="promptEditId" />
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tên lệnh *</label>
+          <input id="promptName" type="text" required placeholder="VD: Lệnh viết tiếp cảnh, Lệnh đổi góc nhìn..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
+          <input id="promptTags" type="text" placeholder="roleplay, format, system..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Nội dung lệnh *</label>
+          <textarea id="promptBody" rows="6" required placeholder="Dán câu lệnh / prompt của bạn vào đây..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-y"></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="promptPinned" type="checkbox" />
+          <span>📌 Ghim lên đầu trang</span>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button data-close="promptModal" type="button" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Hủy</button>
+          <button type="submit" class="accent-btn px-5 py-2 rounded-full text-sm font-bold">💾 Lưu ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal Hồ Sơ Cá Nhân -->
   <div id="profileModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
@@ -362,7 +530,7 @@
         <button id="closeProfileModal" type="button" class="relative z-10 float-right m-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center text-sm">✕</button>
         <div class="relative z-10 px-3 pb-2.5 pt-16 flex items-center justify-end gap-1.5">
           <label class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 text-white border border-white/20 cursor-pointer">
-            🖼️ Đổi banner
+            🖼️ Chọn ảnh banner
             <input id="profileBannerFile" type="file" accept="image/*" class="hidden" />
           </label>
           <button id="resetProfileBannerBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/50 text-white border border-white/15">Mặc định</button>
@@ -391,14 +559,6 @@
             <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">Tên hiển thị</label>
             <input id="profileNameInput" type="text" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
           </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL Avatar</label>
-            <input id="profileAvatarUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl text-xs" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1" style="color: var(--muted);">URL Banner hồ sơ</label>
-            <input id="profileBannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl text-xs" />
-          </div>
         </div>
 
         <div class="mt-5 pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
@@ -422,102 +582,20 @@
     </div>
   </div>
 
-  <!-- Modal Thêm / Sửa -->
-  <div id="itemModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="modalTitle" class="text-lg font-bold">✨ Thêm mới</h3>
-        <button id="closeModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
-      </div>
-      <form id="itemForm" class="space-y-3.5">
-        <input type="hidden" id="editId" />
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Phân loại</label>
-            <select id="itemType" class="w-full px-3.5 py-2.5 rounded-2xl text-sm font-semibold">
-              <option value="character">🧸 Character</option>
-              <option value="website">🌐 Website</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Emoji Avatar</label>
-            <input id="itemEmoji" type="text" value="🧸" maxlength="4" class="w-full px-3.5 py-2.5 rounded-2xl text-sm text-center" />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🧸</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🌸</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🎀</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🦋</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🐱</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🐰</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">🍓</button>
-          <button type="button" class="emoji-pick pill-btn w-8 h-8 rounded-xl text-base justify-center">✨</button>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tên Character / Website *</label>
-          <input id="itemName" type="text" required placeholder="VD: Bé Kuronami, Mộ Thanh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Đường dẫn URL *</label>
-          <input id="itemUrl" type="url" required placeholder="https://aistudio.google.com/..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Gmail / Thứ tự tài khoản Google AI Studio (tùy chọn)</label>
-          <input id="itemGmail" type="text" list="gmailSuggestions" placeholder="VD: tenban@gmail.com hoặc 0, 1, 2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-          <datalist id="gmailSuggestions"></datalist>
-          <div id="urlPreview" class="hidden mt-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-black/25 break-all" style="color: var(--accent);"></div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">URL ảnh đại diện (tùy chọn)</label>
-          <input id="itemAvatar" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
-          <input id="itemTags" type="text" placeholder="roleplay, fantasy..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Link plot (tùy chọn)</label>
-          <textarea id="itemPlot" rows="3" placeholder="Dán link plot, tóm tắt cốt truyện hoặc mở đầu cảnh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Ghi chú</label>
-          <textarea id="itemNote" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
-        </div>
-        <label class="flex items-center gap-2 text-sm cursor-pointer">
-          <input id="itemPinned" type="checkbox" />
-          <span>📌 Ghim lên đầu trang</span>
-        </label>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="cancelModal" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Hủy</button>
-          <button type="submit" class="accent-btn px-5 py-2 rounded-full text-sm font-bold">💾 Lưu ngay</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Đổi Banner -->
+  <!-- Modal Đổi Banner Trang Chính -->
   <div id="bannerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">🖼️ Đổi ảnh Banner</h3>
         <button id="closeBannerModal" type="button" class="pill-btn w-8 h-8 rounded-full justify-center text-sm">✕</button>
       </div>
-      <div class="space-y-3">
-        <input id="bannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
-        <label class="pill-btn w-full py-2.5 rounded-2xl text-sm font-semibold justify-center cursor-pointer">
-          <span>📁 Tải ảnh từ máy tính</span>
-          <input id="bannerFileInput" type="file" accept="image/*" class="hidden" />
-        </label>
-      </div>
+      <label class="pill-btn w-full py-3 rounded-2xl text-sm font-semibold justify-center cursor-pointer">
+        <span>📁 Chọn ảnh từ máy tính</span>
+        <input id="bannerFileInput" type="file" accept="image/*" class="hidden" />
+      </label>
       <div class="flex items-center justify-between pt-2">
         <button id="resetBannerBtn" type="button" class="pill-btn px-3.5 py-2 rounded-full text-xs font-semibold">Mặc định</button>
-        <div class="flex items-center gap-2">
-          <button id="cancelBannerBtn" type="button" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Đóng</button>
-          <button id="saveBannerBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-sm font-bold">Áp dụng</button>
-        </div>
+        <button id="cancelBannerBtn" type="button" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold">Đóng</button>
       </div>
     </div>
   </div>
@@ -540,7 +618,7 @@
     };
 
     const PALETTES = ['lavender', 'matcha', 'strawberry', 'sky', 'peach'];
-    const STORAGE_KEY = 'personal_hub_state_v3';
+    const STORAGE_KEY = 'personal_hub_state_v4';
 
     const state = {
       items: [],
@@ -559,6 +637,7 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
     let currentUser = null, unsubSnapshot = null, activeDetailId = null;
+    let draftCharAvatar = '', draftCreatorAvatar = '';
 
     function showToast(msg) {
       const toast = $('toast');
@@ -573,11 +652,34 @@
     }
 
     function linkifyHtml(str = '') {
-      const escaped = escapeHtml(str);
-      return escaped.replace(
+      return escapeHtml(str).replace(
         /(https?:\/\/[^\s<]+)/g,
         '<a href="$1" target="_blank" rel="noopener" class="underline break-all" style="color: var(--accent);" onclick="event.stopPropagation()">$1</a>'
       );
+    }
+
+    function compressImageFile(file, maxSize = 640, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function normalizeType(t) {
+      if (t === 'website') return 'creator';
+      return ['character', 'creator', 'prompt'].includes(t) ? t : 'character';
     }
 
     function applyAppearance() {
@@ -608,26 +710,17 @@
       }
     }
 
-    function sanitizeForCloud(val) {
-      return typeof val === 'string' && val.startsWith('data:') && val.length > 180000 ? '' : val;
-    }
-
     async function syncCloud() {
       if (!currentUser || !db) return;
       try {
-        const cloudPayload = {
-          items: state.items.map(i => ({ ...i, avatar: sanitizeForCloud(i.avatar || '') })),
+        await setDoc(doc(db, 'users', currentUser.uid), {
+          items: state.items,
           mode: state.mode,
           palette: state.palette,
-          banner: sanitizeForCloud(state.banner),
-          profile: {
-            name: state.profile.name || '',
-            avatar: sanitizeForCloud(state.profile.avatar || ''),
-            banner: sanitizeForCloud(state.profile.banner || '')
-          },
+          banner: state.banner,
+          profile: state.profile,
           updatedAt: Date.now()
-        };
-        await setDoc(doc(db, 'users', currentUser.uid), cloudPayload, { merge: true });
+        }, { merge: true });
       } catch (err) {
         console.error('Firestore sync error:', err);
         showToast('⚠️ Đã lưu máy, đồng bộ đám mây lỗi: ' + (err.code || 'check rules/size'));
@@ -641,12 +734,12 @@
 
     function loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('personal_hub_state_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('personal_hub_state_v3') || localStorage.getItem('personal_hub_state_v2');
         if (raw) {
           const p = JSON.parse(raw);
-          state.items = Array.isArray(p.items) ? p.items : [];
+          state.items = Array.isArray(p.items) ? p.items.map(i => ({ ...i, type: normalizeType(i.type) })) : [];
           state.mode = p.mode === 'light' ? 'light' : 'dark';
-          state.palette = PALETTES.includes(p.palette) ? p.palette : (p.theme === 'strawberry' ? 'strawberry' : 'lavender');
+          state.palette = PALETTES.includes(p.palette) ? p.palette : 'lavender';
           state.banner = typeof p.banner === 'string' ? p.banner : '';
           state.profile = p.profile && typeof p.profile === 'object'
             ? { name: p.profile.name || '', avatar: p.profile.avatar || '', banner: p.profile.banner || '' }
@@ -681,91 +774,6 @@
       }
     }
 
-    function openProfileModal() {
-      if (!currentUser) return;
-      $('profileDisplayNameTitle').textContent = getEffectiveName(currentUser);
-      $('profileEmailText').textContent = currentUser.email || '';
-      $('profileAvatarPreview').src = getEffectiveAvatar(currentUser) || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
-      $('profileBannerBox').style.backgroundImage = state.profile.banner ? `url("${state.profile.banner}")` : 'var(--banner-grad)';
-      $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
-      $('profileAvatarUrlInput').value = (state.profile.avatar || '').startsWith('data:') ? '' : (state.profile.avatar || '');
-      $('profileBannerUrlInput').value = (state.profile.banner || '').startsWith('data:') ? '' : (state.profile.banner || '');
-      $('profileModal').classList.remove('hidden');
-    }
-
-    function openItemDetailModal(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      activeDetailId = item.id;
-
-      const wrap = $('detailAvatarWrap');
-      wrap.innerHTML = item.avatar
-        ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-full h-full object-cover" />`
-        : escapeHtml(item.emoji || '🧸');
-
-      $('detailTypeBadge').textContent = item.type === 'character' ? '🧸 Character' : '🌐 Website';
-      $('detailName').textContent = item.name || '';
-      $('detailPinnedIcon').classList.toggle('hidden', !item.pinned);
-      $('detailClicks').textContent = `${item.clicks || 0} lượt mở`;
-      $('detailTime').textContent = `Cập nhật: ${formatTime(item.lastOpened || item.updatedAt)}`;
-
-      if (item.gmail) {
-        $('detailGmail').textContent = item.gmail;
-        $('detailGmailWrap').classList.remove('hidden');
-      } else {
-        $('detailGmailWrap').classList.add('hidden');
-      }
-
-      const tagsWrap = $('detailTagsWrap');
-      if (Array.isArray(item.tags) && item.tags.length) {
-        tagsWrap.innerHTML = item.tags.map(t => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background: var(--pill-bg);">#${escapeHtml(t)}</span>`).join('');
-        tagsWrap.classList.remove('hidden');
-      } else {
-        tagsWrap.classList.add('hidden');
-      }
-
-      if (item.plot) {
-        $('detailPlot').innerHTML = linkifyHtml(item.plot);
-        $('copyPlotBtn').classList.remove('hidden');
-      } else {
-        $('detailPlot').textContent = 'Chưa có link plot cho bé này ✨';
-        $('copyPlotBtn').classList.add('hidden');
-      }
-
-      $('detailNote').textContent = item.note || 'Chưa có ghi chú nào cho bé này ✨';
-      $('detailUrlText').textContent = buildTargetUrl(item.url, item.gmail);
-      $('itemDetailModal').classList.remove('hidden');
-    }
-
-    function openEditItemModal(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      $('modalTitle').textContent = '✏️ Chỉnh sửa';
-      $('editId').value = item.id;
-      $('itemType').value = item.type || 'character';
-      $('itemEmoji').value = item.emoji || '🧸';
-      $('itemName').value = item.name || '';
-      $('itemUrl').value = item.url || '';
-      $('itemGmail').value = item.gmail || '';
-      $('itemAvatar').value = item.avatar || '';
-      $('itemTags').value = (item.tags || []).join(', ');
-      $('itemPlot').value = item.plot || '';
-      $('itemNote').value = item.note || '';
-      $('itemPinned').checked = !!item.pinned;
-      updatePreview();
-      $('itemModal').classList.remove('hidden');
-    }
-
-    function openExternalItem(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      item.clicks = (item.clicks || 0) + 1;
-      item.lastOpened = Date.now();
-      saveAll();
-      render();
-      window.open(buildTargetUrl(item.url, item.gmail), '_blank', 'noopener');
-    }
-
     function buildTargetUrl(rawUrl, gmail) {
       if (!rawUrl) return '';
       const clean = rawUrl.trim();
@@ -788,20 +796,185 @@
              d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     }
 
+    function setAvatarPreview(imgEl, clearBtnEl, src) {
+      if (src) {
+        imgEl.src = src;
+        imgEl.classList.remove('hidden');
+        if (clearBtnEl) clearBtnEl.classList.remove('hidden');
+      } else {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        if (clearBtnEl) clearBtnEl.classList.add('hidden');
+      }
+    }
+
+    function openCharModal(item = null) {
+      $('charModalTitle').textContent = item ? '✏️ Sửa Char' : '🧸 Tạo Char';
+      $('charEditId').value = item ? item.id : '';
+      $('charName').value = item ? item.name || '' : '';
+      $('charEmoji').value = item ? item.emoji || '🧸' : '🧸';
+      $('charGmail').value = item ? item.gmail || '' : '';
+      $('charTags').value = item ? (item.tags || []).join(', ') : '';
+      $('charPlot').value = item ? item.plot || '' : '';
+      $('charUrl').value = item ? item.url || '' : '';
+      $('charNote').value = item ? item.note || '' : '';
+      $('charPinned').checked = item ? !!item.pinned : false;
+      draftCharAvatar = item ? item.avatar || '' : '';
+      setAvatarPreview($('charAvatarPreview'), $('charClearAvatarBtn'), draftCharAvatar);
+      updateCharUrlPreview();
+      $('charModal').classList.remove('hidden');
+    }
+
+    function openCreatorModal(item = null) {
+      $('creatorModalTitle').textContent = item ? '✏️ Sửa Creator' : '🎨 Tạo Creator';
+      $('creatorEditId').value = item ? item.id : '';
+      $('creatorName').value = item ? item.name || '' : '';
+      $('creatorFacebook').value = item ? item.facebook || '' : '';
+      $('creatorWebsite').value = item ? item.website || item.url || '' : '';
+      $('creatorPinned').checked = item ? !!item.pinned : false;
+      draftCreatorAvatar = item ? item.avatar || '' : '';
+      setAvatarPreview($('creatorAvatarPreview'), $('creatorClearAvatarBtn'), draftCreatorAvatar);
+      $('creatorModal').classList.remove('hidden');
+    }
+
+    function openPromptModal(item = null) {
+      $('promptModalTitle').textContent = item ? '✏️ Sửa lệnh' : '⚡ Thêm vào kho lệnh';
+      $('promptEditId').value = item ? item.id : '';
+      $('promptName').value = item ? item.name || '' : '';
+      $('promptTags').value = item ? (item.tags || []).join(', ') : '';
+      $('promptBody').value = item ? item.prompt || '' : '';
+      $('promptPinned').checked = item ? !!item.pinned : false;
+      $('promptModal').classList.remove('hidden');
+    }
+
+    function openEditItemModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      const t = normalizeType(item.type);
+      if (t === 'creator') openCreatorModal(item);
+      else if (t === 'prompt') openPromptModal(item);
+      else openCharModal(item);
+    }
+
+    function getPrimaryUrl(item) {
+      const t = normalizeType(item.type);
+      if (t === 'creator') return item.website || item.facebook || item.url || '';
+      if (t === 'character') return buildTargetUrl(item.url, item.gmail);
+      return '';
+    }
+
+    function openItemDetailModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      activeDetailId = item.id;
+      const t = normalizeType(item.type);
+
+      const wrap = $('detailAvatarWrap');
+      wrap.innerHTML = item.avatar
+        ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-full h-full object-cover" />`
+        : escapeHtml(t === 'creator' ? '🎨' : t === 'prompt' ? '⚡' : (item.emoji || '🧸'));
+
+      $('detailTypeBadge').textContent = t === 'creator' ? '🎨 Creator' : t === 'prompt' ? '⚡ Kho lệnh' : '🧸 Character';
+      $('detailName').textContent = item.name || '';
+      $('detailPinnedIcon').classList.toggle('hidden', !item.pinned);
+      $('detailClicks').textContent = `${item.clicks || 0} lượt mở`;
+      $('detailTime').textContent = `Cập nhật: ${formatTime(item.lastOpened || item.updatedAt)}`;
+
+      if (t === 'character' && item.gmail) {
+        $('detailGmail').textContent = item.gmail;
+        $('detailGmailWrap').classList.remove('hidden');
+      } else {
+        $('detailGmailWrap').classList.add('hidden');
+      }
+
+      const tagsWrap = $('detailTagsWrap');
+      if (Array.isArray(item.tags) && item.tags.length) {
+        tagsWrap.innerHTML = item.tags.map(tag => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background: var(--pill-bg);">#${escapeHtml(tag)}</span>`).join('');
+        tagsWrap.classList.remove('hidden');
+      } else {
+        tagsWrap.classList.add('hidden');
+      }
+
+      if (t === 'character' && item.plot) {
+        $('detailPlot').innerHTML = linkifyHtml(item.plot);
+        $('detailPlotSection').classList.remove('hidden');
+      } else {
+        $('detailPlotSection').classList.add('hidden');
+      }
+
+      if (t === 'prompt' && item.prompt) {
+        $('detailPrompt').textContent = item.prompt;
+        $('detailPromptSection').classList.remove('hidden');
+      } else {
+        $('detailPromptSection').classList.add('hidden');
+      }
+
+      if (t === 'character') {
+        $('detailNote').textContent = item.note || 'Chưa có ghi chú ✨';
+        $('detailNoteSection').classList.remove('hidden');
+      } else {
+        $('detailNoteSection').classList.add('hidden');
+      }
+
+      const links = [];
+      if (t === 'character' && item.url) links.push(['Link char', buildTargetUrl(item.url, item.gmail)]);
+      if (t === 'creator') {
+        if (item.facebook) links.push(['Facebook', item.facebook]);
+        if (item.website || item.url) links.push(['Website', item.website || item.url]);
+      }
+
+      const linksWrap = $('detailLinksSection');
+      if (links.length) {
+        linksWrap.innerHTML = links.map(([label, href]) => `
+          <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="block px-3 py-2 rounded-2xl border text-xs break-all hover:border-[var(--accent)]" style="border-color: var(--border); background: var(--pill-bg);">
+            <span class="font-semibold" style="color: var(--accent);">${escapeHtml(label)}:</span> ${escapeHtml(href)}
+          </a>
+        `).join('');
+        linksWrap.classList.remove('hidden');
+        $('detailOpenBtn').classList.remove('hidden');
+      } else {
+        linksWrap.innerHTML = '';
+        linksWrap.classList.add('hidden');
+        $('detailOpenBtn').classList.add('hidden');
+      }
+
+      $('itemDetailModal').classList.remove('hidden');
+    }
+
+    function openExternalItem(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      const target = getPrimaryUrl(item);
+      if (!target) return;
+      item.clicks = (item.clicks || 0) + 1;
+      item.lastOpened = Date.now();
+      saveAll();
+      render();
+      window.open(target, '_blank', 'noopener');
+    }
+
     function render() {
-      $('statChar').textContent = state.items.filter(i => i.type === 'character').length;
-      $('statWeb').textContent = state.items.filter(i => i.type === 'website').length;
+      const charCount = state.items.filter(i => normalizeType(i.type) === 'character').length;
+      const creatorCount = state.items.filter(i => normalizeType(i.type) === 'creator').length;
+      const promptCount = state.items.filter(i => normalizeType(i.type) === 'prompt').length;
+      const pinnedCount = state.items.filter(i => i.pinned).length;
+
+      $('statChar').textContent = charCount;
+      $('statCreator').textContent = creatorCount;
+      $('statPrompt').textContent = promptCount;
       $('countAll').textContent = state.items.length;
-      $('countChar').textContent = state.items.filter(i => i.type === 'character').length;
-      $('countWeb').textContent = state.items.filter(i => i.type === 'website').length;
-      $('countPinned').textContent = state.items.filter(i => i.pinned).length;
+      $('countChar').textContent = charCount;
+      $('countCreator').textContent = creatorCount;
+      $('countPrompt').textContent = promptCount;
+      $('countPinned').textContent = pinnedCount;
 
       const emails = [...new Set(state.items.map(i => (i.gmail || '').trim()).filter(Boolean))];
       $('gmailSuggestions').innerHTML = emails.map(e => `<option value="${escapeHtml(e)}"></option>`).join('');
 
       let list = [...state.items];
-      if (state.tab === 'character') list = list.filter(i => i.type === 'character');
-      if (state.tab === 'website') list = list.filter(i => i.type === 'website');
+      if (state.tab === 'character') list = list.filter(i => normalizeType(i.type) === 'character');
+      if (state.tab === 'creator') list = list.filter(i => normalizeType(i.type) === 'creator');
+      if (state.tab === 'prompt') list = list.filter(i => normalizeType(i.type) === 'prompt');
       if (state.tab === 'pinned') list = list.filter(i => i.pinned);
 
       const q = state.search.trim().toLowerCase();
@@ -810,8 +983,10 @@
           (i.name || '').toLowerCase().includes(q) ||
           (i.tags || []).some(t => t.toLowerCase().includes(q)) ||
           (i.plot || '').toLowerCase().includes(q) ||
+          (i.prompt || '').toLowerCase().includes(q) ||
           (i.note || '').toLowerCase().includes(q) ||
-          (i.gmail || '').toLowerCase().includes(q)
+          (i.facebook || '').toLowerCase().includes(q) ||
+          (i.website || '').toLowerCase().includes(q)
         );
       }
 
@@ -831,12 +1006,36 @@
 
       $('emptyState').classList.add('hidden');
       grid.innerHTML = list.map(item => {
+        const t = normalizeType(item.type);
+        const fallbackEmoji = t === 'creator' ? '🎨' : t === 'prompt' ? '⚡' : (item.emoji || '🧸');
         const avatarHtml = item.avatar
           ? `<img src="${escapeHtml(item.avatar)}" alt="" class="w-12 h-12 rounded-2xl object-cover border shrink-0" style="border-color: var(--border);" onerror="this.style.display='none'" />`
-          : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background: var(--pill-bg); border: 1px solid var(--border);">${escapeHtml(item.emoji || '🧸')}</div>`;
-        const tagsHtml = (item.tags || []).slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--pill-bg);">#${escapeHtml(t)}</span>`).join('');
-        const gmailBadge = item.gmail ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>` : '';
-        const plotBadge = item.plot ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); background: var(--pill-bg);">📜 Có plot</span>` : '';
+          : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background: var(--pill-bg); border: 1px solid var(--border);">${escapeHtml(fallbackEmoji)}</div>`;
+
+        const typeLabel = t === 'creator' ? '🎨 Creator' : t === 'prompt' ? '⚡ Kho lệnh' : '🧸 Character';
+        const tagsHtml = (item.tags || []).slice(0, 4).map(tag => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--pill-bg);">#${escapeHtml(tag)}</span>`).join('');
+
+        let badges = '';
+        if (t === 'character') {
+          if (item.gmail) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>`;
+          if (item.plot) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); background: var(--pill-bg);">📜 Plot</span>`;
+        }
+        if (t === 'creator') {
+          if (item.facebook) badges += `<a href="${escapeHtml(item.facebook)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border hover:border-[var(--accent)]" style="border-color: var(--border); color: var(--accent);">Facebook ↗</a>`;
+          if (item.website || item.url) badges += `<a href="${escapeHtml(item.website || item.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border hover:border-[var(--accent)]" style="border-color: var(--border);">Website ↗</a>`;
+        }
+
+        const summary = t === 'prompt'
+          ? (item.prompt || '')
+          : t === 'character'
+            ? (item.note || item.plot || '')
+            : '';
+
+        const footerRight = t === 'prompt'
+          ? `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-copy-prompt="${item.id}">📋 Copy lệnh</button>`
+          : getPrimaryUrl(item)
+            ? `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`
+            : '';
 
         return `
           <article class="glass-card rounded-3xl p-4 flex flex-col gap-3 cursor-pointer" data-detail="${item.id}">
@@ -849,9 +1048,8 @@
                     ${item.pinned ? '<span>📌</span>' : ''}
                   </div>
                   <div class="text-xs flex items-center gap-2" style="color: var(--muted);">
-                    <span>${item.type === 'character' ? '🧸 Character' : '🌐 Website'}</span>
-                    <span>•</span>
-                    <span>${item.clicks || 0} lượt mở</span>
+                    <span>${typeLabel}</span>
+                    ${t !== 'prompt' ? `<span>•</span><span>${item.clicks || 0} lượt mở</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -861,25 +1059,25 @@
                 <button type="button" class="pill-btn w-7 h-7 rounded-full text-xs justify-center" data-del="${item.id}">🗑️</button>
               </div>
             </div>
-            ${item.note ? `<p class="text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">${escapeHtml(item.note)}</p>` : ''}
-            <div class="flex flex-wrap items-center gap-1.5">${gmailBadge}${plotBadge}${tagsHtml}</div>
+            ${summary ? `<p class="text-xs leading-relaxed line-clamp-2 ${t === 'prompt' ? 'font-mono' : ''}" style="color: var(--muted);">${escapeHtml(summary)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5">${badges}${tagsHtml}</div>
             <div class="mt-auto pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border); color: var(--muted);">
               <span>🕒 ${formatTime(item.lastOpened || item.updatedAt)}</span>
-              <button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>
+              ${footerRight}
             </div>
           </article>
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-detail]').forEach(el => el.addEventListener('click', () => {
-        openItemDetailModal(el.dataset.detail);
-      }));
-
-      grid.querySelectorAll('[data-open-link]').forEach(el => el.addEventListener('click', (e) => {
+      grid.querySelectorAll('[data-detail]').forEach(el => el.addEventListener('click', () => openItemDetailModal(el.dataset.detail)));
+      grid.querySelectorAll('[data-open-link]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openExternalItem(el.dataset.openLink); }));
+      grid.querySelectorAll('[data-copy-prompt]').forEach(el => el.addEventListener('click', async (e) => {
         e.stopPropagation();
-        openExternalItem(el.dataset.openLink);
+        const item = state.items.find(i => i.id === el.dataset.copyPrompt);
+        if (!item || !item.prompt) return;
+        await navigator.clipboard.writeText(item.prompt);
+        showToast('📋 Đã copy lệnh!');
       }));
-
       grid.querySelectorAll('[data-pin]').forEach(el => el.addEventListener('click', () => {
         const item = state.items.find(i => i.id === el.dataset.pin);
         if (!item) return;
@@ -888,11 +1086,7 @@
         saveAll();
         render();
       }));
-
-      grid.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => {
-        openEditItemModal(el.dataset.edit);
-      }));
-
+      grid.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => openEditItemModal(el.dataset.edit)));
       grid.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => {
         const item = state.items.find(i => i.id === el.dataset.del);
         if (!item || !confirm(`Xóa "${item.name}" nhé?`)) return;
@@ -903,10 +1097,10 @@
       }));
     }
 
-    function updatePreview() {
-      const url = $('itemUrl').value.trim();
-      const gmail = $('itemGmail').value.trim();
-      const preview = $('urlPreview');
+    function updateCharUrlPreview() {
+      const url = $('charUrl').value.trim();
+      const gmail = $('charGmail').value.trim();
+      const preview = $('charUrlPreview');
       if (url && gmail) {
         preview.textContent = 'Link sẽ mở: ' + buildTargetUrl(url, gmail);
         preview.classList.remove('hidden');
@@ -925,7 +1119,7 @@
           if (snap.exists()) {
             const d = snap.data();
             if (Array.isArray(d.items) && (d.items.length > 0 || state.items.length === 0)) {
-              state.items = d.items;
+              state.items = d.items.map(i => ({ ...i, type: normalizeType(i.type) }));
             }
             if (d.mode === 'light' || d.mode === 'dark') state.mode = d.mode;
             if (PALETTES.includes(d.palette)) state.palette = d.palette;
@@ -948,28 +1142,146 @@
       }
     });
 
+    // Dropdown Thêm mới
+    $('addMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('addMenuDropdown').classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => $('addMenuDropdown').classList.add('hidden'));
+    $('openAddCharBtn').addEventListener('click', () => openCharModal());
+    $('openAddCreatorBtn').addEventListener('click', () => openCreatorModal());
+    $('openAddPromptBtn').addEventListener('click', () => openPromptModal());
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => $(btn.dataset.close).classList.add('hidden'));
+    });
+
+    // Char form
+    $('charAvatarFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      draftCharAvatar = await compressImageFile(f, 520, 0.78);
+      setAvatarPreview($('charAvatarPreview'), $('charClearAvatarBtn'), draftCharAvatar);
+      e.target.value = '';
+    });
+    $('charClearAvatarBtn').addEventListener('click', () => {
+      draftCharAvatar = '';
+      setAvatarPreview($('charAvatarPreview'), $('charClearAvatarBtn'), '');
+    });
+    $('charUrl').addEventListener('input', updateCharUrlPreview);
+    $('charGmail').addEventListener('input', updateCharUrlPreview);
+
+    $('charForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = $('charEditId').value || 'char_' + Date.now();
+      const existing = state.items.find(i => i.id === id);
+      const payload = {
+        id,
+        type: 'character',
+        name: $('charName').value.trim(),
+        emoji: $('charEmoji').value.trim() || '🧸',
+        avatar: draftCharAvatar,
+        gmail: $('charGmail').value.trim(),
+        tags: $('charTags').value.split(',').map(t => t.trim()).filter(Boolean),
+        plot: $('charPlot').value.trim(),
+        url: $('charUrl').value.trim(),
+        note: $('charNote').value.trim(),
+        pinned: $('charPinned').checked,
+        clicks: existing ? existing.clicks || 0 : 0,
+        lastOpened: existing ? existing.lastOpened || Date.now() : Date.now(),
+        updatedAt: Date.now()
+      };
+      if (existing) Object.assign(existing, payload);
+      else state.items.unshift(payload);
+      saveAll();
+      render();
+      $('charModal').classList.add('hidden');
+      showToast('🧸 Đã lưu Char!');
+    });
+
+    // Creator form
+    $('creatorAvatarFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      draftCreatorAvatar = await compressImageFile(f, 520, 0.78);
+      setAvatarPreview($('creatorAvatarPreview'), $('creatorClearAvatarBtn'), draftCreatorAvatar);
+      e.target.value = '';
+    });
+    $('creatorClearAvatarBtn').addEventListener('click', () => {
+      draftCreatorAvatar = '';
+      setAvatarPreview($('creatorAvatarPreview'), $('creatorClearAvatarBtn'), '');
+    });
+
+    $('creatorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = $('creatorEditId').value || 'creator_' + Date.now();
+      const existing = state.items.find(i => i.id === id);
+      const website = $('creatorWebsite').value.trim();
+      const facebook = $('creatorFacebook').value.trim();
+      const payload = {
+        id,
+        type: 'creator',
+        name: $('creatorName').value.trim(),
+        avatar: draftCreatorAvatar,
+        facebook,
+        website,
+        url: website || facebook,
+        pinned: $('creatorPinned').checked,
+        clicks: existing ? existing.clicks || 0 : 0,
+        lastOpened: existing ? existing.lastOpened || Date.now() : Date.now(),
+        updatedAt: Date.now()
+      };
+      if (existing) Object.assign(existing, payload);
+      else state.items.unshift(payload);
+      saveAll();
+      render();
+      $('creatorModal').classList.add('hidden');
+      showToast('🎨 Đã lưu Creator!');
+    });
+
+    // Prompt form
+    $('promptForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = $('promptEditId').value || 'prompt_' + Date.now();
+      const existing = state.items.find(i => i.id === id);
+      const payload = {
+        id,
+        type: 'prompt',
+        name: $('promptName').value.trim(),
+        tags: $('promptTags').value.split(',').map(t => t.trim()).filter(Boolean),
+        prompt: $('promptBody').value.trim(),
+        pinned: $('promptPinned').checked,
+        updatedAt: Date.now()
+      };
+      if (existing) Object.assign(existing, payload);
+      else state.items.unshift(payload);
+      saveAll();
+      render();
+      $('promptModal').classList.add('hidden');
+      showToast('⚡ Đã lưu vào kho lệnh!');
+    });
+
+    // Detail modal
     $('closeDetailModal').addEventListener('click', () => $('itemDetailModal').classList.add('hidden'));
     $('copyPlotBtn').addEventListener('click', async () => {
       const item = state.items.find(i => i.id === activeDetailId);
       if (!item || !item.plot) return;
-      try {
-        await navigator.clipboard.writeText(item.plot);
-        showToast('📋 Đã copy link plot!');
-      } catch {
-        showToast('⚠️ Không copy được trên trình duyệt này');
-      }
+      await navigator.clipboard.writeText(item.plot);
+      showToast('📋 Đã copy plot!');
     });
-    $('detailOpenBtn').addEventListener('click', () => {
-      if (!activeDetailId) return;
-      openExternalItem(activeDetailId);
+    $('copyPromptBtn').addEventListener('click', async () => {
+      const item = state.items.find(i => i.id === activeDetailId);
+      if (!item || !item.prompt) return;
+      await navigator.clipboard.writeText(item.prompt);
+      showToast('📋 Đã copy lệnh!');
     });
+    $('detailOpenBtn').addEventListener('click', () => activeDetailId && openExternalItem(activeDetailId));
     $('detailEditBtn').addEventListener('click', () => {
       if (!activeDetailId) return;
       $('itemDetailModal').classList.add('hidden');
       openEditItemModal(activeDetailId);
     });
     $('detailDeleteBtn').addEventListener('click', () => {
-      if (!activeDetailId) return;
       const item = state.items.find(i => i.id === activeDetailId);
       if (!item || !confirm(`Xóa "${item.name}" nhé?`)) return;
       state.items = state.items.filter(i => i.id !== item.id);
@@ -979,15 +1291,14 @@
       showToast('🗑️ Đã xóa');
     });
 
+    // Theme & Auth
     $('modeToggle').addEventListener('click', () => {
       state.mode = state.mode === 'dark' ? 'light' : 'dark';
       applyAppearance();
       saveAll();
     });
-
     $('themeToggle').addEventListener('click', () => {
-      const idx = PALETTES.indexOf(state.palette);
-      state.palette = PALETTES[(idx + 1) % PALETTES.length];
+      state.palette = PALETTES[(PALETTES.indexOf(state.palette) + 1) % PALETTES.length];
       applyAppearance();
       saveAll();
     });
@@ -996,7 +1307,12 @@
       e.preventDefault();
       e.stopPropagation();
       if (currentUser) {
-        openProfileModal();
+        $('profileDisplayNameTitle').textContent = getEffectiveName(currentUser);
+        $('profileEmailText').textContent = currentUser.email || '';
+        $('profileAvatarPreview').src = getEffectiveAvatar(currentUser) || 'https://api.dicebear.com/9.x/thumbs/svg?seed=cute';
+        $('profileBannerBox').style.backgroundImage = state.profile.banner ? `url("${state.profile.banner}")` : 'var(--banner-grad)';
+        $('profileNameInput').value = state.profile.name || currentUser.displayName || '';
+        $('profileModal').classList.remove('hidden');
         return;
       }
       try {
@@ -1009,19 +1325,19 @@
     });
 
     $('closeProfileModal').addEventListener('click', () => $('profileModal').classList.add('hidden'));
-    $('profileAvatarFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { state.profile.avatar = r.result; $('profileAvatarPreview').src = r.result; };
-      r.readAsDataURL(file);
+    $('profileAvatarFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      state.profile.avatar = await compressImageFile(f, 360, 0.8);
+      $('profileAvatarPreview').src = state.profile.avatar;
+      e.target.value = '';
     });
-    $('profileBannerFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { state.profile.banner = r.result; $('profileBannerBox').style.backgroundImage = `url("${r.result}")`; };
-      r.readAsDataURL(file);
+    $('profileBannerFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      state.profile.banner = await compressImageFile(f, 960, 0.75);
+      $('profileBannerBox').style.backgroundImage = `url("${state.profile.banner}")`;
+      e.target.value = '';
     });
     $('resetProfileBannerBtn').addEventListener('click', () => {
       state.profile.banner = '';
@@ -1029,8 +1345,6 @@
     });
     $('saveProfileBtn').addEventListener('click', () => {
       state.profile.name = $('profileNameInput').value.trim();
-      if ($('profileAvatarUrlInput').value.trim()) state.profile.avatar = $('profileAvatarUrlInput').value.trim();
-      if ($('profileBannerUrlInput').value.trim()) state.profile.banner = $('profileBannerUrlInput').value.trim();
       updateAuthUI(currentUser);
       saveAll();
       $('profileModal').classList.add('hidden');
@@ -1044,49 +1358,6 @@
       $('logoutConfirmModal').classList.add('hidden');
       $('profileModal').classList.add('hidden');
       showToast('👋 Đã đăng xuất');
-    });
-
-    $('addBtn').addEventListener('click', () => {
-      $('modalTitle').textContent = '✨ Thêm mới';
-      $('editId').value = '';
-      $('itemForm').reset();
-      $('itemEmoji').value = '🧸';
-      $('urlPreview').classList.add('hidden');
-      $('itemModal').classList.remove('hidden');
-    });
-    $('closeModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
-    $('cancelModal').addEventListener('click', () => $('itemModal').classList.add('hidden'));
-    $('itemUrl').addEventListener('input', updatePreview);
-    $('itemGmail').addEventListener('input', updatePreview);
-    document.querySelectorAll('.emoji-pick').forEach(btn => btn.addEventListener('click', () => { $('itemEmoji').value = btn.textContent.trim(); }));
-
-    $('itemForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = $('editId').value || 'item_' + Date.now();
-      const existing = state.items.find(i => i.id === id);
-      const payload = {
-        id,
-        type: $('itemType').value,
-        emoji: $('itemEmoji').value.trim() || '🧸',
-        name: $('itemName').value.trim(),
-        url: $('itemUrl').value.trim(),
-        gmail: $('itemGmail').value.trim(),
-        avatar: $('itemAvatar').value.trim(),
-        tags: $('itemTags').value.split(',').map(t => t.trim()).filter(Boolean),
-        plot: $('itemPlot').value.trim(),
-        note: $('itemNote').value.trim(),
-        pinned: $('itemPinned').checked,
-        clicks: existing ? existing.clicks || 0 : 0,
-        lastOpened: existing ? existing.lastOpened || Date.now() : Date.now(),
-        updatedAt: Date.now()
-      };
-      if (existing) Object.assign(existing, payload);
-      else state.items.unshift(payload);
-
-      saveAll();
-      render();
-      $('itemModal').classList.add('hidden');
-      showToast(existing ? '💾 Đã cập nhật!' : '✨ Đã lưu thành công!');
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1116,7 +1387,7 @@
         try {
           const p = JSON.parse(r.result);
           if (Array.isArray(p.items)) {
-            state.items = p.items;
+            state.items = p.items.map(i => ({ ...i, type: normalizeType(i.type) }));
             if (p.mode) state.mode = p.mode;
             if (p.palette) state.palette = p.palette;
             if (typeof p.banner === 'string') state.banner = p.banner;
@@ -1133,23 +1404,17 @@
       e.target.value = '';
     });
 
-    $('bannerBtn').addEventListener('click', () => {
-      $('bannerUrlInput').value = state.banner.startsWith('data:') ? '' : state.banner;
-      $('bannerModal').classList.remove('hidden');
-    });
+    $('bannerBtn').addEventListener('click', () => $('bannerModal').classList.remove('hidden'));
     $('closeBannerModal').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
     $('cancelBannerBtn').addEventListener('click', () => $('bannerModal').classList.add('hidden'));
-    $('saveBannerBtn').addEventListener('click', () => {
-      const url = $('bannerUrlInput').value.trim();
-      if (url) { state.banner = url; applyAppearance(); saveAll(); }
-      $('bannerModal').classList.add('hidden');
-    });
-    $('bannerFileInput').addEventListener('change', (e) => {
+    $('bannerFileInput').addEventListener('change', async (e) => {
       const f = e.target.files[0];
       if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { state.banner = r.result; applyAppearance(); saveAll(); $('bannerModal').classList.add('hidden'); };
-      r.readAsDataURL(f);
+      state.banner = await compressImageFile(f, 1200, 0.78);
+      applyAppearance();
+      saveAll();
+      $('bannerModal').classList.add('hidden');
+      e.target.value = '';
     });
     $('resetBannerBtn').addEventListener('click', () => {
       state.banner = '';
