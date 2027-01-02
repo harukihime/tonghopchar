@@ -312,40 +312,48 @@
   <!-- Modal Xem Chi Tiết -->
   <div id="itemDetailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border max-h-[92vh] overflow-y-auto" style="background: var(--card); border-color: var(--border);">
-      <div class="relative h-24" style="background-image: var(--banner-grad);">
+      <div class="relative h-20" style="background-image: var(--banner-grad);">
         <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
         <button id="closeDetailModal" type="button" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center text-sm">✕</button>
       </div>
 
       <div class="px-6 pb-6">
-        <div class="relative -mt-10 mb-3 flex items-end justify-between gap-3">
-          <div id="detailAvatarWrap" class="w-20 h-20 rounded-2xl border-4 flex items-center justify-center text-4xl overflow-hidden shadow-lg" style="border-color: var(--card); background: var(--pill-bg);"></div>
+        <div class="relative -mt-9 mb-2.5 flex items-end justify-between gap-3">
+          <div id="detailAvatarWrap" class="w-16 h-16 rounded-2xl border-4 flex items-center justify-center text-3xl overflow-hidden shadow-lg" style="border-color: var(--card); background: var(--pill-bg);"></div>
           <span id="detailTypeBadge" class="px-3 py-1 rounded-full text-xs font-semibold border" style="border-color: var(--border); background: var(--pill-bg); color: var(--accent);"></span>
         </div>
 
-        <div class="flex items-center gap-2 mb-1">
+        <div class="flex items-center gap-2 mb-0.5">
           <h3 id="detailName" class="text-xl font-bold truncate"></h3>
           <span id="detailPinnedIcon" class="hidden" title="Đã ghim">📌</span>
         </div>
-        <div class="text-xs mb-3 flex items-center gap-2" style="color: var(--muted);">
+        <div class="text-xs mb-2.5 flex items-center gap-2" style="color: var(--muted);">
           <span id="detailClicks">0 lượt mở</span>
           <span>•</span>
           <span id="detailTime">Chưa mở</span>
         </div>
 
-        <div id="detailGmailWrap" class="hidden mb-3">
+        <div id="detailGmailWrap" class="hidden mb-2.5">
           <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Gmail / Thứ tự tài khoản Google AI Studio</div>
           <div id="detailGmail" class="px-3 py-2 rounded-2xl text-xs font-semibold border break-all" style="border-color: var(--border); background: var(--pill-bg); color: var(--accent);"></div>
         </div>
 
-        <div id="detailTagsWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
+        <div id="detailTagsWrap" class="hidden mb-2.5 flex flex-wrap gap-1.5"></div>
 
-        <div id="detailInfoSection" class="hidden mb-3">
+        <div id="detailCharInfoSection" class="hidden mb-2.5">
           <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Thông tin char</div>
-          <p id="detailInfo" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
+          <p id="detailCharInfo" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
         </div>
 
-        <div id="detailPromptSection" class="hidden mb-3">
+        <div id="detailContentSection" class="hidden mb-2.5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-[11px] font-semibold" style="color: var(--muted);">Nội dung</div>
+            <button id="copyContentBtn" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">📋 Copy nội dung</button>
+          </div>
+          <p id="detailContent" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
+        </div>
+
+        <div id="detailPromptSection" class="hidden mb-2.5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <div class="text-[11px] font-semibold" style="color: var(--muted);">Nội dung lệnh</div>
             <button id="copyPromptBtn" type="button" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">📋 Copy lệnh</button>
@@ -353,21 +361,21 @@
           <pre id="detailPrompt" class="text-xs leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border font-mono" style="border-color: var(--border); background: var(--pill-bg);"></pre>
         </div>
 
-        <div id="detailNoteSection" class="mb-4">
+        <div id="detailNoteSection" class="mb-3">
           <div class="text-[11px] font-semibold mb-1" style="color: var(--muted);">Ghi chú</div>
           <p id="detailNote" class="text-sm leading-relaxed whitespace-pre-wrap p-3 rounded-2xl border" style="border-color: var(--border); background: var(--pill-bg);"></p>
         </div>
 
-        <div id="detailLinksSection" class="mb-5 space-y-2"></div>
+        <div id="detailCreatorLinksSection" class="hidden mb-4 space-y-2"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border);">
+        <div class="flex items-center justify-between gap-2 pt-3 border-t flex-wrap" style="border-color: var(--border);">
           <div class="flex items-center gap-2">
-            <button id="detailEditBtn" type="button" class="pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold">✏️ Sửa</button>
-            <button id="detailDeleteBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">🗑️</button>
+            <button id="detailEditBtn" type="button" class="pill-btn px-3 py-2 rounded-full text-xs sm:text-sm font-semibold">✏️ Sửa</button>
+            <button id="detailDeleteBtn" type="button" class="px-3 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">🗑️</button>
           </div>
           <div class="flex items-center gap-2">
-            <button id="detailPlotBtn" type="button" class="hidden pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold">Plot ↗</button>
-            <button id="detailOpenBtn" type="button" class="accent-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold">Mở link ↗</button>
+            <button id="detailPlotBtn" type="button" class="hidden pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold">Plot ↗</button>
+            <button id="detailOpenBtn" type="button" class="accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Mở link ↗</button>
           </div>
         </div>
       </div>
@@ -400,7 +408,7 @@
             <span>🖼️ Chọn ảnh đại diện</span>
             <input id="charAvatarFile" type="file" accept="image/*" class="hidden" />
           </label>
-          <button id="charClearAvatarBtn" type="button" class="pill-btn px-3 py-2.5 rounded-2xl text-xs">Xóa ảnh</button>
+          <button id="charClearAvatarBtn" type="button" class="hidden pill-btn px-3 py-2.5 rounded-2xl text-xs">Xóa ảnh</button>
         </div>
 
         <div>
@@ -410,18 +418,23 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Thông tin char</label>
-          <textarea id="charInfo" rows="2" placeholder="Tính cách, bối cảnh, mối quan hệ..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
-        </div>
-
-        <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Tags (cách nhau bằng dấu phẩy)</label>
           <input id="charTags" type="text" placeholder="roleplay, fantasy, BE..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
 
         <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Thông tin char</label>
+          <textarea id="charInfo" rows="2" placeholder="Tuổi, tính cách, bối cảnh, thiết lập..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+        </div>
+
+        <div>
           <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Nội dung (tùy chọn)</label>
-          <textarea id="charPlot" rows="3" placeholder="Dán link plot hoặc tóm tắt nội dung cảnh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+          <textarea id="charContent" rows="3" placeholder="Nội dung cốt truyện, mở đầu cảnh..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--muted);">Link plot (tùy chọn)</label>
+          <input id="charPlotUrl" type="url" placeholder="https://facebook.com/... hoặc https://..." class="w-full px-3.5 py-2.5 rounded-2xl text-sm" />
         </div>
 
         <div>
@@ -468,7 +481,7 @@
             <span>🖼️ Chọn ảnh</span>
             <input id="creatorAvatarFile" type="file" accept="image/*" class="hidden" />
           </label>
-          <button id="creatorClearAvatarBtn" type="button" class="pill-btn px-3 py-2.5 rounded-2xl text-xs">Xóa ảnh</button>
+          <button id="creatorClearAvatarBtn" type="button" class="hidden pill-btn px-3 py-2.5 rounded-2xl text-xs">Xóa ảnh</button>
         </div>
 
         <div>
@@ -623,7 +636,7 @@
     };
 
     const PALETTES = ['lavender', 'matcha', 'strawberry', 'sky', 'peach'];
-    const STORAGE_KEY = 'personal_hub_state_v4';
+    const STORAGE_KEY = 'personal_hub_state_v5';
 
     const state = {
       items: [],
@@ -656,11 +669,6 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function extractFirstUrl(str = '') {
-      const m = String(str).match(/https?:\/\/[^\s<]+/);
-      return m ? m[0] : '';
-    }
-
     function compressImageFile(file, maxSize = 640, quality = 0.78) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -683,6 +691,14 @@
     function normalizeType(t) {
       if (t === 'website') return 'creator';
       return ['character', 'creator', 'prompt'].includes(t) ? t : 'character';
+    }
+
+    function normalizeItem(item) {
+      const t = normalizeType(item.type);
+      const legacyPlot = item.plot || '';
+      const plotUrl = item.plotUrl || (/^https?:\/\//i.test(legacyPlot.trim()) ? legacyPlot.trim() : '');
+      const content = item.content !== undefined ? item.content : (!/^https?:\/\//i.test(legacyPlot.trim()) ? legacyPlot : '');
+      return { ...item, type: t, plotUrl, content, charInfo: item.charInfo || '' };
     }
 
     function applyAppearance() {
@@ -737,10 +753,10 @@
 
     function loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('personal_hub_state_v3') || localStorage.getItem('personal_hub_state_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('personal_hub_state_v4') || localStorage.getItem('personal_hub_state_v3');
         if (raw) {
           const p = JSON.parse(raw);
-          state.items = Array.isArray(p.items) ? p.items.map(i => ({ ...i, type: normalizeType(i.type) })) : [];
+          state.items = Array.isArray(p.items) ? p.items.map(normalizeItem) : [];
           state.mode = p.mode === 'light' ? 'light' : 'dark';
           state.palette = PALETTES.includes(p.palette) ? p.palette : 'lavender';
           state.banner = typeof p.banner === 'string' ? p.banner : '';
@@ -817,9 +833,10 @@
       $('charName').value = item ? item.name || '' : '';
       $('charEmoji').value = item ? item.emoji || '🧸' : '🧸';
       $('charGmail').value = item ? item.gmail || '' : '';
-      $('charInfo').value = item ? item.charInfo || '' : '';
       $('charTags').value = item ? (item.tags || []).join(', ') : '';
-      $('charPlot').value = item ? item.plot || '' : '';
+      $('charInfo').value = item ? item.charInfo || '' : '';
+      $('charContent').value = item ? item.content || '' : '';
+      $('charPlotUrl').value = item ? item.plotUrl || '' : '';
       $('charUrl').value = item ? item.url || '' : '';
       $('charNote').value = item ? item.note || '' : '';
       $('charPinned').checked = item ? !!item.pinned : false;
@@ -867,10 +884,6 @@
       return '';
     }
 
-    function getPlotUrl(item) {
-      return extractFirstUrl(item.plot || '');
-    }
-
     function openItemDetailModal(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
@@ -904,10 +917,17 @@
       }
 
       if (t === 'character' && item.charInfo) {
-        $('detailInfo').textContent = item.charInfo;
-        $('detailInfoSection').classList.remove('hidden');
+        $('detailCharInfo').textContent = item.charInfo;
+        $('detailCharInfoSection').classList.remove('hidden');
       } else {
-        $('detailInfoSection').classList.add('hidden');
+        $('detailCharInfoSection').classList.add('hidden');
+      }
+
+      if (t === 'character' && item.content) {
+        $('detailContent').textContent = item.content;
+        $('detailContentSection').classList.remove('hidden');
+      } else {
+        $('detailContentSection').classList.add('hidden');
       }
 
       if (t === 'prompt' && item.prompt) {
@@ -924,30 +944,27 @@
         $('detailNoteSection').classList.add('hidden');
       }
 
-      const links = [];
-      if (t === 'character' && item.url) links.push(['Link char', buildTargetUrl(item.url, item.gmail)]);
+      const creatorLinksWrap = $('detailCreatorLinksSection');
       if (t === 'creator') {
+        const links = [];
         if (item.facebook) links.push(['Facebook', item.facebook]);
         if (item.website || item.url) links.push(['Website', item.website || item.url]);
-      }
-
-      const linksWrap = $('detailLinksSection');
-      if (links.length) {
-        linksWrap.innerHTML = links.map(([label, href]) => `
-          <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="block px-3 py-2 rounded-2xl border text-xs break-all hover:border-[var(--accent)]" style="border-color: var(--border); background: var(--pill-bg);">
-            <span class="font-semibold" style="color: var(--accent);">${escapeHtml(label)}:</span> ${escapeHtml(href)}
-          </a>
-        `).join('');
-        linksWrap.classList.remove('hidden');
-        $('detailOpenBtn').classList.remove('hidden');
+        if (links.length) {
+          creatorLinksWrap.innerHTML = links.map(([label, href]) => `
+            <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="block px-3 py-2 rounded-2xl border text-xs break-all hover:border-[var(--accent)]" style="border-color: var(--border); background: var(--pill-bg);">
+              <span class="font-semibold" style="color: var(--accent);">${escapeHtml(label)}:</span> ${escapeHtml(href)}
+            </a>
+          `).join('');
+          creatorLinksWrap.classList.remove('hidden');
+        } else {
+          creatorLinksWrap.classList.add('hidden');
+        }
       } else {
-        linksWrap.innerHTML = '';
-        linksWrap.classList.add('hidden');
-        $('detailOpenBtn').classList.add('hidden');
+        creatorLinksWrap.classList.add('hidden');
       }
 
-      const plotUrl = t === 'character' ? getPlotUrl(item) : '';
-      $('detailPlotBtn').classList.toggle('hidden', !plotUrl);
+      $('detailPlotBtn').classList.toggle('hidden', !(t === 'character' && item.plotUrl));
+      $('detailOpenBtn').classList.toggle('hidden', !getPrimaryUrl(item));
 
       $('itemDetailModal').classList.remove('hidden');
     }
@@ -964,15 +981,13 @@
       window.open(target, '_blank', 'noopener');
     }
 
-    function openPlotItem(id) {
+    function openPlotUrl(id) {
       const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      const plotUrl = getPlotUrl(item);
-      if (!plotUrl) return;
+      if (!item || !item.plotUrl) return;
       item.lastOpened = Date.now();
       saveAll();
       render();
-      window.open(plotUrl, '_blank', 'noopener');
+      window.open(item.plotUrl, '_blank', 'noopener');
     }
 
     function render() {
@@ -1005,7 +1020,7 @@
           (i.name || '').toLowerCase().includes(q) ||
           (i.tags || []).some(t => t.toLowerCase().includes(q)) ||
           (i.charInfo || '').toLowerCase().includes(q) ||
-          (i.plot || '').toLowerCase().includes(q) ||
+          (i.content || '').toLowerCase().includes(q) ||
           (i.prompt || '').toLowerCase().includes(q) ||
           (i.note || '').toLowerCase().includes(q) ||
           (i.facebook || '').toLowerCase().includes(q) ||
@@ -1039,10 +1054,6 @@
         const tagsHtml = (item.tags || []).slice(0, 4).map(tag => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--pill-bg);">#${escapeHtml(tag)}</span>`).join('');
 
         let badges = '';
-        if (t === 'character') {
-          if (item.gmail) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); color: var(--accent);">📧 ${escapeHtml(item.gmail)}</span>`;
-          if (item.plot) badges += `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="border-color: var(--border); background: var(--pill-bg);">📜 Nội dung</span>`;
-        }
         if (t === 'creator') {
           if (item.facebook) badges += `<a href="${escapeHtml(item.facebook)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border hover:border-[var(--accent)]" style="border-color: var(--border); color: var(--accent);">Facebook ↗</a>`;
           if (item.website || item.url) badges += `<a href="${escapeHtml(item.website || item.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border hover:border-[var(--accent)]" style="border-color: var(--border);">Website ↗</a>`;
@@ -1051,18 +1062,20 @@
         const summary = t === 'prompt'
           ? (item.prompt || '')
           : t === 'character'
-            ? (item.charInfo || item.note || '')
+            ? (item.charInfo || item.content || item.note || '')
             : '';
 
         let footerRight = '';
         if (t === 'prompt') {
           footerRight = `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-copy-prompt="${item.id}">📋 Copy lệnh</button>`;
         } else if (t === 'character') {
-          const plotUrl = getPlotUrl(item);
-          const parts = [];
-          if (plotUrl) parts.push(`<button type="button" class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-semibold" data-open-plot="${item.id}">Plot ↗</button>`);
-          if (getPrimaryUrl(item)) parts.push(`<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`);
-          footerRight = `<div class="flex items-center gap-2">${parts.join('')}</div>`;
+          const plotBtn = item.plotUrl
+            ? `<button type="button" class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-semibold" data-open-plot="${item.id}">Plot ↗</button>`
+            : '';
+          const openBtn = getPrimaryUrl(item)
+            ? `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`
+            : '';
+          footerRight = `<div class="flex items-center gap-2">${plotBtn}${openBtn}</div>`;
         } else if (getPrimaryUrl(item)) {
           footerRight = `<button type="button" class="font-semibold hover:underline" style="color: var(--accent);" data-open-link="${item.id}">Mở ngay ↗</button>`;
         }
@@ -1100,7 +1113,7 @@
       }).join('');
 
       grid.querySelectorAll('[data-detail]').forEach(el => el.addEventListener('click', () => openItemDetailModal(el.dataset.detail)));
-      grid.querySelectorAll('[data-open-plot]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openPlotItem(el.dataset.openPlot); }));
+      grid.querySelectorAll('[data-open-plot]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openPlotUrl(el.dataset.openPlot); }));
       grid.querySelectorAll('[data-open-link]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openExternalItem(el.dataset.openLink); }));
       grid.querySelectorAll('[data-copy-prompt]').forEach(el => el.addEventListener('click', async (e) => {
         e.stopPropagation();
@@ -1150,7 +1163,7 @@
           if (snap.exists()) {
             const d = snap.data();
             if (Array.isArray(d.items) && (d.items.length > 0 || state.items.length === 0)) {
-              state.items = d.items.map(i => ({ ...i, type: normalizeType(i.type) }));
+              state.items = d.items.map(normalizeItem);
             }
             if (d.mode === 'light' || d.mode === 'dark') state.mode = d.mode;
             if (PALETTES.includes(d.palette)) state.palette = d.palette;
@@ -1173,7 +1186,6 @@
       }
     });
 
-    // Dropdown Thêm mới
     $('addMenuBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       $('addMenuDropdown').classList.toggle('hidden');
@@ -1187,7 +1199,6 @@
       btn.addEventListener('click', () => $(btn.dataset.close).classList.add('hidden'));
     });
 
-    // Char form
     $('charAvatarFile').addEventListener('change', async (e) => {
       const f = e.target.files[0];
       if (!f) return;
@@ -1213,9 +1224,10 @@
         emoji: $('charEmoji').value.trim() || '🧸',
         avatar: draftCharAvatar,
         gmail: $('charGmail').value.trim(),
-        charInfo: $('charInfo').value.trim(),
         tags: $('charTags').value.split(',').map(t => t.trim()).filter(Boolean),
-        plot: $('charPlot').value.trim(),
+        charInfo: $('charInfo').value.trim(),
+        content: $('charContent').value.trim(),
+        plotUrl: $('charPlotUrl').value.trim(),
         url: $('charUrl').value.trim(),
         note: $('charNote').value.trim(),
         pinned: $('charPinned').checked,
@@ -1231,7 +1243,6 @@
       showToast('🧸 Đã lưu Char!');
     });
 
-    // Creator form
     $('creatorAvatarFile').addEventListener('change', async (e) => {
       const f = e.target.files[0];
       if (!f) return;
@@ -1271,7 +1282,6 @@
       showToast('🎨 Đã lưu Creator!');
     });
 
-    // Prompt form
     $('promptForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = $('promptEditId').value || 'prompt_' + Date.now();
@@ -1293,15 +1303,20 @@
       showToast('⚡ Đã lưu vào kho lệnh!');
     });
 
-    // Detail modal
     $('closeDetailModal').addEventListener('click', () => $('itemDetailModal').classList.add('hidden'));
+    $('copyContentBtn').addEventListener('click', async () => {
+      const item = state.items.find(i => i.id === activeDetailId);
+      if (!item || !item.content) return;
+      await navigator.clipboard.writeText(item.content);
+      showToast('📋 Đã copy nội dung!');
+    });
     $('copyPromptBtn').addEventListener('click', async () => {
       const item = state.items.find(i => i.id === activeDetailId);
       if (!item || !item.prompt) return;
       await navigator.clipboard.writeText(item.prompt);
       showToast('📋 Đã copy lệnh!');
     });
-    $('detailPlotBtn').addEventListener('click', () => activeDetailId && openPlotItem(activeDetailId));
+    $('detailPlotBtn').addEventListener('click', () => activeDetailId && openPlotUrl(activeDetailId));
     $('detailOpenBtn').addEventListener('click', () => activeDetailId && openExternalItem(activeDetailId));
     $('detailEditBtn').addEventListener('click', () => {
       if (!activeDetailId) return;
@@ -1318,7 +1333,6 @@
       showToast('🗑️ Đã xóa');
     });
 
-    // Theme & Auth
     $('modeToggle').addEventListener('click', () => {
       state.mode = state.mode === 'dark' ? 'light' : 'dark';
       applyAppearance();
@@ -1414,7 +1428,7 @@
         try {
           const p = JSON.parse(r.result);
           if (Array.isArray(p.items)) {
-            state.items = p.items.map(i => ({ ...i, type: normalizeType(i.type) }));
+            state.items = p.items.map(normalizeItem);
             if (p.mode) state.mode = p.mode;
             if (p.palette) state.palette = p.palette;
             if (typeof p.banner === 'string') state.banner = p.banner;
