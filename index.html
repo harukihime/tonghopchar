@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Character Hub Cute — Kho Nhân Vật, Creator & Lệnh Pastel</title>
+    <title>Character Hub — Sưu Tầm Char</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -16,12 +16,6 @@
                     colors: {
                         pastel: {
                             cream: '#fff9f5',
-                            pink: '#ffd6e7',
-                            rose: '#ff85b3',
-                            lavender: '#e8d9ff',
-                            purple: '#9d7bea',
-                            mint: '#d1fae5',
-                            teal: '#34d399',
                             night: '#1f1b2e',
                             nightCard: '#2a243d',
                             nightBorder: '#3e3559'
@@ -52,1125 +46,494 @@
             background-size: 34px 34px;
             background-position: 0 0, 17px 17px;
         }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 133, 179, 0.45);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 133, 179, 0.75);
-        }
         .cute-bounce {
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
         }
         .cute-bounce:hover {
-            transform: translateY(-6px) scale(1.015);
+            transform: translateY(-5px) scale(1.015);
         }
         .glass-pastel {
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .music-spin {
-            animation: spinSlow 6s linear infinite;
-        }
-        #starfall-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 20;
-        }
     </style>
 </head>
 <body class="text-slate-700 dark:text-purple-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
 
-    <!-- Canvas hiệu ứng sao rơi -->
-    <canvas id="starfall-canvas"></canvas>
-
-    <!-- Thanh Điều Hướng -->
+    <!-- Header -->
     <header class="sticky top-0 z-40 w-full border-b-2 border-pink-100/90 dark:border-pastel-nightBorder bg-white/80 dark:bg-pastel-night/80 glass-pastel">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
-                <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('characters')">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-400 via-purple-400 to-teal-300 flex items-center justify-center shadow-md shadow-pink-300/40 group-hover:rotate-12 transition-transform duration-300">
-                        <span class="text-xl leading-none">🌸</span>
-                    </div>
-                    <div class="leading-tight">
-                        <h1 class="text-lg sm:text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-teal-500">
-                            Character Hub
-                        </h1>
-                        <p class="text-[11px] font-semibold text-pink-400 dark:text-pink-300 hidden sm:block">
-                            ✨ Góc nhỏ Char
-                        </p>
-                    </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-pink-400 via-purple-400 to-teal-300 flex items-center justify-center shadow-sm">
+                    <span class="text-lg leading-none">🌸</span>
                 </div>
-
-                <nav class="hidden md:flex items-center gap-1.5 bg-pink-50/90 dark:bg-pastel-nightCard p-1.5 rounded-2xl border-2 border-pink-100 dark:border-pastel-nightBorder">
-                    <button onclick="switchTab('characters')" id="nav-characters" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
-                        <span>🎀</span><span>Nhân Vật</span>
-                    </button>
-                    <button onclick="switchTab('played')" id="nav-played" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
-                        <span>🎮</span><span>Char Đã Chơi</span>
-                    </button>
-                    <button onclick="switchTab('creators')" id="nav-creators" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
-                        <span>🎨</span><span>Người Tạo</span>
-                    </button>
-                    <button onclick="switchTab('prompts')" id="nav-prompts" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
-                        <span>🪄</span><span>Kho Lệnh</span>
-                    </button>
-                </nav>
-
-                <div class="flex items-center gap-2">
-                    <!-- Nút Tài khoản (Đăng nhập / Đăng ký) -->
-                    <button onclick="openAuthModal()" id="auth-btn" class="px-3 py-2 rounded-2xl border-2 border-sky-200 dark:border-sky-400/30 bg-sky-50 hover:bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-200 text-xs font-bold transition-all flex items-center gap-1.5 max-w-[190px] truncate">
-                        <i data-lucide="user-circle" class="w-4 h-4 shrink-0"></i>
-                        <span id="auth-btn-label" class="truncate">Đăng nhập</span>
-                    </button>
-
-                    <!-- Ô tròn nhạc -->
-                    <button onclick="toggleMusic()" id="music-circle-btn" title="Phát / Tạm dừng nhạc nền" class="w-10 h-10 rounded-full border-2 border-pink-200 dark:border-purple-400/40 bg-gradient-to-br from-pink-100 to-purple-100 dark:from-purple-500/30 dark:to-pink-500/30 text-pink-600 dark:text-pink-200 flex items-center justify-center shadow-sm hover:scale-105 transition-all">
-                        <i data-lucide="music" id="music-icon" class="w-4 h-4"></i>
-                    </button>
-
-                    <button onclick="toggleTheme()" id="theme-toggle-btn" title="Chuyển chế độ Pastel / Cozy Night" class="p-2.5 rounded-2xl border-2 border-pink-100 dark:border-pastel-nightBorder bg-white dark:bg-pastel-nightCard hover:bg-pink-50 dark:hover:bg-purple-900/40 text-purple-500 dark:text-amber-300 transition-all active:scale-95">
-                        <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4"></i>
-                        <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4 hidden"></i>
-                    </button>
-                </div>
+                <h1 class="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-teal-500">
+                    Sưu Tầm Char
+                </h1>
             </div>
 
-            <!-- Mobile Nav -->
-            <div class="flex md:hidden items-center justify-between gap-1.5 pb-3 overflow-x-auto">
-                <button onclick="switchTab('characters')" id="nav-mobile-characters" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap">
-                    <span>🎀</span><span>Nhân Vật</span>
+            <div class="flex items-center gap-2">
+                <button id="google-auth-btn" onclick="handleAuthButtonClick()" class="px-3.5 py-2 rounded-2xl border-2 border-sky-200 dark:border-sky-400/30 bg-white dark:bg-pastel-nightCard hover:bg-sky-50 text-slate-700 dark:text-sky-100 text-xs font-bold transition-all flex items-center gap-2 max-w-[220px] truncate">
+                    <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-blue-500 via-red-500 to-amber-400 text-white text-[10px] flex items-center justify-center shrink-0">G</span>
+                    <span id="auth-label" class="truncate">Đăng nhập Google</span>
                 </button>
-                <button onclick="switchTab('played')" id="nav-mobile-played" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap">
-                    <span>🎮</span><span>Đã Chơi</span>
-                </button>
-                <button onclick="switchTab('creators')" id="nav-mobile-creators" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap">
-                    <span>🎨</span><span>Người Tạo</span>
-                </button>
-                <button onclick="switchTab('prompts')" id="nav-mobile-prompts" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap">
-                    <span>🪄</span><span>Kho Lệnh</span>
+
+                <button onclick="toggleTheme()" title="Đổi giao diện" class="p-2.5 rounded-2xl border-2 border-pink-100 dark:border-pastel-nightBorder bg-white dark:bg-pastel-nightCard text-purple-500 dark:text-amber-300 transition-all">
+                    <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4"></i>
+                    <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4 hidden"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-30">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-        <!-- Hero Banner (ĐÃ FIX LỖI ĐỔI ẢNH BANNER) -->
-        <section class="relative overflow-hidden rounded-3xl border-2 border-pink-100 dark:border-pastel-nightBorder bg-white/90 dark:bg-pastel-nightCard/95 mb-8 shadow-cute">
-            <!-- Thẻ ảnh banner nền (dùng <img> thay vì background-image để không lỗi URL/base64) -->
+        <!-- Banner + 1 ô vuông thống kê nhỏ -->
+        <section class="relative overflow-hidden rounded-3xl border-2 border-pink-100 dark:border-pastel-nightBorder bg-white/90 dark:bg-pastel-nightCard/95 shadow-cute">
             <img id="banner-img" src="" alt="Banner" class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none">
-            <!-- Lớp phủ dịu mắt giúp chữ luôn rõ khi có banner -->
-            <div id="banner-overlay" class="absolute inset-0 bg-white/65 dark:bg-pastel-night/70 backdrop-blur-[1px] z-[1] pointer-events-none transition-opacity"></div>
+            <div id="banner-overlay" class="absolute inset-0 bg-white/65 dark:bg-pastel-night/70 backdrop-blur-[1px] z-[1] pointer-events-none"></div>
 
-            <div class="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="relative z-10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div class="max-w-2xl space-y-2">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="px-3 py-1 rounded-full bg-pink-100/90 dark:bg-pink-500/25 text-pink-600 dark:text-pink-200 text-xs font-bold">✨ Góc nhỏ Char</span>
-                        <button onclick="openBannerModal()" class="px-3 py-1 rounded-full bg-purple-100/90 hover:bg-purple-200 dark:bg-purple-500/30 text-purple-700 dark:text-purple-200 text-xs font-bold transition-all flex items-center gap-1 shadow-sm">
+                        <button onclick="openBannerModal()" class="px-3 py-1 rounded-full bg-purple-100/90 hover:bg-purple-200 dark:bg-purple-500/30 text-purple-700 dark:text-purple-200 text-xs font-bold transition-all flex items-center gap-1">
                             <i data-lucide="image" class="w-3.5 h-3.5"></i> Đổi Banner
                         </button>
                     </div>
-                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-800 dark:text-white leading-snug">
-                        Sưu tầm <span class="text-pink-500 dark:text-pink-400">Nhân Vật</span>, gắn Gmail <span class="text-sky-500 dark:text-sky-300">Char Đã Chơi</span> & <span class="text-teal-500 dark:text-teal-300">Kho Lệnh</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white">
+                        Sưu tầm <span class="text-pink-500 dark:text-pink-400">Nhân Vật</span>
                     </h2>
-                    <p class="text-sm sm:text-base text-slate-700 dark:text-purple-100/90 font-medium">
-                        Tạo char bên Nhân Vật là tự động hiện bên Char Đã Chơi. Ấn vào char để gắn Gmail và mở thẳng Google AI Studio.
+                    <p class="text-sm text-slate-700 dark:text-purple-100/90 font-medium">
+                        Lưu ảnh, mô tả, tag và link char gọn nhẹ. Đăng nhập Google để đồng bộ tài khoản.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
-                    <div class="p-3.5 rounded-2xl bg-pink-50/90 dark:bg-pink-500/20 border-2 border-pink-100 dark:border-pink-400/25 text-center cute-bounce">
-                        <div class="text-lg mb-0.5">🧸</div>
-                        <div id="stat-chars" class="text-xl sm:text-2xl font-bold text-pink-500 dark:text-pink-300">0</div>
-                        <div class="text-[11px] font-bold text-pink-400 dark:text-pink-200/90">Nhân vật</div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-500/20 border-2 border-sky-100 dark:border-sky-400/25 text-center cute-bounce">
-                        <div class="text-lg mb-0.5">🎮</div>
-                        <div id="stat-played" class="text-xl sm:text-2xl font-bold text-sky-500 dark:text-sky-300">0</div>
-                        <div class="text-[11px] font-bold text-sky-500 dark:text-sky-200/90">Đã gắn Gmail</div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-purple-50/90 dark:bg-purple-500/20 border-2 border-purple-100 dark:border-purple-400/25 text-center cute-bounce">
-                        <div class="text-lg mb-0.5">🎨</div>
-                        <div id="stat-creators" class="text-xl sm:text-2xl font-bold text-purple-500 dark:text-purple-300">0</div>
-                        <div class="text-[11px] font-bold text-purple-400 dark:text-purple-200/90">Creator</div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-emerald-50/90 dark:bg-teal-500/20 border-2 border-emerald-100 dark:border-teal-400/25 text-center cute-bounce">
-                        <div class="text-lg mb-0.5">🪄</div>
-                        <div id="stat-prompts" class="text-xl sm:text-2xl font-bold text-teal-500 dark:text-teal-300">0</div>
-                        <div class="text-[11px] font-bold text-teal-500 dark:text-teal-200/90">Câu lệnh</div>
-                    </div>
+                <!-- Ô vuông nhỏ lại -->
+                <div class="w-24 sm:w-28 aspect-square rounded-2xl bg-pink-50/95 dark:bg-pink-500/20 border-2 border-pink-200/80 dark:border-pink-400/30 flex flex-col items-center justify-center text-center p-2.5 shrink-0 cute-bounce">
+                    <span class="text-base leading-none mb-1">🧸</span>
+                    <div id="stat-chars" class="text-xl font-bold text-pink-500 dark:text-pink-300 leading-tight">0</div>
+                    <div class="text-[10px] font-bold text-pink-400 dark:text-pink-200/90">Nhân vật</div>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 1: NHÂN VẬT -->
-        <section id="tab-characters" class="tab-content space-y-6">
-            <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
-                <div class="relative flex-1 max-w-md">
-                    <i data-lucide="search" class="w-4 h-4 text-pink-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="char-search" oninput="renderCharacters()" placeholder="Tìm bé nhân vật, mô tả hoặc creator..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-pink-400 shadow-sm">
-                </div>
-                <div id="char-tag-filters" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        <!-- Tìm kiếm & Tag -->
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-pink-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="char-search" oninput="renderCharacters()" placeholder="Tìm nhân vật, mô tả..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-pink-400">
             </div>
-            <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-        </section>
+            <div id="char-tag-filters" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        </div>
 
-        <!-- TAB 2: CHAR ĐÃ CHƠI -->
-        <section id="tab-played" class="tab-content hidden space-y-6">
-            <div>
-                <h3 class="text-xl font-bold flex items-center gap-2">🎮 Char Đã Chơi & Liên Kết Gmail</h3>
-                <p class="text-sm text-slate-500 dark:text-purple-200/75 font-medium">
-                    Char tạo bên Nhân Vật tự hiện ở đây. Ấn vào thẻ để gắn Gmail — ấn vào Gmail để mở thẳng Google AI Studio.
-                </p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                <div class="relative flex-1 max-w-md">
-                    <i data-lucide="search" class="w-4 h-4 text-sky-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="played-search" oninput="renderPlayed()" placeholder="Tìm tên char hoặc Gmail đã gắn..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-pastel-nightCard border-2 border-sky-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-sky-400">
-                </div>
-                <select id="played-filter" onchange="renderPlayed()" class="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-pastel-nightCard border-2 border-sky-100 dark:border-pastel-nightBorder text-sm font-bold focus:outline-none focus:border-sky-400">
-                    <option value="all">📋 Tất cả char</option>
-                    <option value="has-gmail">📧 Đã gắn Gmail</option>
-                    <option value="no-gmail">➕ Chưa gắn Gmail</option>
-                </select>
-            </div>
-            <div id="played-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </section>
-
-        <!-- TAB 3: NGƯỜI TẠO (GỘP CHUNG, MỖI THẺ CHIA 2 NÚT FACEBOOK & WEBSITE) -->
-        <section id="tab-creators" class="tab-content hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-xl font-bold flex items-center gap-2">🎨 Hội Người Tạo</h3>
-                    <p class="text-sm text-slate-500 dark:text-purple-200/75 font-medium">Các tác giả tài năng đứng sau những bé char siêu xinh.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="relative flex-1 sm:w-64">
-                        <i data-lucide="search" class="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="creator-search" oninput="renderCreators()" placeholder="Tìm tên creator..." class="w-full pl-10 pr-4 py-2 rounded-2xl bg-white dark:bg-pastel-nightCard border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-purple-400">
-                    </div>
-                    <button onclick="openAddModal('creator')" class="px-3.5 py-2 rounded-2xl bg-purple-100 hover:bg-purple-200 dark:bg-purple-500/20 text-purple-600 dark:text-purple-200 text-xs font-bold transition-all shrink-0 flex items-center gap-1">
-                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-                        <span>Thêm Creator</span>
-                    </button>
-                </div>
-            </div>
-            <div id="creators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </section>
-
-        <!-- TAB 4: KHO LỆNH (BỎ PHÂN LOẠI) -->
-        <section id="tab-prompts" class="tab-content hidden space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-xl font-bold flex items-center gap-2">🪄 Kho Lệnh (Prompt)</h3>
-                    <p class="text-sm text-slate-500 dark:text-purple-200/75 font-medium">Chạm nhẹ để sao chép câu lệnh.</p>
-                </div>
-                <button onclick="openAddModal('prompt')" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-500 hover:to-emerald-500 text-white text-sm font-bold shadow-md transition-all flex items-center gap-1.5 shrink-0 active:scale-95">
-                    <i data-lucide="plus" class="w-4 h-4 stroke-[3]"></i>
-                    <span>Thêm Lệnh</span>
-                </button>
-            </div>
-            <div id="prompts-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
-        </section>
-
+        <!-- Lưới Char -->
+        <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     </main>
 
-    <footer class="border-t-2 border-pink-100/80 dark:border-pastel-nightBorder py-6 mt-10 bg-white/50 dark:bg-pastel-night/50 relative z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-500 dark:text-purple-300/70">
-            <p>Made with 💖 • Character Hub Cute</p>
-            <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-full bg-pink-50 dark:bg-purple-900/40 text-pink-500 dark:text-pink-300 hover:bg-pink-100 transition-colors">
-                🔄 Khôi phục dữ liệu mẫu
-            </button>
-        </div>
-    </footer>
-
-    <button onclick="openAddModal('character')" id="floating-add-btn" class="fixed bottom-6 right-6 z-40 px-5 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-sm font-bold shadow-cute-hover cute-bounce flex items-center gap-2 active:scale-95">
+    <!-- Nút Thêm Char -->
+    <button onclick="openAddModal()" class="fixed bottom-6 right-6 z-40 px-5 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-sm font-bold shadow-cute-hover cute-bounce flex items-center gap-2">
         <i data-lucide="plus" class="w-4 h-4 stroke-[3]"></i>
-        <span>Thêm Mới</span>
+        <span>Thêm Char</span>
     </button>
 
-    <!-- MODAL 1: CHI TIẾT NHÂN VẬT (ĐÃ BỎ PHẦN LỆNH) -->
+    <!-- Modal Thêm Char -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/40 glass-pastel" onclick="if(event.target === this) closeModal('add-modal')">
+        <div class="bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-5 border-b-2 border-pink-50 dark:border-pastel-nightBorder flex items-center justify-between">
+                <h3 class="text-base font-bold">🎀 Thêm Nhân Vật Mới</h3>
+                <button onclick="closeModal('add-modal')" class="p-1.5 rounded-xl bg-pink-50 dark:bg-purple-900/40 text-pink-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddCharacter(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-pink-500 mb-1">Tên nhân vật *</label>
+                    <input type="text" name="name" required placeholder="VD: Mochi Dâu Tây" class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm focus:outline-none focus:border-pink-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-pink-500 mb-1">Link char</label>
+                    <input type="url" name="charUrl" placeholder="https://aistudio.google.com/... hoặc link char" class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm focus:outline-none focus:border-pink-400">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-pink-500 mb-1">Upload ảnh</label>
+                        <input type="file" accept="image/*" id="char-image-file" class="w-full text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-pink-500 mb-1">Hoặc URL ảnh</label>
+                        <input type="url" name="imageUrl" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-pink-500 mb-1">Mô tả</label>
+                    <textarea name="description" rows="3" placeholder="Mô tả ngắn..." class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm focus:outline-none focus:border-pink-400"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-pink-500 mb-1">Tags (cách nhau dấu phẩy) *</label>
+                    <input type="text" name="tags" required placeholder="VD: Pastel, Chibi" class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm focus:outline-none focus:border-pink-400">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-bold text-sm shadow-lg">
+                    💾 Lưu Char
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Chi Tiết Char -->
     <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/40 glass-pastel" onclick="if(event.target === this) closeModal('detail-modal')">
-        <div class="bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <button onclick="closeModal('detail-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 dark:bg-pastel-night/90 text-pink-500 hover:scale-110 shadow-md flex items-center justify-center transition-all">
-                <i data-lucide="x" class="w-5 h-5"></i>
+        <div class="bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeModal('detail-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 dark:bg-pastel-night/90 text-pink-500 shadow-md flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <div id="detail-modal-content"></div>
         </div>
     </div>
 
-    <!-- MODAL 2: GẮN GMAIL CHO CHAR -->
-    <div id="gmail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/40 glass-pastel" onclick="if(event.target === this) closeModal('gmail-modal')">
-        <div class="bg-white dark:bg-pastel-nightCard border-2 border-sky-100 dark:border-pastel-nightBorder rounded-3xl max-w-md w-full shadow-2xl relative overflow-hidden">
-            <div class="p-5 border-b-2 border-sky-50 dark:border-pastel-nightBorder flex items-center justify-between bg-sky-50/50 dark:bg-pastel-night/50">
-                <div class="flex items-center gap-2.5">
-                    <span id="gmail-modal-emoji" class="text-2xl">🎮</span>
-                    <div>
-                        <h3 class="text-base font-bold text-slate-800 dark:text-white" id="gmail-modal-title">Gắn Gmail</h3>
-                        <p class="text-[11px] font-semibold text-sky-500">Ấn vào Gmail đã gắn để mở Google AI Studio</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('gmail-modal')" class="p-1.5 rounded-xl bg-white dark:bg-purple-900/40 text-sky-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-5 space-y-4">
-                <div id="gmail-modal-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
-                <form onsubmit="handleAddGmailToChar(event)" class="space-y-3 pt-2 border-t-2 border-dashed border-sky-100 dark:border-pastel-nightBorder">
-                    <input type="email" id="gmail-input" required placeholder="VD: tenban@gmail.com" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 dark:bg-pastel-night border-2 border-sky-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-sky-400">
-                    <button type="submit" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 text-white font-bold text-sm shadow-md">
-                        + Thêm Gmail này
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 3: TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ BẰNG GMAIL HOẶC TÀI KHOẢN KHÁC) -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/40 glass-pastel" onclick="if(event.target === this) closeModal('auth-modal')">
-        <div class="bg-white dark:bg-pastel-nightCard border-2 border-sky-100 dark:border-pastel-nightBorder rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
-            <div class="p-5 border-b-2 border-sky-50 dark:border-pastel-nightBorder flex items-center justify-between bg-sky-50/50 dark:bg-pastel-night/50">
-                <h3 class="text-lg font-bold flex items-center gap-2 text-slate-800 dark:text-white">
-                    <span>🔐</span><span id="auth-modal-heading">Tài khoản Character Hub</span>
-                </h3>
-                <button onclick="closeModal('auth-modal')" class="p-1.5 rounded-xl bg-white dark:bg-purple-900/40 text-sky-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-5 space-y-4">
-                <!-- Hiển thị khi đã đăng nhập -->
-                <div id="auth-logged-in-view" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-sky-50 dark:bg-pastel-night border-2 border-sky-100 dark:border-pastel-nightBorder flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-purple-400 text-white font-bold text-lg flex items-center justify-center shrink-0" id="auth-avatar-letter">U</div>
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-800 dark:text-white truncate" id="auth-profile-name">User</p>
-                            <p class="text-xs font-semibold text-sky-600 dark:text-sky-300 truncate" id="auth-profile-id">user@gmail.com</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="handleLogout()" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white text-sm font-bold transition-all">
-                        Đăng xuất
-                    </button>
-                </div>
-
-                <!-- Hiển thị khi chưa đăng nhập -->
-                <div id="auth-forms-view" class="space-y-4">
-                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-sky-50 dark:bg-pastel-night border-2 border-sky-100 dark:border-pastel-nightBorder">
-                        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 text-xs font-bold rounded-xl transition-all bg-white dark:bg-pastel-nightCard text-sky-600 shadow-sm">Đăng nhập</button>
-                        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 text-xs font-bold rounded-xl transition-all text-slate-400">Đăng ký</button>
-                    </div>
-
-                    <!-- Form Đăng nhập -->
-                    <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-600 dark:text-sky-300 mb-1">Gmail / Email / Tên đăng nhập *</label>
-                            <input type="text" id="login-identifier" required placeholder="VD: tenban@gmail.com hoặc username" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 dark:bg-pastel-night border-2 border-sky-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-sky-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-600 dark:text-sky-300 mb-1">Mật khẩu *</label>
-                            <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 dark:bg-pastel-night border-2 border-sky-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-sky-400">
-                        </div>
-                        <button type="submit" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white text-sm font-bold shadow-md transition-all">
-                            Đăng nhập
-                        </button>
-                    </form>
-
-                    <!-- Form Đăng ký -->
-                    <form id="form-register" onsubmit="handleRegister(event)" class="space-y-3 hidden">
-                        <div>
-                            <label class="block text-xs font-bold text-purple-600 dark:text-purple-300 mb-1">Tên hiển thị *</label>
-                            <input type="text" id="reg-display-name" required placeholder="VD: Bé Mochi" class="w-full px-4 py-2.5 rounded-2xl bg-purple-50/50 dark:bg-pastel-night border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-purple-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-purple-600 dark:text-purple-300 mb-1">Gmail / Email / Tên đăng nhập *</label>
-                            <input type="text" id="reg-identifier" required placeholder="VD: tenban@gmail.com hoặc nick khác" class="w-full px-4 py-2.5 rounded-2xl bg-purple-50/50 dark:bg-pastel-night border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-purple-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-purple-600 dark:text-purple-300 mb-1">Mật khẩu (tối thiểu 4 ký tự) *</label>
-                            <input type="password" id="reg-password" minlength="4" required placeholder="Tạo mật khẩu..." class="w-full px-4 py-2.5 rounded-2xl bg-purple-50/50 dark:bg-pastel-night border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-purple-400">
-                        </div>
-                        <button type="submit" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white text-sm font-bold shadow-md transition-all">
-                            Tạo tài khoản mới
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 4: ĐỔI BANNER -->
+    <!-- Modal Đổi Banner -->
     <div id="banner-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/40 glass-pastel" onclick="if(event.target === this) closeModal('banner-modal')">
         <div class="bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold flex items-center gap-2">🖼️ Đổi Banner</h3>
+                <h3 class="text-base font-bold">🖼️ Đổi Banner</h3>
                 <button onclick="closeModal('banner-modal')" class="p-1.5 rounded-xl bg-pink-50 dark:bg-purple-900/40 text-pink-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <div class="space-y-3">
-                <label class="block text-xs font-bold text-pink-500">Chọn ảnh từ máy</label>
-                <input type="file" id="banner-file-input" accept="image/*" onchange="handleBannerFile(event)" class="w-full text-xs">
-                <label class="block text-xs font-bold text-pink-500">Hoặc dán URL ảnh</label>
-                <input type="url" id="banner-url-input" placeholder="https://example.com/banner.jpg" class="w-full px-4 py-2 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm focus:outline-none focus:border-pink-400">
-                <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="applyBannerUrl()" class="flex-1 py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold transition-all">Áp dụng</button>
-                    <button type="button" onclick="clearBanner()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-pastel-night text-slate-600 dark:text-purple-200 text-sm font-bold">Xóa banner</button>
+                <input type="file" accept="image/*" onchange="handleBannerFile(event)" class="w-full text-xs">
+                <input type="url" id="banner-url-input" placeholder="https://example.com/banner.jpg" class="w-full px-4 py-2 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm">
+                <div class="flex gap-2">
+                    <button type="button" onclick="applyBannerUrl()" class="flex-1 py-2.5 rounded-2xl bg-pink-500 text-white text-sm font-bold">Áp dụng</button>
+                    <button type="button" onclick="clearBanner()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-pastel-night text-xs font-bold">Xóa</button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- MODAL 5: THÊM MỚI -->
-    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/40 glass-pastel" onclick="if(event.target === this) closeModal('add-modal')">
-        <div class="bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <div class="p-5 sm:p-6 border-b-2 border-pink-50 dark:border-pastel-nightBorder flex items-center justify-between">
-                <h3 class="text-lg font-bold flex items-center gap-2">🌷 Thêm Điều Dễ Thương Mới</h3>
-                <button onclick="closeModal('add-modal')" class="p-1.5 rounded-xl bg-pink-50 dark:bg-purple-900/40 text-pink-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="px-5 sm:px-6 pt-4">
-                <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-pink-50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder">
-                    <button type="button" id="tab-form-char" onclick="switchAddForm('character')" class="py-2 text-xs font-bold rounded-xl transition-all">🎀 Nhân Vật</button>
-                    <button type="button" id="tab-form-creator" onclick="switchAddForm('creator')" class="py-2 text-xs font-bold rounded-xl transition-all">🎨 Creator</button>
-                    <button type="button" id="tab-form-prompt" onclick="switchAddForm('prompt')" class="py-2 text-xs font-bold rounded-xl transition-all">🪄 Lệnh Mới</button>
-                </div>
-            </div>
-
-            <!-- Form Nhân Vật (Có Ảnh + Mô tả) -->
-            <form id="form-add-character" onsubmit="handleAddCharacter(event)" class="p-5 sm:p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-pink-500 mb-1.5">Tên bé nhân vật *</label>
-                    <input type="text" name="name" required placeholder="VD: Mochi Dâu Tây" class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-pink-400">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-pink-500 mb-1.5">Upload ảnh</label>
-                        <input type="file" accept="image/*" id="char-image-file" class="w-full text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-pink-500 mb-1.5">Hoặc URL ảnh</label>
-                        <input type="url" name="imageUrl" placeholder="https://..." class="w-full px-3.5 py-2 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-xs">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-pink-500 mb-1.5">Mô tả</label>
-                    <textarea name="description" rows="3" placeholder="Mô tả ngắn về nhân vật..." class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-pink-400"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-pink-500 mb-1.5">Tags (cách nhau dấu phẩy) *</label>
-                    <input type="text" name="tags" required placeholder="VD: Pastel, Mèo, Chibi" class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/50 dark:bg-pastel-night border-2 border-pink-100 dark:border-pastel-nightBorder text-sm font-medium focus:outline-none focus:border-pink-400">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-bold text-sm shadow-lg">
-                    💾 Lưu Bé Nhân Vật Này
-                </button>
-            </form>
-
-            <!-- Form Creator (Hỗ trợ Facebook & Website) -->
-            <form id="form-add-creator" onsubmit="handleAddCreator(event)" class="p-5 sm:p-6 space-y-4 hidden">
-                <div>
-                    <label class="block text-xs font-bold text-purple-500 mb-1.5">Tên Creator / Studio *</label>
-                    <input type="text" name="name" required placeholder="VD: Tiệm Mây Nhỏ" class="w-full px-4 py-2.5 rounded-2xl bg-purple-50/50 dark:bg-pastel-night border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-purple-500 mb-1.5">Link Facebook</label>
-                    <input type="url" name="facebookUrl" placeholder="https://facebook.com/..." class="w-full px-4 py-2.5 rounded-2xl bg-purple-50/50 dark:bg-pastel-night border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-purple-500 mb-1.5">Link Website</label>
-                    <input type="url" name="url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-2xl bg-purple-50/50 dark:bg-pastel-night border-2 border-purple-100 dark:border-pastel-nightBorder text-sm font-medium">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-400 to-pink-400 text-white font-bold text-sm shadow-lg">
-                    ✨ Thêm Creator Mới
-                </button>
-            </form>
-
-            <!-- Form Lệnh (Bỏ phân loại) -->
-            <form id="form-add-prompt" onsubmit="handleAddPrompt(event)" class="p-5 sm:p-6 space-y-4 hidden">
-                <div>
-                    <label class="block text-xs font-bold text-teal-500 mb-1.5">Tiêu đề câu lệnh *</label>
-                    <input type="text" name="title" required placeholder="VD: Vẽ Chibi Pastel Ngọt Ngào" class="w-full px-4 py-2.5 rounded-2xl bg-emerald-50/50 dark:bg-pastel-night border-2 border-emerald-100 dark:border-pastel-nightBorder text-sm font-medium">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-teal-500 mb-1.5">Nội dung lệnh (Prompt) *</label>
-                    <textarea name="content" rows="4" required placeholder="Nhập nội dung câu lệnh đầy đủ..." class="w-full px-4 py-2.5 rounded-2xl bg-emerald-50/50 dark:bg-pastel-night border-2 border-emerald-100 dark:border-pastel-nightBorder text-xs font-mono"></textarea>
-                </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 text-white font-bold text-sm shadow-lg">
-                    🪄 Lưu Vào Kho Lệnh
-                </button>
-            </form>
         </div>
     </div>
 
     <div id="toast-container" class="fixed bottom-24 right-6 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-    <script>
-        const PASTEL_PALETTES = [
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAMVYi3cq0Owm0xsib-3OS7jRqSXje6im4",
+            authDomain: "molangsuong.firebaseapp.com",
+            projectId: "molangsuong",
+            storageBucket: "molangsuong.firebasestorage.app",
+            messagingSenderId: "199948086046",
+            appId: "1:199948086046:web:bb8ec2fa17cf77d114f70f",
+            measurementId: "G-P9MRQWXZ26"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        const DEFAULT_CHARS = [
+            { id: 'c1', name: 'Mochi Dâu Tây', charUrl: '', emoji: '🍓', image: '', tags: ['Pastel', 'Chibi'], description: 'Bé tinh linh bánh mochi thích làm bánh ngọt và trà sữa.' },
+            { id: 'c2', name: 'Mây Lavender', charUrl: '', emoji: '☁️', image: '', tags: ['Lavender', 'Dreamy'], description: 'Cô bé giữ giấc ngủ ngon ở vương quốc mây tím.' }
+        ];
+
+        const PALETTES = [
             ['#ffe4f0', '#fbcfe8', '#db2777'],
             ['#f3e8ff', '#e9d5ff', '#7e22ce'],
             ['#d1fae5', '#a7f3d0', '#047857'],
-            ['#ffedd5', '#fed7aa', '#c2410c'],
             ['#e0f2fe', '#bae6fd', '#0369a1']
         ];
 
-        function renderAvatar(charOrObj, index = 0) {
-            if (charOrObj && charOrObj.image) {
-                return `<img src="${charOrObj.image}" alt="${charOrObj.name || ''}" class="w-full h-full object-cover">`;
+        let characters = [];
+        let activeTag = 'Tất cả';
+        let currentUser = null;
+        let bannerImage = localStorage.getItem('chub_banner_v1') || '';
+
+        function safeUrl(raw) {
+            const val = (raw || '').trim();
+            if (!val) return '';
+            try {
+                const u = new URL(val);
+                return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+            } catch {
+                return '';
             }
-            const [bg1, bg2, textColor] = PASTEL_PALETTES[index % PASTEL_PALETTES.length];
-            const safeEmoji = (charOrObj && charOrObj.emoji) || '🌸';
-            const safeName = ((charOrObj && charOrObj.name) || '').slice(0, 14);
+        }
+
+        function renderAvatar(item, idx = 0) {
+            if (item.image) return `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">`;
+            const [bg1, bg2, color] = PALETTES[idx % PALETTES.length];
             return `
-            <svg viewBox="0 0 320 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                    <linearGradient id="grad-${index}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <linearGradient id="g-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="${bg1}"/>
                         <stop offset="100%" stop-color="${bg2}"/>
                     </linearGradient>
                 </defs>
-                <rect width="320" height="280" fill="url(#grad-${index})"/>
-                <circle cx="55" cy="52" r="24" fill="#ffffff" opacity="0.5"/>
-                <circle cx="270" cy="70" r="32" fill="#ffffff" opacity="0.45"/>
-                <circle cx="160" cy="128" r="64" fill="#ffffff" opacity="0.82"/>
-                <text x="160" y="150" font-size="64" text-anchor="middle" dominant-baseline="middle">${safeEmoji}</text>
-                <text x="160" y="226" font-size="18" font-weight="700" fill="${textColor}" text-anchor="middle" font-family="Quicksand, sans-serif">${safeName}</text>
+                <rect width="320" height="260" fill="url(#g-${idx})"/>
+                <circle cx="160" cy="115" r="58" fill="#fff" opacity="0.85"/>
+                <text x="160" y="135" font-size="58" text-anchor="middle" dominant-baseline="middle">${item.emoji || '🌸'}</text>
+                <text x="160" y="212" font-size="17" font-weight="700" fill="${color}" text-anchor="middle" font-family="Quicksand, sans-serif">${(item.name || '').slice(0, 16)}</text>
             </svg>`;
         }
 
-        function buildAIStudioUrl(gmail) {
-            return `https://aistudio.google.com/prompts/new_chat?authuser=${encodeURIComponent((gmail || '').trim())}`;
+        function showToast(msg, tone = 'pink') {
+            const tones = { pink: 'bg-pink-500', sky: 'bg-sky-500', purple: 'bg-purple-500' };
+            const el = document.createElement('div');
+            el.className = `${tones[tone] || tones.pink} text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold`;
+            el.textContent = msg;
+            document.getElementById('toast-container').appendChild(el);
+            setTimeout(() => el.remove(), 2400);
         }
 
-        const DEFAULT_CHARACTERS = [
-            { id: 'c1', name: 'Mochi Dâu Tây', creator: 'Bơ Studio', creatorUrl: 'https://bostudio.example.com', emoji: '🍓', image: '', tags: ['Pastel', 'Chibi', 'Dễ thương'], description: 'Bé tinh linh bánh mochi thích làm bánh ngọt, pha trà sữa và hay ngại ngùng khi được khen đáng yêu.', gmails: ['mochi.play@gmail.com'] },
-            { id: 'c2', name: 'Mây Lavender', creator: 'Tiệm Mây Nhỏ', creatorUrl: 'https://tiemmaynho.example.com', emoji: '☁️', image: '', tags: ['Lavender', 'Phép thuật', 'Dreamy'], description: 'Cô bé giữ giấc ngủ ngon ở vương quốc mây tím, luôn mang theo chiếc gối bông biết bay.', gmails: [] },
-            { id: 'c3', name: 'Matcha Mèo Con', creator: 'Kẹo Ngọt Lab', creatorUrl: 'https://keongotlab.example.com', emoji: '🍵', image: '', tags: ['Xanh Mint', 'Neko', 'Healing'], description: 'Chú mèo barista nhỏ ở quán trà sữa góc phố, cực giỏi vẽ hình trái tim lên lớp kem cheese.', gmails: ['matcha.neko@gmail.com'] },
-            { id: 'c4', name: 'Bông Băng Hà', creator: 'Bơ Studio', creatorUrl: 'https://bostudio.example.com', emoji: '🐰', image: '', tags: ['Pastel', 'Thỏ bông', 'Cozy'], description: 'Bé thỏ thích mặc áo len oversized màu kem sữa, sưu tầm sticker lấp lánh.', gmails: [] }
-        ];
-
-        const DEFAULT_CREATORS = [
-            { id: 'cr1', name: 'Bơ Studio', url: 'https://bostudio.example.com', facebookUrl: 'https://facebook.com', emoji: '🧈', bio: 'Chuyên sáng tạo các bé OC phong cách bánh ngọt, màu kem sữa và hồng phấn.' },
-            { id: 'cr2', name: 'Tiệm Mây Nhỏ', url: 'https://tiemmaynho.example.com', facebookUrl: '', emoji: '🦄', bio: 'Thế giới mộng mơ màu tím lavender với những nhân vật biết bay.' },
-            { id: 'cr3', name: 'Kẹo Ngọt Lab', url: '', facebookUrl: 'https://facebook.com', emoji: '🍬', bio: 'Những câu chuyện healing nhẹ nhàng mang sắc xanh mint tươi mát.' }
-        ];
-
-        const DEFAULT_PROMPTS = [
-            { id: 'p1', title: 'Vẽ Nhân Vật Chibi Pastel Dễ Thương', content: 'kawaii chibi illustration, soft pastel color palette, round sparkly eyes, adorable outfit, tiny floating hearts and stars' },
-            { id: 'p2', title: 'Roleplay Bé Bạn Đồng Hành Ngọt Ngào', content: 'Hãy nhập vai là [Tên Nhân Vật], một người bạn siêu dễ thương, ấm áp và hay cổ vũ mọi người.' },
-            { id: 'p3', title: 'Khung Tạo Hồ Sơ OC Cute', content: 'Tạo thẻ hồ sơ OC gồm: Tên & Biệt danh, Loài/Chủ đề, Bảng màu chủ đạo, Món ăn yêu thích, Tính cách.' }
-        ];
-
-        let characters = [];
-        let creators = [];
-        let prompts = [];
-        let users = [];
-        let currentUser = null;
-        let activeTag = 'Tất cả';
-        let currentGmailCharId = null;
-        let bannerImage = '';
-
-        function loadData() {
-            const sc = localStorage.getItem('chub_cute_chars_v3');
-            const scr = localStorage.getItem('chub_cute_creators_v3');
-            const sp = localStorage.getItem('chub_cute_prompts_v3');
-            const su = localStorage.getItem('chub_cute_users_v1');
-            const scu = localStorage.getItem('chub_cute_current_user_v1');
-
-            characters = sc ? JSON.parse(sc) : JSON.parse(JSON.stringify(DEFAULT_CHARACTERS));
-            characters = characters.map(c => ({ ...c, gmails: Array.isArray(c.gmails) ? c.gmails : [] }));
-            creators = scr ? JSON.parse(scr) : JSON.parse(JSON.stringify(DEFAULT_CREATORS));
-            prompts = sp ? JSON.parse(sp) : JSON.parse(JSON.stringify(DEFAULT_PROMPTS));
-            users = su ? JSON.parse(su) : [];
-            currentUser = scu ? JSON.parse(scu) : null;
-
-            bannerImage = localStorage.getItem('chub_cute_banner') || '';
-            applyBanner();
-            updateAuthUI();
-            updateStats();
+        function saveLocalChars() {
+            localStorage.setItem('chub_chars_only_v1', JSON.stringify(characters));
         }
 
-        function saveData() {
-            localStorage.setItem('chub_cute_chars_v3', JSON.stringify(characters));
-            localStorage.setItem('chub_cute_creators_v3', JSON.stringify(creators));
-            localStorage.setItem('chub_cute_prompts_v3', JSON.stringify(prompts));
-            updateStats();
-        }
-
-        function resetDemoData() {
-            characters = JSON.parse(JSON.stringify(DEFAULT_CHARACTERS));
-            creators = JSON.parse(JSON.stringify(DEFAULT_CREATORS));
-            prompts = JSON.parse(JSON.stringify(DEFAULT_PROMPTS));
-            saveData();
-            renderAll();
-            showToast('Đã khôi phục dữ liệu mẫu! 🎀', 'pink');
-        }
-
-        function updateStats() {
-            const allCreators = new Set([...creators.map(c => c.name), ...characters.map(c => c.creator).filter(Boolean)]);
-            document.getElementById('stat-chars').textContent = characters.length;
-            document.getElementById('stat-played').textContent = characters.filter(c => c.gmails && c.gmails.length > 0).length;
-            document.getElementById('stat-creators').textContent = allCreators.size;
-            document.getElementById('stat-prompts').textContent = prompts.length;
-        }
-
-        // ============ ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN ============
-        function openAuthModal() {
-            updateAuthUI();
-            const m = document.getElementById('auth-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function switchAuthTab(tab) {
-            const isLogin = tab === 'login';
-            document.getElementById('form-login').classList.toggle('hidden', !isLogin);
-            document.getElementById('form-register').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-tab-login').className = `py-2 text-xs font-bold rounded-xl transition-all ${isLogin ? 'bg-white dark:bg-pastel-nightCard text-sky-600 shadow-sm' : 'text-slate-400'}`;
-            document.getElementById('auth-tab-register').className = `py-2 text-xs font-bold rounded-xl transition-all ${!isLogin ? 'bg-white dark:bg-pastel-nightCard text-purple-600 shadow-sm' : 'text-slate-400'}`;
-        }
-
-        function handleRegister(e) {
-            e.preventDefault();
-            const displayName = document.getElementById('reg-display-name').value.trim();
-            const identifier = document.getElementById('reg-identifier').value.trim().toLowerCase();
-            const password = document.getElementById('reg-password').value;
-
-            if (!displayName || !identifier || password.length < 4) return;
-            if (users.some(u => u.identifier === identifier)) {
-                showToast('Tài khoản này đã tồn tại rồi nha! 😥', 'pink');
-                return;
-            }
-            const newUser = { displayName, identifier, password };
-            users.push(newUser);
-            currentUser = { displayName, identifier };
-            localStorage.setItem('chub_cute_users_v1', JSON.stringify(users));
-            localStorage.setItem('chub_cute_current_user_v1', JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal('auth-modal');
-            e.target.reset();
-            showToast(`Đăng ký thành công! Chào ${displayName} 🎉`, 'sky');
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-
-            const found = users.find(u => u.identifier === identifier && u.password === password);
-            if (!found) {
-                showToast('Sai tài khoản hoặc mật khẩu rồi nè 🥺', 'pink');
-                return;
-            }
-            currentUser = { displayName: found.displayName, identifier: found.identifier };
-            localStorage.setItem('chub_cute_current_user_v1', JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal('auth-modal');
-            e.target.reset();
-            showToast(`Chào mừng trở lại, ${found.displayName}! ✨`, 'sky');
-        }
-
-        function handleLogout() {
-            currentUser = null;
-            localStorage.removeItem('chub_cute_current_user_v1');
-            updateAuthUI();
-            closeModal('auth-modal');
-            showToast('Đã đăng xuất tài khoản', 'pink');
-        }
-
-        function updateAuthUI() {
-            const label = document.getElementById('auth-btn-label');
-            const loggedView = document.getElementById('auth-logged-in-view');
-            const formsView = document.getElementById('auth-forms-view');
-
-            if (currentUser) {
-                label.textContent = currentUser.displayName;
-                document.getElementById('auth-profile-name').textContent = currentUser.displayName;
-                document.getElementById('auth-profile-id').textContent = currentUser.identifier;
-                document.getElementById('auth-avatar-letter').textContent = (currentUser.displayName[0] || 'U').toUpperCase();
-                loggedView.classList.remove('hidden');
-                formsView.classList.add('hidden');
-            } else {
-                label.textContent = 'Đăng nhập';
-                loggedView.classList.add('hidden');
-                formsView.classList.remove('hidden');
-            }
-        }
-
-        // ============ ĐỔI BANNER (ĐÃ FIX) ============
-        function openBannerModal() {
-            document.getElementById('banner-url-input').value = bannerImage && !bannerImage.startsWith('data:') ? bannerImage : '';
-            document.getElementById('banner-file-input').value = '';
-            const m = document.getElementById('banner-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-
-        function saveBanner(src) {
+        async function syncCloudChars() {
+            saveLocalChars();
+            if (!currentUser) return;
             try {
-                if (src) {
-                    localStorage.setItem('chub_cute_banner', src);
-                } else {
-                    localStorage.removeItem('chub_cute_banner');
-                }
-            } catch (err) {
-                showToast('Ảnh quá nặng nên không lưu được qua lần sau (vẫn hiện ngay lúc này)!', 'purple');
+                await setDoc(doc(db, 'users', currentUser.uid, 'library', 'chars'), {
+                    items: characters,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {
+                // Bỏ qua lỗi rules nếu chưa mở Firestore
             }
-            bannerImage = src;
-            applyBanner();
         }
 
-        function handleBannerFile(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                saveBanner(reader.result);
-                closeModal('banner-modal');
-                showToast('Đã đổi ảnh banner thành công! 🖼️', 'pink');
-            };
-            reader.readAsDataURL(file);
+        async function loadCharsForUser(user) {
+            const local = localStorage.getItem('chub_chars_only_v1');
+            characters = local ? JSON.parse(local) : structuredClone(DEFAULT_CHARS);
+            if (!user) return;
+            try {
+                const snap = await getDoc(doc(db, 'users', user.uid, 'library', 'chars'));
+                if (snap.exists() && Array.isArray(snap.data().items)) {
+                    characters = snap.data().items;
+                    saveLocalChars();
+                }
+            } catch (e) {
+                // Giữ dữ liệu local nếu chưa bật Firestore
+            }
         }
 
-        function applyBannerUrl() {
-            const url = document.getElementById('banner-url-input').value.trim();
-            if (!url) {
-                showToast('Bạn chưa dán URL ảnh nè!', 'pink');
+        window.handleAuthButtonClick = async function() {
+            if (currentUser) {
+                await signOut(auth);
+                showToast('Đã đăng xuất Google', 'pink');
                 return;
             }
-            saveBanner(url);
-            closeModal('banner-modal');
-            showToast('Đã đổi ảnh banner thành công! 🖼️', 'pink');
-        }
-
-        function clearBanner() {
-            saveBanner('');
-            closeModal('banner-modal');
-            showToast('Đã xóa ảnh banner.', 'pink');
-        }
-
-        function applyBanner() {
-            const img = document.getElementById('banner-img');
-            const overlay = document.getElementById('banner-overlay');
-            if (bannerImage) {
-                img.src = bannerImage;
-                img.classList.remove('hidden');
-                overlay.classList.remove('opacity-0');
-            } else {
-                img.src = '';
-                img.classList.add('hidden');
+            try {
+                await signInWithPopup(auth, googleProvider);
+                showToast('Đăng nhập Google thành công ✨', 'sky');
+            } catch (e) {
+                showToast('Không mở được popup Google (kiểm tra domain/Auth trên Firebase)', 'purple');
             }
-        }
+        };
 
-        // ============ NHẠC NỀN & SAO RƠI ============
-        let audioCtx = null, musicTimer = null, isPlayingMusic = false;
-        const NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
-        function toggleMusic() {
-            const btn = document.getElementById('music-circle-btn');
-            if (!isPlayingMusic) {
-                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-                isPlayingMusic = true;
-                btn.classList.add('music-spin');
-                let i = 0;
-                const playNote = () => {
-                    if (!isPlayingMusic) return;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.value = NOTES[i % NOTES.length];
-                    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-                    osc.connect(gain); gain.connect(audioCtx.destination);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.46);
-                    i++;
-                };
-                playNote();
-                musicTimer = setInterval(playNote, 520);
-                showToast('Đang phát nhạc pastel 🎵', 'purple');
-            } else {
-                isPlayingMusic = false;
-                btn.classList.remove('music-spin');
-                clearInterval(musicTimer);
-                showToast('Đã tạm dừng nhạc', 'pink');
-            }
-        }
-
-        function initStarfall() {
-            const canvas = document.getElementById('starfall-canvas');
-            const ctx = canvas.getContext('2d');
-            const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-            resize();
-            window.addEventListener('resize', resize);
-
-            const stars = Array.from({ length: 28 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: 1.5 + Math.random() * 2.5,
-                vy: 0.6 + Math.random() * 1.2,
-                vx: -0.3 - Math.random() * 0.5,
-                alpha: 0.35 + Math.random() * 0.55
-            }));
-
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                stars.forEach(s => {
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 182, 222, ${s.alpha})`;
-                    ctx.fill();
-                    s.x += s.vx; s.y += s.vy;
-                    if (s.y > canvas.height || s.x < 0) {
-                        s.x = Math.random() * canvas.width;
-                        s.y = -10;
-                    }
-                });
-                requestAnimationFrame(draw);
-            }
-            draw();
-        }
-
-        function toggleTheme() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('chub_cute_theme', isDark ? 'dark' : 'light');
-            document.getElementById('theme-icon-dark').classList.toggle('hidden', isDark);
-            document.getElementById('theme-icon-light').classList.toggle('hidden', !isDark);
-        }
-
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-            ['characters', 'played', 'creators', 'prompts'].forEach(t => {
-                const btn = document.getElementById(`nav-${t}`);
-                const mBtn = document.getElementById(`nav-mobile-${t}`);
-                if (t === tabName) {
-                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-white dark:bg-purple-500/30 text-pink-500 dark:text-pink-200 shadow-sm';
-                    mBtn.className = 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap bg-pink-100 dark:bg-purple-500/30 text-pink-600 dark:text-pink-200';
-                } else {
-                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-500 dark:text-purple-200/70 hover:text-pink-500';
-                    mBtn.className = 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap text-slate-500 dark:text-purple-200/70';
-                }
-            });
-            lucide.createIcons();
-        }
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            const label = document.getElementById('auth-label');
+            label.textContent = user ? (user.displayName || user.email || 'Tài khoản Google') : 'Đăng nhập Google';
+            await loadCharsForUser(user);
+            renderAll();
+        });
 
         function renderTagFilters() {
             const tags = new Set(['Tất cả']);
             characters.forEach(c => (c.tags || []).forEach(t => tags.add(t)));
             document.getElementById('char-tag-filters').innerHTML = Array.from(tags).map(tag => {
                 const active = activeTag === tag;
-                return `<button onclick="setTagFilter('${tag.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border-2 ${active ? 'bg-pink-400 text-white border-pink-400' : 'bg-white dark:bg-pastel-nightCard border-pink-100 dark:border-pastel-nightBorder text-slate-600 dark:text-purple-200'}">${tag}</button>`;
+                return `<button onclick="setTagFilter('${tag.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border-2 ${active ? 'bg-pink-400 text-white border-pink-400' : 'bg-white dark:bg-pastel-nightCard border-pink-100 dark:border-pastel-nightBorder'}">${tag}</button>`;
             }).join('');
         }
 
-        function setTagFilter(tag) { activeTag = tag; renderTagFilters(); renderCharacters(); }
+        window.setTagFilter = function(tag) {
+            activeTag = tag;
+            renderTagFilters();
+            renderCharacters();
+        };
 
-        function renderCharacters() {
-            const query = document.getElementById('char-search').value.toLowerCase().trim();
-            const filtered = characters.filter(c => {
+        window.renderCharacters = function() {
+            document.getElementById('stat-chars').textContent = characters.length;
+            const q = (document.getElementById('char-search').value || '').toLowerCase().trim();
+            const list = characters.filter(c => {
                 const matchTag = activeTag === 'Tất cả' || (c.tags || []).includes(activeTag);
-                const matchQuery = !query || (c.name || '').toLowerCase().includes(query) || (c.description || '').toLowerCase().includes(query);
-                return matchTag && matchQuery;
+                const matchQ = !q || (c.name || '').toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q);
+                return matchTag && matchQ;
             });
-            const grid = document.getElementById('characters-grid');
-            grid.innerHTML = filtered.map((c, idx) => `
-                <article onclick="openCharacterDetail('${c.id}')" class="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder shadow-cute hover:shadow-cute-hover cute-bounce flex flex-col">
-                    <div class="relative aspect-[8/7] overflow-hidden">${renderAvatar(c, idx)}</div>
+
+            document.getElementById('characters-grid').innerHTML = list.map((c, i) => {
+                const link = safeUrl(c.charUrl);
+                return `
+                <article onclick="openDetail('${c.id}')" class="cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-pastel-nightCard border-2 border-pink-100 dark:border-pastel-nightBorder shadow-cute hover:shadow-cute-hover cute-bounce flex flex-col">
+                    <div class="aspect-[8/7] overflow-hidden">${renderAvatar(c, i)}</div>
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                         <div>
-                            <div class="flex flex-wrap gap-1.5 mb-2">
-                                ${(c.tags || []).slice(0, 3).map(t => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-600 dark:bg-pink-500/20 dark:text-pink-200">${t}</span>`).join('')}
+                            <div class="flex flex-wrap gap-1 mb-2">
+                                ${(c.tags || []).slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-600 dark:bg-pink-500/20 dark:text-pink-200">${t}</span>`).join('')}
                             </div>
-                            <h3 class="text-lg font-bold text-slate-800 dark:text-white group-hover:text-pink-500">${c.name}</h3>
+                            <h3 class="font-bold text-base text-slate-800 dark:text-white">${c.name}</h3>
                             ${c.description ? `<p class="text-xs text-slate-500 dark:text-purple-200/75 line-clamp-2 mt-1">${c.description}</p>` : ''}
                         </div>
-                        <div class="pt-3 border-t-2 border-dashed border-pink-100 dark:border-pastel-nightBorder flex items-center justify-between text-xs">
-                            <span class="font-bold text-purple-500 dark:text-purple-300">${c.creator || 'Bé OC'}</span>
-                            <span class="px-2.5 py-1 rounded-full bg-pink-50 dark:bg-pink-500/20 text-pink-500 dark:text-pink-200 font-bold">Xem bé ✨</span>
+                        <div class="pt-2.5 border-t border-dashed border-pink-100 dark:border-pastel-nightBorder flex items-center justify-between gap-2 text-xs">
+                            ${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-400 text-sky-600 hover:text-white font-bold">Link char ↗</a>` : '<span></span>'}
+                            <span class="text-pink-500 font-bold">Chi tiết ✨</span>
                         </div>
                     </div>
-                </article>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function renderPlayed() {
-            const query = document.getElementById('played-search').value.toLowerCase().trim();
-            const filter = document.getElementById('played-filter').value;
-            const filtered = characters.filter(c => {
-                const gmails = c.gmails || [];
-                const matchFilter = filter === 'all' || (filter === 'has-gmail' && gmails.length > 0) || (filter === 'no-gmail' && gmails.length === 0);
-                const matchQuery = !query || (c.name || '').toLowerCase().includes(query) || gmails.some(g => g.toLowerCase().includes(query));
-                return matchFilter && matchQuery;
-            });
-            document.getElementById('played-grid').innerHTML = filtered.map((c, idx) => {
-                const gmails = c.gmails || [];
-                return `
-                <div onclick="openGmailModal('${c.id}')" class="cursor-pointer rounded-3xl p-5 bg-white dark:bg-pastel-nightCard border-2 ${gmails.length > 0 ? 'border-sky-200 dark:border-sky-400/40' : 'border-pink-100 dark:border-pastel-nightBorder'} shadow-cute cute-bounce flex flex-col justify-between gap-4">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-sky-100 shrink-0">${renderAvatar(c, idx)}</div>
-                            <div class="min-w-0">
-                                <h4 class="text-base font-bold text-slate-800 dark:text-white truncate">${c.name}</h4>
-                                <span class="inline-block text-[11px] font-bold mt-1 px-2.5 py-0.5 rounded-full ${gmails.length > 0 ? 'bg-sky-100 text-sky-600' : 'bg-slate-100 text-slate-500'}">
-                                    ${gmails.length > 0 ? `📧 ${gmails.length} Gmail` : 'Chưa gắn Gmail'}
-                                </span>
-                            </div>
-                        </div>
-                        <button type="button" onclick="event.stopPropagation(); openGmailModal('${c.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-400 text-sky-600 hover:text-white text-xs font-bold">+ Gmail</button>
-                    </div>
-                    <div class="pt-3 border-t-2 border-dashed border-sky-100 dark:border-pastel-nightBorder space-y-2">
-                        ${gmails.length === 0
-                            ? `<div class="text-center py-2 text-xs font-semibold text-slate-400">Ấn vào thẻ để thêm Gmail ✨</div>`
-                            : gmails.map(g => `
-                                <a href="${buildAIStudioUrl(g)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="w-full px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-400 border border-sky-100 text-sky-700 hover:text-white text-xs font-bold flex items-center justify-between gap-2">
-                                    <span class="truncate">✉️ ${g}</span>
-                                    <span class="text-[10px]">AI Studio ↗</span>
-                                </a>
-                            `).join('')
-                        }
-                    </div>
-                </div>`;
+                </article>`;
             }).join('');
             lucide.createIcons();
-        }
+        };
 
-        function openGmailModal(charId) {
-            const c = characters.find(item => item.id === charId);
-            if (!c) return;
-            currentGmailCharId = charId;
-            document.getElementById('gmail-modal-emoji').textContent = c.emoji || '🎮';
-            document.getElementById('gmail-modal-title').textContent = c.name;
-            renderGmailModalList(c);
-            const m = document.getElementById('gmail-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function renderGmailModalList(c) {
-            const gmails = c.gmails || [];
-            document.getElementById('gmail-modal-list').innerHTML = gmails.length === 0
-                ? `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-pastel-night text-center text-xs text-slate-400">Chưa có Gmail nào.</div>`
-                : gmails.map(g => `
-                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-sky-50 dark:bg-pastel-night">
-                        <a href="${buildAIStudioUrl(g)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-600 dark:text-sky-300 hover:underline truncate">${g} ↗</a>
-                        <button type="button" onclick="removeGmailFromChar('${c.id}', '${g.replace(/'/g, "\\'")}')" class="text-xs text-rose-500 font-bold">Xóa</button>
-                    </div>
-                `).join('');
-        }
-        function handleAddGmailToChar(e) {
-            e.preventDefault();
-            const input = document.getElementById('gmail-input');
-            const gmail = input.value.trim();
-            const c = characters.find(item => item.id === currentGmailCharId);
-            if (!c || !gmail) return;
-            if (!c.gmails.includes(gmail)) c.gmails.push(gmail);
-            saveData(); renderGmailModalList(c); renderPlayed(); input.value = '';
-            showToast(`Đã gắn ${gmail}`, 'sky');
-        }
-        function removeGmailFromChar(charId, gmail) {
-            const c = characters.find(item => item.id === charId);
-            if (!c) return;
-            c.gmails = c.gmails.filter(g => g !== gmail);
-            saveData(); renderGmailModalList(c); renderPlayed();
-        }
-
-        function renderCreators() {
-            const query = document.getElementById('creator-search').value.toLowerCase().trim();
-            const list = creators.filter(cr => !query || cr.name.toLowerCase().includes(query));
-            const grid = document.getElementById('creators-grid');
-
-            if (list.length === 0) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-slate-400 font-semibold">Chưa tìm thấy creator nào 🥺</div>`;
-                return;
-            }
-
-            grid.innerHTML = list.map((cr, idx) => {
-                const hasFb = Boolean(cr.facebookUrl && cr.facebookUrl.trim());
-                const hasWeb = Boolean(cr.url && cr.url.trim());
-                const count = characters.filter(c => c.creator === cr.name).length;
-
-                return `
-                <div class="rounded-3xl p-5 bg-white dark:bg-pastel-nightCard border-2 border-purple-100 dark:border-pastel-nightBorder shadow-cute hover:shadow-cute-hover cute-bounce flex flex-col justify-between gap-4">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-pink-100 dark:border-purple-400/30 shrink-0 shadow-sm">${renderAvatar(cr, idx + 1)}</div>
-                        <div class="min-w-0">
-                            <h5 class="text-base font-bold text-slate-800 dark:text-white truncate">${cr.name}</h5>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-200 text-[11px] font-bold mt-1">
-                                🧸 ${count} nhân vật
-                            </span>
-                        </div>
-                    </div>
-                    ${cr.bio ? `<p class="text-xs text-slate-500 dark:text-purple-200/80 font-medium leading-relaxed">${cr.bio}</p>` : ''}
-
-                    <!-- 2 nút chia đôi: 1 bên Facebook, 1 bên Website -->
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        ${hasFb
-                            ? `<a href="${cr.facebookUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-2xl bg-blue-50 hover:bg-blue-500 dark:bg-blue-500/20 dark:hover:bg-blue-500 text-blue-600 hover:text-white dark:text-blue-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
-                                <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
-                                <span>Facebook</span>
-                               </a>`
-                            : `<span class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-pastel-night text-slate-400 text-xs font-bold flex items-center justify-center gap-1.5 opacity-60 cursor-not-allowed">
-                                <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
-                                <span>Facebook</span>
-                               </span>`
-                        }
-                        ${hasWeb
-                            ? `<a href="${cr.url}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-2xl bg-purple-50 hover:bg-purple-500 dark:bg-purple-500/20 dark:hover:bg-purple-500 text-purple-600 hover:text-white dark:text-purple-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
-                                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                                <span>Website</span>
-                               </a>`
-                            : `<span class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-pastel-night text-slate-400 text-xs font-bold flex items-center justify-center gap-1.5 opacity-60 cursor-not-allowed">
-                                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                                <span>Website</span>
-                               </span>`
-                        }
-                    </div>
-                </div>`;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function renderPrompts() {
-            document.getElementById('prompts-list').innerHTML = prompts.map(p => `
-                <div class="rounded-3xl p-5 bg-white dark:bg-pastel-nightCard border-2 border-emerald-100 dark:border-pastel-nightBorder shadow-cute cute-bounce flex flex-col justify-between gap-4">
-                    <div>
-                        <h4 class="font-bold text-base text-slate-800 dark:text-white mb-2.5">${p.title}</h4>
-                        <div class="p-4 rounded-2xl bg-pastel-cream dark:bg-pastel-night border-2 border-dashed border-pink-100 dark:border-pastel-nightBorder font-mono text-xs leading-relaxed break-words">${p.content}</div>
-                    </div>
-                    <div class="flex justify-end">
-                        <button onclick="copyToClipboard(\`${p.content.replace(/`/g, '\\`')}\`)" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 text-white text-xs font-bold">Sao chép lệnh</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function openCharacterDetail(id) {
-            const idx = characters.findIndex(item => item.id === id);
+        window.openDetail = function(id) {
+            const idx = characters.findIndex(c => c.id === id);
             if (idx === -1) return;
             const c = characters[idx];
+            const link = safeUrl(c.charUrl);
             document.getElementById('detail-modal-content').innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-2">
-                    <div class="aspect-square md:aspect-auto overflow-hidden md:rounded-l-3xl bg-pink-50">${renderAvatar(c, idx)}</div>
-                    <div class="p-6 sm:p-8 flex flex-col justify-center gap-4">
+                    <div class="aspect-square overflow-hidden md:rounded-l-3xl">${renderAvatar(c, idx)}</div>
+                    <div class="p-6 flex flex-col justify-center gap-3">
                         <div class="flex flex-wrap gap-1.5">
-                            ${(c.tags || []).map(t => `<span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-600">${t}</span>`).join('')}
+                            ${(c.tags || []).map(t => `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-100 text-pink-600">${t}</span>`).join('')}
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white">${c.name}</h2>
-                        ${c.description ? `<p class="text-sm leading-relaxed text-slate-600 dark:text-purple-100/90">${c.description}</p>` : ''}
-                        ${c.creator ? `<div class="p-4 rounded-2xl bg-purple-50 dark:bg-pastel-night"><p class="text-xs text-purple-400 font-bold">Người tạo</p><p class="font-bold text-sm">${c.creator}</p></div>` : ''}
+                        <h3 class="text-2xl font-bold">${c.name}</h3>
+                        ${c.description ? `<p class="text-sm text-slate-600 dark:text-purple-100/90">${c.description}</p>` : ''}
+                        ${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-400 text-sky-700 hover:text-white text-xs font-bold">🔗 Mở link char ↗</a>` : ''}
                     </div>
                 </div>`;
             const m = document.getElementById('detail-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
-        }
+        };
 
-        function openAddModal(type = 'character') {
-            switchAddForm(type);
+        window.openAddModal = function() {
             const m = document.getElementById('add-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeModal(id) {
+        };
+
+        window.openBannerModal = function() {
+            const m = document.getElementById('banner-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        };
+
+        window.closeModal = function(id) {
             const m = document.getElementById(id);
             m.classList.add('hidden'); m.classList.remove('flex');
-        }
-        function switchAddForm(type) {
-            ['character', 'creator', 'prompt'].forEach(t => {
-                document.getElementById(`form-add-${t}`).classList.toggle('hidden', t !== type);
-            });
-            const map = { character: ['tab-form-char', 'text-pink-500'], creator: ['tab-form-creator', 'text-purple-500'], prompt: ['tab-form-prompt', 'text-teal-500'] };
-            Object.entries(map).forEach(([t, [id, color]]) => {
-                document.getElementById(id).className = `py-2 text-xs font-bold rounded-xl transition-all ${t === type ? `bg-white dark:bg-pastel-nightCard ${color} shadow-sm` : 'text-slate-400'}`;
-            });
-        }
+        };
 
-        function handleAddCharacter(e) {
+        window.handleAddCharacter = async function(e) {
             e.preventDefault();
             const fd = new FormData(e.target);
             const name = (fd.get('name') || '').trim();
             if (!name) return;
+            const charUrl = safeUrl(fd.get('charUrl'));
+            const url = safeUrl(fd.get('imageUrl'));
             const file = document.getElementById('char-image-file').files[0];
-            const url = (fd.get('imageUrl') || '').trim();
             const tags = (fd.get('tags') || '').split(',').map(t => t.trim()).filter(Boolean);
             const description = (fd.get('description') || '').trim();
 
-            const saveChar = (imgData) => {
-                characters.unshift({ id: 'c_' + Date.now(), name, creator: '', creatorUrl: '', emoji: '🌸', image: imgData || url || '', tags: tags.length ? tags : ['Cute'], description, gmails: [] });
-                saveData(); renderAll(); e.target.reset(); closeModal('add-modal'); switchTab('characters');
-                showToast(`Đã thêm "${name}" (đã hiện bên Đã Chơi)! 🎀`, 'pink');
+            const finish = async (img) => {
+                characters.unshift({
+                    id: 'c_' + Date.now(),
+                    name,
+                    charUrl,
+                    emoji: '🌸',
+                    image: img || url || '',
+                    tags: tags.length ? tags : ['Cute'],
+                    description
+                });
+                await syncCloudChars();
+                e.target.reset();
+                closeModal('add-modal');
+                renderAll();
+                showToast(`Đã thêm "${name}" 🎀`, 'pink');
             };
 
             if (file) {
                 const reader = new FileReader();
-                reader.onload = () => saveChar(reader.result);
+                reader.onload = () => finish(reader.result);
                 reader.readAsDataURL(file);
             } else {
-                saveChar('');
+                finish('');
             }
-        }
-
-        function handleAddCreator(e) {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            creators.unshift({
-                id: 'cr_' + Date.now(),
-                name: (fd.get('name') || '').trim(),
-                facebookUrl: (fd.get('facebookUrl') || '').trim(),
-                url: (fd.get('url') || '').trim(),
-                emoji: '🎨',
-                bio: ''
-            });
-            saveData(); renderCreators(); e.target.reset(); closeModal('add-modal'); switchTab('creators');
-            showToast('Đã thêm Creator! ✨', 'purple');
-        }
-
-        function handleAddPrompt(e) {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            prompts.unshift({ id: 'p_' + Date.now(), title: (fd.get('title') || '').trim(), content: (fd.get('content') || '').trim() });
-            saveData(); renderPrompts(); e.target.reset(); closeModal('add-modal'); switchTab('prompts');
-            showToast('Đã lưu lệnh! 🪄', 'mint');
-        }
-
-        function copyToClipboard(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text; document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); showToast('Đã sao chép! ✨', 'mint'); } catch (e) {}
-            document.body.removeChild(ta);
-        }
-
-        function showToast(message, tone = 'pink') {
-            const map = { pink: 'bg-pink-400', purple: 'bg-purple-400', mint: 'bg-teal-400', sky: 'bg-sky-400' };
-            const el = document.createElement('div');
-            el.className = `${map[tone] || map.pink} text-white px-5 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold`;
-            el.textContent = message;
-            document.getElementById('toast-container').appendChild(el);
-            setTimeout(() => el.remove(), 2400);
-        }
-
-        function renderAll() { renderTagFilters(); renderCharacters(); renderPlayed(); renderCreators(); renderPrompts(); }
-
-        window.onload = function() {
-            if (localStorage.getItem('chub_cute_theme') === 'dark') {
-                document.documentElement.classList.add('dark');
-                document.getElementById('theme-icon-dark').classList.add('hidden');
-                document.getElementById('theme-icon-light').classList.remove('hidden');
-            }
-            loadData();
-            switchTab('characters');
-            renderAll();
-            initStarfall();
-            lucide.createIcons();
         };
+
+        function applyBanner() {
+            const img = document.getElementById('banner-img');
+            if (bannerImage) {
+                img.src = bannerImage;
+                img.classList.remove('hidden');
+            } else {
+                img.src = '';
+                img.classList.add('hidden');
+            }
+        }
+
+        window.handleBannerFile = function(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+                bannerImage = r.result;
+                try { localStorage.setItem('chub_banner_v1', bannerImage); } catch {}
+                applyBanner();
+                closeModal('banner-modal');
+                showToast('Đã đổi banner 🖼️', 'pink');
+            };
+            r.readAsDataURL(f);
+        };
+
+        window.applyBannerUrl = function() {
+            const url = safeUrl(document.getElementById('banner-url-input').value);
+            if (!url) return showToast('URL không hợp lệ', 'purple');
+            bannerImage = url;
+            localStorage.setItem('chub_banner_v1', bannerImage);
+            applyBanner();
+            closeModal('banner-modal');
+            showToast('Đã đổi banner 🖼️', 'pink');
+        };
+
+        window.clearBanner = function() {
+            bannerImage = '';
+            localStorage.removeItem('chub_banner_v1');
+            applyBanner();
+            closeModal('banner-modal');
+        };
+
+        window.toggleTheme = function() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('chub_theme_v1', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon-dark').classList.toggle('hidden', isDark);
+            document.getElementById('theme-icon-light').classList.toggle('hidden', !isDark);
+        };
+
+        function renderAll() {
+            renderTagFilters();
+            renderCharacters();
+        }
+
+        if (localStorage.getItem('chub_theme_v1') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('theme-icon-dark').classList.add('hidden');
+            document.getElementById('theme-icon-light').classList.remove('hidden');
+        }
+        applyBanner();
+        loadCharsForUser(null).then(renderAll);
+        lucide.createIcons();
     </script>
 </body>
 </html>
